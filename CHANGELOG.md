@@ -4,6 +4,19 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-08
+
+### Adicionado
+- **`pedro.ailow.com.br`, o site de carreira do Pedro** (ADR 010; plano e decisões em `docs/pedro/`). Segundo build Astro no mesmo repositório (`src-pedro/` → `dist-pedro/`), servido pela mesma imagem: o nginx escolhe o site pelo `Host`, e o Traefik ganha só o router `ailow-index-pedro` e o middleware `ailow-index-pedro-noindex`. Rotas: home (headline, 3 provas e contatos), `/cases` com 5 cases (SGI financeiro e NF-e, Pulse, Ailow Cloud, agentes de IA, gestão), `/para/fde`, `/para/iiot`, `/para/automacao` e `/para/produto` (requisitos de vagas reais × evidência, com o que ainda falta), `/cv` e variantes por família, `/stack` (15 tecnologias com nível e prova) e `/stack/todas`, `/trajetoria`, `/diario` (visão "pedro" do feed), `/midia` e a versão em inglês (`/en/…`, marcada "revisão do Pedro pendente"). Conteúdo em `content/pedro/`, com todo número vindo de `content/pedro/evidence.json` ou do feed; o que falta aparece como selo "pendente".
+- **CV em PDF** (PT, EN e uma variante por família de vaga; 1 a 2 páginas), gerado do próprio site e versionado com o hash da fonte: o teste reprova PDF desatualizado ou com mais de 2 páginas.
+- **Não indexável até o Pedro decidir:** `PEDRO_PUBLIC_LAUNCH = false`, `meta robots noindex, nofollow` em toda página, `X-Robots-Tag` no nginx e no Traefik, `robots.txt` com `Disallow: /`, sem sitemap e sem link do ailow.com.br para o subdomínio. Testes com canário provam as três camadas.
+- **Diário com duas visões:** as entradas ganham `visibilidade` (`ailow`, `pedro`; padrão os dois) e `canonical`. O ailow.com.br mostra o que é visível na Ailow; o subdomínio, o que é visível no Pedro.
+- **21 entradas novas no Diário de obra (085 a 106)**, de 24/11 a 02/12/2026: financeiro e NF-e do SGI, estoque, modo tablet, Agente SGI, Produção Têxtil 2.0, central de atendimento; Ailow Pulse v1.0.0 a v1.2.2 e o read model dos cartões; Ailow Cloud v1.9.0 a v1.13.0; o harness público; o Lighthouse no CI. 18 confirmadas com prova (16 aparecem no ailow.com.br; 2 só no subdomínio); 3 pendentes (não aparecem).
+- ADR 010 listado na página Como este site é feito.
+
+### Alterado
+- `npm run build` e `npm run peso` rodam os dois sites; o Playwright ganha os projetos `pedro-390` e `pedro-1440` (porta 4330, servidor estático sem dependência); o job `lighthouse` do CI mede também o subdomínio (informativo).
+
 ## [1.17.0] - 2026-11-24
 
 ### Adicionado

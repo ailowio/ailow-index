@@ -7,15 +7,13 @@ Entradas antigas: `diario/ARQUIVO-*.md` (ler só sob demanda).
 Feito: · Números (antes -> depois): · Decisões: · Pendências para a próxima: · Verificação:
 -->
 
-### V18 — Trajetória — 2026-11-23 — Claude Opus 5.5 (subagente de UI)
-Leu: CLAUDE.md, Contrato, retomada, V14; TRAJETORIA.md §1 e §4 da bancada; 9 trechos curtos da transcrição local de 19/11 (só para conferir marca e fato).
-Feito: `/trajetoria` (pedido do Pedro, antes da V15): traço SVG desenhado pela rolagem (CSS `view-timeline`; sem suporte, IntersectionObserver), paradas reveladas por recorte, contador fixo "ano · N ferramentas até aqui"; 10 marcos à mão com fonte + 12 destaques do feed + toda entrada com ferramenta nova (chips na 1ª aparição, 72 no total; HeyGen na #071, ElevenLabs na #082). Sem JS ou com movimento reduzido: estático e inteiro. 7º ícone na home; links na /apresentacao (e /bio), /sobre e Diário de obra; sitemap e orçamento. Versão 1.15.0.
-Decisões (delegação): layout só "jul 2025" (bancada diz 19/07, a transcrição "17 de julho, um sábado"); No Code Startup fora como marco (sem data; o Supabase entra pela #021); #057 é a fonte do marco da v2 (a entrada vira o marco); nomes barrados por lista de permitidos (maiúscula fora da lista reprova; nenhum nome real no repo); grade da home segue com 3 colunas (UXM-10), o 7º abre a 3ª fileira.
-Testes antigos alterados (comentário V18 · 2026-11-23): `indexacao.test.ts` (+/trajetoria/), contagem 6→7 em `v02-home.test.ts`, `home-app`, `v02-home`, `voltar-regressao`, títulos em `f0-trilha-rapida`; `apresentacao.test.ts` (+ link).
-Canários (L-0006): sem a guarda de movimento reduzido (2 E2E vermelhos); chip com 23rem (2 vermelhos em 360); sem `scroll-padding` (Shift+Tab sob o contador: 2 vermelhos); sem a regra de foco (4 vermelhos); "R$", #999 e chip sem a 1ª aparição (9 Vitest vermelhos; o build cai com #999). Revertidos.
-Falha no caminho: o minificador juntou `animation-timeline` no shorthand e o Chrome descartou (nada animava); agora só longhands.
-Números: Vitest 742 → 777; E2E 1052 → 1106 passed; JS 1,32/2 KiB; peso 18,6/60 KiB.
-Screenshots: `D:/apps/.playwright-mcp/auditoria/v18/`.
+### PEDRO — pedro.ailow.com.br + Fase 0 do index — 2026-12-07/08 — Claude Opus 5.5 (executora) + subagentes Sonnet
+Leu: SPEC `docs/pedro/SPEC.md` (local), plano e recon da sessão planejadora (`docs/pedro/PLANO.md`, `00-recon.md`), 20 vídeos de carreira pela bancada (`docs/pedro/fontes/`), digests mascarados das sessões desde o deploy de 24/11 (só em `.private/`).
+Feito: subdomínio `pedro.ailow.com.br` como 2º build Astro na mesma imagem (ADR 010; nginx por Host, router Traefik só por acréscimo), não indexável (meta, `X-Robots-Tag`, robots, flag `PEDRO_PUBLIC_LAUNCH=false`); home, 5 cases, 4 páginas por família de vaga, stack, CV (HTML + PDF PT/EN e por família), trajetória, mídia, diário (visão pedro), EN com selo de revisão; `visibilidade`/`canonical` no feed; 21 entradas novas (085–106, 18 confirmadas). Versão 1.18.0.
+Decisões: `docs/pedro/DECISOES.md` (D-P01..13 da planejadora; D-E01..07 da executora); perguntas e pendências em `docs/pedro/PERGUNTAS.md` e `PENDENCIAS.md`.
+Testes antigos alterados (registro D-E02/D-E06): fixture V09 + totais (`v09-diario.test.ts`, `v11-correcoes-feed.test.ts`), E2E do feed do apex com a regra de visibilidade (`pedro-feed.e2e.ts`, `v09-diario.e2e.ts`).
+Números: Vitest 805 → 1016; E2E da suíte completa 1512 passed (antes das páginas finais) e projetos pedro 408 passed no fim; Lighthouse pedro 1/1/1 (desempenho, acessibilidade, boas práticas) nas 4 rotas.
+Pendências: Approve do deploy (Pedro), PR `feat/ailow-separacao` sem merge, PD01–PD03.
 
 ### V15 — Desktop por rota — 2026-11-24 — Claude Opus 5.5 (subagente de UI)
 Leu: CLAUDE.md, Contrato, V15, retomada, V18; ADR 007; CSS e marcação das 7 rotas; E2E de home, Diário e Trajetória.
