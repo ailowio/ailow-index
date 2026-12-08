@@ -95,3 +95,15 @@ A Fase 6 manda a voz institucional na Ailow. Três testes de conteúdo travavam 
 ## [EXEC] D-E07 — Orçamento de peso ignora link de PDF; CV impresso na largura do A4
 
 `scripts/peso.mjs` contava o PDF do CV (link de download) no peso da página e estourava o orçamento de `/cv` e `/diario`. Um link `download` não é baixado ao abrir a página, então `.pdf` sai da conta (1 linha; `test/peso.test.ts` intacto; teste novo `test/pedro/peso-pdf.test.ts` com canário: o mesmo arquivo como `.png` ainda reprova). O CSS de impressão do CV passou a usar a largura do A4 (o limite de 60ch é da tela): os PDFs caíram para 1 página (2 na variante de produto).
+
+## Rodada 2
+
+## [R2] D-R20 — Casca e home da rodada 2 (sessão R2, 2026-12-08)
+
+- **Grade e faixa de ícones (T05/P10):** fonte única `src-pedro/config/apps.ts` (6 apps, PT e EN, glifos do apex mais 3 novos). A grade fica na home logo depois do contato (é a navegação do site e cabe na segunda dobra); nas demais páginas a faixa compacta de 6 colunas substitui o menu de texto. Página atual: `aria-current="page"`; numa subpágina da seção, `aria-current="true"`.
+- **Seletor de idioma (T09):** bandeira SVG inline do idioma de destino; sem `alternativas` declaradas, o link aponta para o caminho equivalente (`/x` e `/en/x`). O `<link rel="alternate">` continua só onde o par está declarado.
+- **Topo da home (T03):** centralizado no celular (até 47,99 rem), à esquerda no desktop. Motivo: o quadro de vídeo e o botão de CV em largura total ficam alinhados com o título.
+- **Texto justificado (D-R01):** `.corpo p/li` e `.cv-secao p/li` com `text-align: justify` e `hyphens: auto`; cartões e subheadline ficam à esquerda.
+- **Fundo (A08):** só `background-image` do `body` (brilho radial na cor de acento e grade de 32/128 px a 4–6 %); referências em `rodada-2/referencias-fundo.md`.
+- **Exceção D-R04:** o quadro de vídeo placeholder está documentado no próprio `QuadroVideo.astro` (revisão 2026-12-15).
+- **Teste antigo alterado (regra equivalente nova):** `e2e/pedro/pedro.e2e.ts`, teste "W8: link de download do PDF": na home PT/EN o botão principal do contato passou de "Baixar PDF (N KB)" para "Baixar CV (PDF) · N KB" (EN: "Download CV (PDF) · N KB"), pelo pedido T01 ("Baixar CV (PDF)"). A rota `/cv` mantém "Baixar PDF (N KB)". Nenhuma regra foi afrouxada: o href, o `download`, o content-type e o magic `%PDF-` seguem conferidos.

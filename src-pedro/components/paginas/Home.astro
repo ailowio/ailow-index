@@ -1,8 +1,12 @@
 ---
 import Contato from "../Contato.astro";
 import Corpo from "../Corpo.astro";
+import GlifoSvg from "../GlifoSvg.astro";
+import GradeApps from "../GradeApps.astro";
 import LinkProva from "../LinkProva.astro";
+import QuadroVideo from "../QuadroVideo.astro";
 import Texto from "../Texto.astro";
+import { GLIFOS_PROVA, type IconeProva } from "../../config/apps";
 import { alternativasDe } from "../../config/rotas";
 import type { Idioma } from "../../config/site";
 import { evidenciaPorId } from "../../conteudo/dados";
@@ -19,15 +23,42 @@ const t = UI[idioma];
 const r = ROTULOS[idioma];
 const { dados, Content } = await lerHome(idioma);
 const visiveis = await entradasVisiveis();
+
+// TODO(R1-merge): a sessão R1 acrescenta ao conteúdo de cada prova os campos `icone` (cloud|pulse|sgi) e a linha
+// "o que é". Enquanto o esquema não os tem, este mapa local (evidência -> ícone e linha) preenche; depois do merge,
+// apagar o mapa e ler só do conteúdo (o nome do campo da linha é `o_que_e` ou `oque`: conferir no esquema da R1).
+const PROVA_LOCAL: Record<string, { icone: IconeProva; linha: Record<Idioma, string> }> = {
+  "cloud-v1-0-0-producao": {
+    icone: "cloud",
+    linha: { pt: "SaaS multiempresa para lojistas, em produção com cliente real.", en: "Multi-tenant SaaS for retailers, live with a real customer." },
+  },
+  "pulse-read-model-p95": {
+    icone: "pulse",
+    linha: { pt: "Telemetria de produção: sensores e firmware que contam os teares.", en: "Production telemetry: sensors and firmware counting the looms." },
+  },
+  "sgi-nfe-brasil-nfe": {
+    icone: "sgi",
+    linha: { pt: "ERP próprio da fábrica, com financeiro e NF-e.", en: "In-house ERP for the factory, with finance and NF-e invoicing." },
+  },
+};
+
 const provas = dados.provas.map((p) => {
   const e = evidenciaPorId.get(p.evidencia);
   if (!e) throw new Error(`evidência inexistente: ${p.evidencia}`);
-  return { ...p, prova: e.prova };
+  const extra = p as typeof p & { icone?: IconeProva; o_que_e?: string; oque?: string };
+  const local = PROVA_LOCAL[p.evidencia];
+  const icone = extra.icone ?? local?.icone;
+  const linha = extra.o_que_e ?? extra.oque ?? local?.linha[idioma];
+  if (!icone || !linha) throw new Error(`prova sem ícone ou linha "o que é": ${p.evidencia}`);
+  return { ...p, prova: e.prova, glifo: GLIFOS_PROVA[icone], linha };
 });
 ---
 
-<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa revisaoPendente={idioma === "en"} semContato>
-  <section aria-labelledby="titulo-home">
+<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa revisaoPendente={idioma === "en"} semContato semFaixa>
+  <!-- A02/A07: o quadro de vídeo é o primeiro bloco (exceção D-R04, ver QuadroVideo). -->
+  <QuadroVideo idioma={idioma} />
+
+  <section class="topo-home" aria-labelledby="titulo-home">
     <h1 id="titulo-home"><Texto texto={dados.headline} /></h1>
     <p class="subheadline"><Texto texto={dados.subheadline} /></p>
   </section>
@@ -35,12 +66,17 @@ const provas = dados.provas.map((p) => {
   <!-- CTAs acima da dobra em 390 px (P05/P14; medido no E2E): CV, LinkedIn e e-mail logo depois da apresentação. -->
   <Contato idioma={idioma} ctas={dados.ctas} />
 
+  <!-- T05: a grade de ícones vem logo depois do contato: é a navegação do site e cabe na segunda dobra. -->
+  <GradeApps idioma={idioma} />
+
   <section aria-labelledby="titulo-provas">
     <h2 id="titulo-provas">{t.secaoProvas}</h2>
-    <ul class="lista-cards">
+    <ul class="lista-cards provas">
       {provas.map((p) => (
-        <li class="card">
-          <h3><a href={p.rota}><Texto texto={p.titulo} /></a></h3>
+        <li class="card card-prova">
+          <GlifoSvg glifo={p.glifo} class="glifo-prova" />
+          <h3><a class="card-link" href={p.rota}><Texto texto={p.titulo} /></a></h3>
+          <p class="prova-oque">{p.linha}</p>
           <p class="ev-prova">{r.prova}: <LinkProva prova={p.prova} idioma={idioma} visiveis={visiveis} /></p>
         </li>
       ))}

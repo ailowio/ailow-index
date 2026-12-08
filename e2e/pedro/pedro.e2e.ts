@@ -277,10 +277,10 @@ test("EN: lang, hreflang cruzado, sem selo de revisão (aprovada em 2026-12-08) 
 
 test("W8: link de download do PDF (home e /cv; PT e EN) com `download`, KB no texto e arquivo application/pdf", async ({ page, request }) => {
   const casos = [
-    { rota: "/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
+    { rota: "/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar CV \(PDF\) · \d+ KB$/ },
     { rota: "/cv/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
     { rota: "/cv/iiot/", pdf: "/cv/pedro-fernandes-cv-pt-iiot.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
-    { rota: "/en/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download PDF \(\d+ KB\)$/ },
+    { rota: "/en/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download CV \(PDF\) · \d+ KB$/ },
     { rota: "/en/cv/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download PDF \(\d+ KB\)$/ },
   ];
   for (const c of casos) {

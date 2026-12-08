@@ -1,0 +1,29 @@
+---
+import { appsResolvidos } from "../config/apps";
+import type { Idioma } from "../config/site";
+import { UI } from "../conteudo/ui";
+import GlifoSvg from "./GlifoSvg.astro";
+
+// Home: grade de ícones de app (3 colunas em 360/390 px). Nas demais páginas a casca usa a faixa compacta (`faixa`).
+interface Props {
+  idioma: Idioma;
+  /** Faixa compacta das páginas internas, em vez da grade da home. */
+  faixa?: boolean;
+}
+const { idioma, faixa = false } = Astro.props;
+const apps = appsResolvidos(idioma, Astro.url.pathname);
+const t = UI[idioma];
+---
+
+<nav class={faixa ? "nav faixa-apps" : "apps-grade"} aria-label={t.navegacao}>
+  <ul>
+    {apps.map((a) => (
+      <li>
+        <a class="app" href={a.href} aria-current={a.atual} data-app={a.id}>
+          <span class="app-tile"><GlifoSvg glifo={a.glifo} /></span>
+          <span class="app-rotulo">{a.rotulo}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
