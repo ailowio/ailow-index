@@ -1,0 +1,65 @@
+---
+import CvCorpo from "../CvCorpo.astro";
+import Texto from "../Texto.astro";
+import { alternativasDe } from "../../config/rotas";
+import { FAMILIAS, type Idioma } from "../../config/site";
+import { variantesCv } from "../../conteudo/dados";
+import { ROTULOS } from "../../conteudo/rotulos";
+import Base from "../../layouts/Base.astro";
+import { lerCase, lerCv } from "../../lib/colecoes";
+import { pdfDoCv } from "../../lib/cv-pdf";
+import { UI } from "../../conteudo/ui";
+
+// HTML do CV (P04): coluna única, sem foto nem tabela, seções na ordem contato + headline → resumo → competências →
+// experiência → formação. `familia` escolhe a variante (/cv/[familia]): mesma base de fatos, outro resumo e destaques.
+// A W8 gera o PDF desta rota (`article.cv`, CSS de impressão em pedro.css).
+interface Props {
+  idioma: Idioma;
+  familia?: (typeof FAMILIAS)[number];
+}
+const { idioma, familia } = Astro.props;
+const r = ROTULOS[idioma];
+const { dados, Content } = await lerCv(idioma);
+const bruta = familia ? Object.values(variantesCv).find((v) => v.familia === familia) : undefined;
+if (familia && !bruta) throw new Error(`sem variante de CV para a família ${familia}`);
+const variante = bruta
+  ? {
+      ordem_secoes: bruta.ordem_secoes,
+      resumo: bruta.resumo,
+      destaques: await Promise.all(
+        bruta.cases_destaque.map(async (slug) => ({ href: `/cases/${slug}`, titulo: (await lerCase(slug, idioma)).dados.titulo })),
+      ),
+    }
+  : undefined;
+const pdf = pdfDoCv(idioma, familia);
+const titulo = familia ? `CV: ${r.familia[familia]}` : "CV";
+const versoes = [{ rotulo: r.cvBase, href: "/cv" }, ...FAMILIAS.map((f) => ({ rotulo: r.familia[f], href: `/cv/${f}` }))];
+---
+
+<Base titulo={titulo} descricao={dados.headline} idioma={idioma} alternativas={familia ? undefined : alternativasDe("cv")} revisaoPendente={idioma === "en"}>
+  {idioma === "pt" && (
+    <nav class="cv-versoes" aria-label={r.versoesCv}>
+      <p>{r.versoesCv}:</p>
+      <ul>
+        {versoes.map((v) => (
+          <li><a href={v.href} aria-current={v.href === (familia ? `/cv/${familia}` : "/cv") ? "page" : undefined}>{v.rotulo}</a></li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  {pdf && (
+    <p class="cv-download">
+      <a class="botao-acao" href={pdf.href} download data-cv-pdf>{UI[idioma].baixarPdf} ({pdf.kb} KB)</a>
+    </p>
+  )}
+  <article class="cv" data-cv={familia ?? "base"}>
+    <header class="cv-topo">
+      <h1>{dados.nome}</h1>
+      <p class="cv-headline"><Texto texto={dados.headline} /></p>
+      <p class="cv-contato">
+        {dados.localizacao} · <a href={dados.linkedin} rel="me noopener">LinkedIn</a> · <Texto texto={dados.email} /> · <a href={dados.site}>{dados.site.replace("https://", "")}</a>
+      </p>
+    </header>
+    <CvCorpo variante={variante} rotuloDestaques={r.cvDestaques}><Content /></CvCorpo>
+  </article>
+</Base>

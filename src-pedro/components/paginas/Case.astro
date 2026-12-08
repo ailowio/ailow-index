@@ -1,0 +1,53 @@
+---
+import Corpo from "../Corpo.astro";
+import Evidencias from "../Evidencias.astro";
+import Texto from "../Texto.astro";
+import { alternativasDe, caminho } from "../../config/rotas";
+import { FAMILIAS_EN, type Idioma, type SlugCase } from "../../config/site";
+import { FAMILIA_DA_LETRA } from "../../conteudo/esquemas";
+import { ROTULOS } from "../../conteudo/rotulos";
+import Base from "../../layouts/Base.astro";
+import { entradasVisiveis, lerCase } from "../../lib/colecoes";
+
+interface Props {
+  idioma: Idioma;
+  slug: SlugCase;
+}
+const { idioma, slug } = Astro.props;
+const r = ROTULOS[idioma];
+const { dados, Content } = await lerCase(slug, idioma);
+const visiveis = await entradasVisiveis();
+// Cada letra de família vira o link da página `/para/<família>` (na EN, só as famílias que têm versão EN, D-P09).
+const familias = dados.familias.map((letra) => {
+  const f = FAMILIA_DA_LETRA[letra];
+  const temPagina = idioma === "pt" || (FAMILIAS_EN as readonly string[]).includes(f);
+  return { rotulo: r.familia[f], href: temPagina ? caminho(idioma, `para/${f}`) : undefined };
+});
+---
+
+<Base titulo={dados.titulo} descricao={dados.resumo} idioma={idioma} alternativas={alternativasDe(`cases/${slug}`)} revisaoPendente={idioma === "en"}>
+  <article>
+    <h1><Texto texto={dados.titulo} /></h1>
+    <p class="resumo-case"><Texto texto={dados.resumo} /></p>
+    <dl class="meta-case">
+      <div><dt>{r.cliente}</dt><dd>{dados.cliente}</dd></div>
+      <div><dt>{r.periodo}</dt><dd>{dados.periodo}</dd></div>
+      <div><dt>{r.status}</dt><dd>{r.status_[dados.status]}</dd></div>
+      <div>
+        <dt>{r.familias}</dt>
+        <dd>
+          {familias.map((f, i) => (
+            <>{i > 0 && ", "}{f.href ? <a href={f.href}>{f.rotulo}</a> : f.rotulo}</>
+          ))}
+        </dd>
+      </div>
+    </dl>
+    {dados.stack.length > 0 && (
+      <ul class="chips" aria-label={r.stack}>
+        {dados.stack.map((s) => <li>{s}</li>)}
+      </ul>
+    )}
+    <Corpo><Content /></Corpo>
+  </article>
+  <Evidencias ids={dados.evidencias} idioma={idioma} visiveis={visiveis} />
+</Base>

@@ -1,0 +1,11 @@
+---
+import Case from "../../components/paginas/Case.astro";
+import { SLUGS_CASES } from "../../config/site";
+
+export function getStaticPaths() {
+  return SLUGS_CASES.map((slug) => ({ params: { slug }, props: { slug } }));
+}
+const { slug } = Astro.props;
+---
+
+<Case idioma="pt" slug={slug} />

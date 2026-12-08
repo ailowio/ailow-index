@@ -1,0 +1,49 @@
+---
+import { SECOES_CV } from "../conteudo/esquemas";
+import { dividirPorH2 } from "../lib/corpo";
+import Texto from "./Texto.astro";
+
+// Corpo do CV (o slot recebe `<Content />` do cv.<idioma>.md). Divide o HTML nas 4 seções H2, na ordem do arquivo
+// (resumo, competências, experiência, formação) e as emite na ordem da variante (`ordem_secoes`). Na variante, o
+// resumo é o da variante e entra a linha "Cases em destaque": as demais seções (os fatos) saem iguais (P03).
+interface Variante {
+  ordem_secoes: readonly (typeof SECOES_CV)[number][];
+  resumo: string;
+  destaques: { href: string; titulo: string }[];
+}
+interface Props {
+  variante?: Variante;
+  rotuloDestaques: string;
+}
+const { variante, rotuloDestaques } = Astro.props;
+const html = await Astro.slots.render("default");
+const { intro, secoes } = dividirPorH2(html);
+if (secoes.length !== SECOES_CV.length) throw new Error(`o CV precisa de ${SECOES_CV.length} seções H2; veio ${secoes.length}`);
+const porChave = Object.fromEntries(SECOES_CV.map((k, i) => [k, secoes[i]]));
+const ordem = variante?.ordem_secoes ?? SECOES_CV;
+---
+
+{intro.trim() !== "" && <div class="corpo" set:html={intro} />}
+{ordem.map((chave) => {
+  const s = porChave[chave];
+  if (!s) throw new Error(`seção ausente: ${chave}`);
+  return chave === "resumo" && variante ? (
+    <section class="cv-secao" data-secao={chave}>
+      <Fragment set:html={s.titulo} />
+      <div class="corpo">
+        {variante.resumo.split("\n").map((l) => <p><Texto texto={l} /></p>)}
+        <p class="cv-destaques">
+          <strong>{rotuloDestaques}:</strong>{" "}
+          {variante.destaques.map((d, i) => (
+            <>{i > 0 && " · "}<a href={d.href}>{d.titulo}</a></>
+          ))}
+        </p>
+      </div>
+    </section>
+  ) : (
+    <section class="cv-secao" data-secao={chave}>
+      <Fragment set:html={s.titulo} />
+      <div class="corpo" set:html={s.corpo} />
+    </section>
+  );
+})}

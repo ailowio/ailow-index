@@ -91,7 +91,8 @@ export function medirPagina(dist, arquivoHtml) {
   // Recursos locais referenciados no HTML (V07: o pôster do <video> também é imagem baixada pela página).
   for (const m of texto.matchAll(/\b(?:href|src|poster)\s*=\s*["']([^"']+)["']/gi)) {
     const alvo = resolver(dist, arquivoHtml, m[1]);
-    if (alvo && !alvo.endsWith(".html") && extname(alvo) !== "") contar(alvo);
+    // .pdf: link de download (CV do pedro, W8); o navegador não baixa o arquivo ao abrir a página.
+    if (alvo && !alvo.endsWith(".html") && extname(alvo) !== "" && extname(alvo).toLowerCase() !== ".pdf") contar(alvo);
   }
   return { jsGzKB: jsBytes / KIB, pesoGzKB: pesoBytes / KIB, arquivos: [...vistos] };
 }

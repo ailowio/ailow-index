@@ -1,0 +1,19 @@
+---
+import { dividirPorH2 } from "../lib/corpo";
+
+// Corpo Markdown de uma página (o slot recebe `<Content />`). Sem `parte`, sai inteiro. Com `parte`, o HTML já
+// renderizado é dividido no primeiro `<h2`: "antes" é a introdução e "depois" são as seções (para encaixar
+// blocos do frontmatter no meio do texto, sem reescrever o conteúdo).
+interface Props {
+  parte?: "antes" | "depois";
+}
+const { parte } = Astro.props;
+const html = await Astro.slots.render("default");
+let saida = html;
+if (parte) {
+  const { intro, secoes } = dividirPorH2(html);
+  saida = parte === "antes" ? intro : secoes.map((s) => s.titulo + s.corpo).join("");
+}
+---
+
+{saida.trim() !== "" && <div class="corpo" set:html={saida} />}

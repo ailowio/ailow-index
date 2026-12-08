@@ -1,0 +1,33 @@
+# Revisão independente da EXECUTORA — PR #49 (`feat/pedro-subdomain` sobre `b42e15c`)
+
+Revisor: agente independente, só leitura. Data: 2026-12-08.
+
+## Veredito: APROVADO (com 4 ressalvas que não bloqueiam)
+
+Nenhum dado sensível, segredo, IP, hostname de cliente ou invenção numérica encontrado no que foi lido. Checks do PR: `gh pr checks 49` com 8 de 8 em pass (verify, e2e, imagem, lighthouse, deploy-test, seguranca-sast, seguranca-sca, seguranca-segredos).
+
+## Achados
+
+| # | Severidade | Achado |
+|---|---|---|
+| 1 | não bloqueia | `docs/pedro/00-ingestao-index.md` está versionado e, na seção 0 e na seção 3 ("Descartado, por quê"), lista as categorias que ficaram de fora: "financeiro da Copel (regra 5)", "login de funcionário", "postura de segurança da VPS", "Endurecimento da VPS com firewall" (provedor citado). Não há dado em si, mas é o mesmo argumento da D-E05 (a lista do que proteger insinua o conteúdo). Sugestão: enxugar essas linhas ou mover o arquivo para `.private/` antes do merge. A D-P13/linha 53 da DECISOES previa não versionar este arquivo "se citar" sessões/cliente. |
+| 2 | não bloqueia | Entradas `pendente` (098, 099, 106) não renderizam, mas o markdown é público no repositório. A 098 traz números vindos de análise da IA e não conferidos ("um único post no feed", "retenção abaixo de 10%"); a 099 traz "19 amostras". Estão marcados como pendentes no próprio texto, então a regra 4 está cumprida na superfície, mas o número cru está visível no GitHub. Sugestão: tirar o número da 098 até o Pedro conferir. |
+| 3 | não bloqueia | Home e cv citam "aquisição de uma concorrente decidida com estudo de viabilidade (nov/2024)". Vem de fonte já publicada no site (trajetória/feed), sem valor financeiro. Confirmar com o Pedro que isso passa na regra 5 (decisão societária da Copel). |
+| 4 | não bloqueia | No server do pedro, o `return 405` do `if ($request_method ...)` roda antes de qualquer `location`, então esse 405 sai sem o `X-Robots-Tag` do nginx (o `seguranca-pedro.conf` só entra nas `location`). O middleware Traefik `ailow-index-pedro-noindex` cobre a borda; risco prático nulo, mas a "defesa em camadas" tem uma lacuna aqui. Só 404 tem página e meta próprios; 403/5xx do nginx também não têm. |
+
+## O que passou, por item do brief
+
+1. **Feed 085..106 (21 arquivos, todos lidos na íntegra).** Sem nome de cliente, funcionário, IP, id, telefone ou financeiro da Copel. 091 sem o eval (80,4% para 98,1% saiu, vira PD03). 088 reescrita só com PR #45 público. Provas coerentes: `publica` (PR/tags do Cloud, PR #1 do apps) nas confirmadas públicas; `privada` só em confirmadas com commit citado; `pendente` em todas as 3 sem commit (098, 099, 106). 097 e 105 são `[pedro]` (não vão ao apex). Conferido: 095 (p95 400-480 para 191/191/222 e 155/142/159), 094 ("15 horas": 15h a 6h), 105 (cinco versões v1.9 a v1.13 em nove dias) são consistentes entre si e com as páginas.
+2. **content/pedro: 24 datas e números conferidos** contra o feed/`src/data`/`evidence.json` por script e à mão (22/01/2026, 25/05, 29/04, 03/10/2025, 12/02, 05/09/2025, 26 a 29/10, 13/11, 16/11, 18 e 19/11, 8 dias e 4 dias de buffer, 28/08, release 2.425.2, 30/09, 11/12/2025, 03/02, 03/07, 27/07, mais de 20 Edge Functions, 138 cenários, 23/03, 14/07). Todos têm fonte. Os únicos números sem fonte são os prazos de 2027 do plano de lacunas em `/para/*`, rotulados "intenção com data, não promessa". "RNF-02 reprovou em três rodadas" está no feed #077. O que falta dado está como `{{PREENCHER}}` (e-mail, ano do MBA, indicador do Financeiro v2, contagem manual da v1.9, nº de máquinas). "autodidata": 0 ocorrências em `content/pedro`, `src-pedro` e feed.
+3. **docs/pedro versionado.** `SPEC.md` não está no git (`git check-ignore` confirma), `RELATORIO-DEPLOY.md` e `.private/` também não. `baseline.md` mascara terceiros como `host-06..12`; só aparecem hosts da própria Ailow. Varredura por IPv4, token, JWT, telefone, e-mail, `supabase.co`, salário, familiar: sem acerto real (só `127.0.0.1` do health e o regex da `varredura.mjs`). Ver ressalva 1.
+4. **Infra.** `ops/stack/index.yaml`: só 9 linhas acrescentadas (router `ailow-index-pedro` + middleware noindex); routers apex/www/HSTS intactos; reutiliza o `service=ailow-index` já definido. `nginx.conf`: o único toque no server do apex é `listen 8080 default_server` (comentário a mais); o server do pedro é bloco novo. `include seguranca-pedro.conf` (com `X-Robots-Tag: noindex, nofollow`) está em todas as 5 `location` do pedro (`@nao_encontrado`, ocultos, `_astro`, imagens, `/`). Dockerfile só acrescenta COPY/RUN. `PEDRO_PUBLIC_LAUNCH` é constante `false` em `src-pedro/config/lancamento.ts` (meta e robots Disallow derivam dela). Nenhum link do apex para o pedro em `src/pages`, `components`, `layouts`, `public` (só um comentário sobre e-mail em `src/config/contato.ts`).
+5. **Testes existentes alterados (6 arquivos).** `test/v09-diario.test.ts` (81 para 99), `test/v11-correcoes-feed.test.ts` (+3), `test/fixtures/v09-feed-main.json` (+18 números), `e2e/v09-diario.e2e.ts` e `e2e/pedro-feed.e2e.ts` (esperado passa a excluir `visibilidade: [pedro]`, calculado do disco, com `expect(soDoPedro.size).toBeGreaterThan(0)`), fixture novo `stack-index-e91d5b6.yaml`. Nada afrouxado: as contagens continuam exatas (qualquer entrada a mais ou a menos reprova) e as justificativas estão em `DECISOES.md` D-E02 e D-E06. Nenhum teste de segurança, CSP, noindex ou deploy foi tocado. `scripts/peso.mjs` ganhou 1 condição (ignora link `.pdf`), com canário em `test/pedro/peso-pdf.test.ts` (D-E07).
+6. **Checks.** Todos verdes (acima).
+
+## O que NÃO li (amostragem honesta)
+
+- Não abri os 6 PDFs de CV em `public-pedro/cv/` nem as `.webp`/`.png` (screenshots e OG): conteúdo binário não revisado; o texto-fonte do CV (`cv.pt.md`) foi lido.
+- Do `content/pedro` li na íntegra: `home.pt`, `cv.pt`, `trajetoria.pt`, `midia.pt`, `stack.pt.json`, `para/fde.pt` e os cases `sgi-financeiro` e `pulse` (PT). Só conferi por script (números/datas) os demais: cases `ailow-cloud-saas` e `agentes-ia-operacao`, `gestao-aquisicao-relayout`, `para/iiot|automacao|produto`, todo o EN. Não revisei prosa EN linha a linha. `evidence.json` (734 linhas): li o começo e usei como base de busca, não verifiquei cada uma das entradas.
+- `docs/pedro`: li `baseline.md`, `00-ingestao-index.md` e fiz grep em todo o resto (inclusive `fontes/*.md`, `vagas/*`, `02`, `03`, `PLANO`); não li `fontes/*.md` e `vagas/*` linha a linha (resumos de vídeos e vagas de terceiros).
+- `src-pedro/**`, `test/pedro/**`, `e2e/pedro/**` e scripts: só os trechos citados acima; não executei a suíte, apoiei-me nos checks do PR.
+- Não reexecutei build nem testes localmente.

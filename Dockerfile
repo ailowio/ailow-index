@@ -11,6 +11,13 @@ RUN npm ci --ignore-scripts
 COPY astro.config.mjs tsconfig.json ./
 COPY src src
 COPY public public
+# W1-e (D-P01): segundo build, o do subdomínio pedro.ailow.com.br (npm run build roda os dois).
+COPY astro.pedro.config.mjs astro.pedro.config.mjs
+COPY src-pedro src-pedro
+COPY public-pedro public-pedro
+# content/pedro (W4/W6): conteúdo das coleções do subdomínio. test/pedro/nginx-pedro.test.ts reprova se a pasta
+# existir e o Dockerfile não a levar (se a pasta for removida, tirar esta linha e o `!content` do .dockerignore).
+COPY content content
 # /versoes lê o CHANGELOG.md no build.
 COPY CHANGELOG.md CHANGELOG.md
 COPY scripts/csp.mjs scripts/csp.mjs
@@ -22,6 +29,8 @@ COPY e2e e2e
 ENV ASTRO_TELEMETRY_DISABLED=1
 RUN npm run build
 RUN node scripts/csp.mjs dist /site/csp-hashes.conf
+# Hashes do dist-pedro em arquivo e variável próprios (o server do pedro tem a sua CSP).
+RUN node scripts/csp.mjs dist-pedro /site/csp-hashes-pedro.conf csp_script_hashes_pedro
 
 # ---- runtime: nginx sem root, só o dist/ ----
 # Escuta na 8080 (não precisa de privilégio). Nada de Node, npm ou código-fonte aqui.
@@ -38,5 +47,9 @@ COPY ops/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY ops/web/seguranca.conf /etc/nginx/ailow/seguranca.conf
 COPY --from=build /site/csp-hashes.conf /etc/nginx/ailow/csp-hashes.conf
 COPY --from=build /site/dist /usr/share/nginx/html
+# Subdomínio pedro (W1-e): conf de cabeçalhos, hashes de CSP e o dist-pedro, servidos pelo 2º server do nginx.conf.
+COPY ops/web/seguranca-pedro.conf /etc/nginx/ailow/seguranca-pedro.conf
+COPY --from=build /site/csp-hashes-pedro.conf /etc/nginx/ailow/csp-hashes-pedro.conf
+COPY --from=build /site/dist-pedro /usr/share/nginx/pedro
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1

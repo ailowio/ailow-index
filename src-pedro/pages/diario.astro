@@ -1,0 +1,34 @@
+---
+import { carregarFeed } from "../../src/changelog/carregar";
+import { rotuloNumero } from "../../src/changelog/labels";
+import { lerTitulo } from "../../src/changelog/regras";
+import Base from "../layouts/Base.astro";
+
+// Diário na visão "pedro" (D-P03, P11): o mesmo feed do ailow.com.br, filtrado por `visibilidade: pedro`;
+// só `confirmado` chega aqui (publicaveis). Mais recente no topo.
+const { prs, conteudos } = await carregarFeed("pedro");
+const entradas = [...prs].sort((a, b) => b.numero - a.numero);
+---
+
+<Base titulo="Diário" descricao="O diário de trabalho do Pedro: o que foi feito, com a prova de cada entrada.">
+  <section aria-labelledby="titulo-diario">
+    <h1 id="titulo-diario">Diário</h1>
+    {entradas.length === 0 && <p>Nenhuma entrada publicada.</p>}
+    <ol class="diario-lista">
+      {entradas.map((pr) => {
+        const titulo = lerTitulo(pr.titulo);
+        const Conteudo = conteudos.get(pr.id);
+        return (
+          <li class="card" id={`pr-${String(pr.numero).padStart(3, "0")}`}>
+            <p class="entrada-topo">
+              <span class="pr-numero">{rotuloNumero(pr.numero)}</span>
+              <time class="pr-data" datetime={pr.data}>{pr.data}</time>
+            </p>
+            <h2>{titulo ? titulo.descricao : pr.titulo}</h2>
+            {Conteudo && <Conteudo />}
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</Base>

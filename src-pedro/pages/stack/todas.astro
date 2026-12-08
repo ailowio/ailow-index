@@ -1,0 +1,16 @@
+---
+import ferramentas from "../../../src/data/ferramentas.json";
+import Base from "../../layouts/Base.astro";
+
+// A lista completa vem da fonte única do site (ADR 006): nome e categoria, sem nível nem prova (isso é o /stack).
+---
+
+<Base titulo="Stack: lista completa">
+  <section aria-labelledby="titulo-todas">
+    <h1 id="titulo-todas">Lista completa</h1>
+    <ul class="lista-simples">
+      {ferramentas.map((f) => <li>{f.nome}</li>)}
+    </ul>
+    <a href="/stack">Stack</a>
+  </section>
+</Base>

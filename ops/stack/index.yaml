@@ -62,6 +62,15 @@ services:
         # HSTS de 1 ano, só para estes hosts (sem includeSubdomains: o domínio pai pode ter outros subdomínios).
         - traefik.http.middlewares.ailow-index-hsts.headers.stsSeconds=31536000
         - traefik.http.middlewares.ailow-index-hsts.headers.stsIncludeSubdomains=false
+        # pedro.ailow.com.br (D-P01): mesmo serviço (o nginx escolhe o site pelo Host), router próprio, HSTS reutilizado.
+        - traefik.http.routers.ailow-index-pedro.rule=Host(`pedro.ailow.com.br`)
+        - traefik.http.routers.ailow-index-pedro.entrypoints=${ENTRYPOINT:-websecure}
+        - traefik.http.routers.ailow-index-pedro.tls=true
+        - traefik.http.routers.ailow-index-pedro.tls.certresolver=${CERT_RESOLVER:?defina CERT_RESOLVER (nome do resolvedor ACME do Traefik)}
+        - traefik.http.routers.ailow-index-pedro.middlewares=ailow-index-hsts,ailow-index-pedro-noindex
+        - traefik.http.routers.ailow-index-pedro.service=ailow-index
+        # Noindex na borda (D-P02): vale para toda resposta que passa por este router, além do nginx e do meta robots.
+        - 'traefik.http.middlewares.ailow-index-pedro-noindex.headers.customResponseHeaders.X-Robots-Tag=noindex, nofollow'
 
 networks:
   # Rede do Traefik que já existe no host (o nome varia por servidor).

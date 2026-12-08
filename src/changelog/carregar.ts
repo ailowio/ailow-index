@@ -5,10 +5,10 @@ import { lintConteudo } from "./bloqueio";
 import { carregarTermosLocais } from "./carregar-termos";
 import { esquemaCatalogos } from "./esquemas";
 import { agruparPainel, labelsDoFeed } from "./labels";
-import { comNovidades, painelFerramentas, publicaveis, validarFeed } from "./regras";
-import type { Catalogos, EntradaPR } from "./tipos";
+import { comNovidades, painelFerramentas, publicaveis, validarFeed, visiveisEm } from "./regras";
+import type { Catalogos, EntradaPR, Site } from "./tipos";
 
-async function montar() {
+async function montar(site: Site) {
   const catalogos: Catalogos = esquemaCatalogos.parse({ ferramentas, softSkills });
   const colecao = await getCollection("prs");
   const entradas: EntradaPR[] = colecao.map((e) => ({
@@ -30,7 +30,8 @@ async function montar() {
     throw new Error(`Feed do changelog inválido:\n- ${erros.join("\n- ")}`);
   }
 
-  const publicadas = publicaveis(entradas);
+  // D-P03: cada site mostra só o que é visível nele (o ailow.com.br por padrão; o build pedro passa "pedro").
+  const publicadas = publicaveis(visiveisEm(entradas, site));
   console.log(`[ailow-index] feed: ${entradas.length} entradas, ${publicadas.length} publicadas`);
   // Corpo em Markdown renderizado só das publicadas (o Astro cuida do HTML).
   const ids = new Set(publicadas.map((e) => e.id));
@@ -50,10 +51,14 @@ async function montar() {
   };
 }
 
-let cache: ReturnType<typeof montar> | undefined;
+const caches = new Map<Site, ReturnType<typeof montar>>();
 
-/** Valida e monta o feed uma vez por build. Qualquer erro derruba o build (ADR 002). */
-export function carregarFeed() {
-  cache ??= montar();
-  return cache;
+/** Valida e monta o feed uma vez por build e por site. Qualquer erro derruba o build (ADR 002). */
+export function carregarFeed(site: Site = "ailow") {
+  let feed = caches.get(site);
+  if (!feed) {
+    feed = montar(site);
+    caches.set(site, feed);
+  }
+  return feed;
 }

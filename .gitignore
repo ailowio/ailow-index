@@ -1,7 +1,9 @@
 # Dependências e build
 node_modules/
 dist/
+dist-pedro/
 .astro/
+.astro-pedro/
 
 # Ambiente: nunca versionar arquivo de ambiente real (SEC-01, ENV-04)
 .env
@@ -18,6 +20,7 @@ docs/execucao/v2/
 # Testes e relatórios
 test/.tmp-build/
 test/.tmp-build-csp-*/
+test/.tmp-build-pedro/
 coverage/
 test-results/
 playwright-report/
@@ -39,3 +42,9 @@ Thumbs.db
 
 # Lighthouse CI (V16): relatorios locais e do runner, nunca versionados
 .lighthouseci/
+
+# SPEC pedro.ailow.com.br: canal de coordenacao entre sessoes e material bruto sensivel (regra 8)
+docs/pedro/.state/
+.private/
+# SPEC pedro: brief interno com dados pessoais e categorias confidenciais; fica local (DECISOES D-E05)
+docs/pedro/SPEC.md

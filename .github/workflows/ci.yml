@@ -77,6 +77,9 @@ jobs:
       - run: npm run build
       # O Chrome já vem no ubuntu-latest (o lhci o encontra). Metas e orçamentos: lighthouserc.cjs + docs/adr/009.
       - run: npm run lighthouse
+      # W8: o subdomínio pedro (dist-pedro, já gerado pelo `npm run build`). Metas e rotas: lighthouserc.pedro.cjs
+      # (SEO fora das metas: o subdomínio é noindex). Também informativo, como o passo acima.
+      - run: npm run lighthouse:pedro
 
   seguranca-sca:
     name: seguranca-sca

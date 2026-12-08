@@ -56,6 +56,11 @@ export const RESUMO_MAX = 220;
 export const STATUS_FATO = ["uso", "validado", "testando", "construindo", "proximo"] as const;
 export type StatusFato = (typeof STATUS_FATO)[number];
 
+/** D-P03: em qual site a entrada aparece. Default (campo ausente): nos dois. */
+export const SITES = ["ailow", "pedro"] as const;
+export type Site = (typeof SITES)[number];
+export const VISIBILIDADE_PADRAO: readonly Site[] = SITES;
+
 export type Tipo = (typeof TIPOS)[number];
 export type Escopo = (typeof ESCOPOS)[number];
 export type Categoria = (typeof CATEGORIAS)[number];
@@ -80,6 +85,10 @@ export interface EntradaPR {
   resumo_dono?: string;
   /** V10: verbo × status do fato (ADR 006). Só onde a própria entrada sustenta. */
   status_fato?: StatusFato;
+  /** D-P03: sites em que a entrada aparece; ausente = ["ailow", "pedro"]. */
+  visibilidade?: Site[];
+  /** D-P03: site "dono" do texto; ausente = derivado (`canonicalDe`). */
+  canonical?: Site;
 }
 
 export interface Ferramenta {

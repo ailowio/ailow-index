@@ -1,0 +1,46 @@
+---
+import Corpo from "../components/Corpo.astro";
+import LinkProva from "../components/LinkProva.astro";
+import Texto from "../components/Texto.astro";
+import { ROTULOS } from "../conteudo/rotulos";
+import Base from "../layouts/Base.astro";
+import { entradasVisiveis, lerTrajetoria } from "../lib/colecoes";
+import { MARCOS, rotuloData } from "../../src/data/trajetoria";
+
+// Fatos: `src/data/trajetoria.ts` (ADR 006, fonte única; não é copiado nem alterado). Introdução: trajetoria.pt.md.
+// D-E03: o ano do MBA (o site diz 2023, o LinkedIn diz fev/2024–abr/2025) vira selo pendente; o relayout aparece
+// só como "2025" (a SPEC diz mai/2025 e a trajetória, 2025-07).
+const r = ROTULOS.pt;
+const { dados, Content } = await lerTrajetoria();
+const visiveis = await entradasVisiveis();
+const DATA_NO_PEDRO: Record<string, string> = { "novo-layout": "2025" };
+const marcos = MARCOS.map((m) => ({
+  ...m,
+  rotulo: m.id === "mba" ? null : rotuloData(DATA_NO_PEDRO[m.id] ?? m.data),
+  datetime: m.id === "mba" ? undefined : (DATA_NO_PEDRO[m.id] ?? m.data),
+}));
+---
+
+<Base titulo={dados.titulo} descricao="A trajetória do Pedro: da gráfica da família aos sistemas em produção, com a fonte de cada marco.">
+  <section aria-labelledby="titulo-trajetoria">
+    <h1 id="titulo-trajetoria">{dados.titulo}</h1>
+    <Corpo><Content /></Corpo>
+  </section>
+  <section aria-labelledby="titulo-marcos">
+    <h2 id="titulo-marcos">{r.trajetoriaMarcos}</h2>
+    <ol class="marcos">
+      {marcos.map((m) => (
+        <li class="card">
+          <p class="entrada-topo">
+            {m.rotulo ? <time class="pr-data" datetime={m.datetime}>{m.rotulo}</time> : <Texto texto={r.mbaAno} />}
+          </p>
+          <h3>{m.titulo}</h3>
+          <p>{m.texto}</p>
+          <p class="ev-prova">
+            {r.prova}: {"pr" in m.fonte ? <LinkProva prova={`feed:#${m.fonte.pr}`} idioma="pt" visiveis={visiveis} /> : <span>{r.fonteAudio}</span>}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>

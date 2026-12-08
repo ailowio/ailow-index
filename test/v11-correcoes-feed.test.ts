@@ -129,7 +129,8 @@ describe("entradas novas candidatas: v1.7 no gateway 2 e gravação de campo", (
       .map((md) => Number(campo(md, "numero")))
       .sort((a, b) => a - b);
     expect(publicadas).toEqual(principal.publicadas);
-    expect(todas).toHaveLength(principal.publicadas.length + 1 + 2);
+    // Fase 0 da SPEC pedro (2026-12-08, D-E02): + 3 pendentes novas (098, 099, 106).
+    expect(todas).toHaveLength(principal.publicadas.length + 1 + 2 + 3);
   });
 });
 

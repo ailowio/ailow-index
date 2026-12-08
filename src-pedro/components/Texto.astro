@@ -1,0 +1,12 @@
+---
+import { partes } from "../lib/preencher";
+import Pendente from "./Pendente.astro";
+
+// Renderiza um texto que pode conter `{{PREENCHER: ...}}`: trechos comuns e selos "pendente" (D-P07).
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+---
+
+{partes(texto).map((p) => (p.tipo === "texto" ? p.texto : <Pendente descricao={p.descricao} />))}

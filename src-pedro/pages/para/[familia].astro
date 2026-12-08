@@ -1,0 +1,11 @@
+---
+import Familia from "../../components/paginas/Familia.astro";
+import { FAMILIAS } from "../../config/site";
+
+export function getStaticPaths() {
+  return FAMILIAS.map((familia) => ({ params: { familia }, props: { familia } }));
+}
+const { familia } = Astro.props;
+---
+
+<Familia idioma="pt" familia={familia} />

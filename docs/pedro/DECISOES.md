@@ -1,0 +1,97 @@
+# Decisões — SPEC pedro.ailow.com.br
+
+> Convivência (SPEC §00): a PLANEJADORA escreve só as seções `[PLAN]`; a EXECUTORA acrescenta seções `[EXEC]` abaixo. Toda decisão de conteúdo/design cita o princípio dos vídeos que aplica (`[Pnn · videoId@mm:ss]`, de `01-principios-fontes.md`). As `[PLAN]` são de arquitetura/processo; as de conteúdo ficam para a EXECUTORA quando os princípios estiverem consolidados.
+
+## [PLAN] D-P01 — Arquitetura do subdomínio: segundo build Astro + roteamento por hostname na mesma imagem
+
+**Contexto.** O deploy só acontece pelo pipeline existente (regra 3; adendo 3): `deploy.yml` → SSH com **comando forçado** que só aceita `deploy vX.Y.Z` da stack `ailow-index` (script instalado à mão no servidor; mudá-lo é mudança manual de infra, proibida). As labels do Traefik vivem em `ops/stack/index.yaml` e são aplicadas pelo `docker stack deploy` da tag. O gate exige ailow.com.br sem mudança visível.
+
+| Alternativa | Prós | Contras | Veredito |
+|---|---|---|---|
+| **A. Segundo build Astro (`astro.pedro.config.mjs`, `srcDir: src-pedro`, `outDir: dist-pedro`) na mesma imagem; nginx com 2º `server` por `server_name`; router Traefik novo `ailow-index-pedro` → mesmo serviço** | Usa o pipeline, a chave, o Environment e a reversão automática que já existem; zero infra manual; o build do ailow.com.br não muda; um deploy só; reaproveita componentes/tokens/dados por import | Mesmo serviço: um bug de nginx derruba os dois hosts (mitigado: o `/health` e o smoke da imagem testam os dois hosts; reversão automática); imagem um pouco maior | **Escolhida** |
+| B. App/stack separado (`ailow-pedro`) com imagem própria | Isolamento total | Exige nova entrada no `ssh-entrada.sh`/chave/Environment = mudança manual de infra (proibida) e novo workflow; não sobe esta noite | Descartada |
+| C. Mesmo build, páginas em `/p/…` e `addPrefix` no Traefik para o host pedro | Um build só | As páginas pessoais ficariam também em `ailow.com.br/p/…` (conteúdo duplicado, fere a separação e o noindex); links absolutos quebram com prefixo | Descartada |
+| D. Repositório separado | Separação de código | Pipeline, chave, ruleset, CI e imagem novos; mesmo bloqueio de infra de B | Descartada |
+
+**Consequências.** Dockerfile copia `src-pedro/`, `public-pedro/`, `content/`, `astro.pedro.config.mjs` e roda os dois builds; CSP por hash calculada também para `dist-pedro` (arquivo próprio); `scripts/smoke-imagem.mjs` ganha checagem com `Host: pedro.ailow.com.br`; `cacheDir` próprio no build pedro (evita colisão do data store do Astro); o `server` atual vira `default_server` explícito (o `/health` por `127.0.0.1` continua caindo nele). Rever se o site pessoal ganhar formulário/API (vira app próprio, ADR).
+**Formalização:** a EXECUTORA registra como **ADR 010** no repositório (ARQ: decisão estrutural ⇒ ADR), citando esta tabela.
+
+## [PLAN] D-P02 — Não indexável em 3 camadas + flag
+`<meta name="robots" content="noindex, nofollow">` em todo HTML do build pedro (no layout, condicionado a `PEDRO_PUBLIC_LAUNCH`), `X-Robots-Tag: noindex, nofollow` no nginx do `server` pedro (incluído em **cada** `location`, porque `add_header` não herda) **e** num middleware Traefik `ailow-index-pedro-noindex` (cobre até o 404 do próprio Traefik); `robots.txt` com `Disallow: /`; **sem** sitemap; nenhum link do ailow.com.br para o subdomínio nesta branch. `PEDRO_PUBLIC_LAUNCH = false` é constante versionada (`src-pedro/config/lancamento.ts`), não variável de ambiente (o site não usa env); teste + canário provam que, com a flag falsa, as 3 camadas existem. Ligar a indexação = PR do Pedro.
+
+## [PLAN] D-P03 — `revisao` da SPEC = `verificacao` do ADR 002; `visibilidade` e `canonical` entram no schema como opcionais
+O adendo (item 4) manda seguir o processo do repositório. Não criar campo `revisao`: "pendente" = `verificacao: pendente` (não renderiza, já garantido por `publicaveis()`). Schema ganha `visibilidade: ("ailow"|"pedro")[]`, **default `["ailow","pedro"]`** (as 84 entradas não mudam e o ailow.com.br fica idêntico), e `canonical?: "ailow"|"pedro"` (default derivado: `ailow` se a entrada é visível na Ailow, senão `pedro`). O feed do ailow.com.br filtra por `ailow`; o `/diario` do subdomínio, por `pedro`. Test-first: filtro, default e canário.
+
+## [PLAN] D-P04 — Numeração do feed
+Números 085–088 ficam **reservados** às candidatas de `docs/execucao/candidatas/` (já citadas no `ATUAL.md` local); entradas novas da Fase 0 a partir de **#089**. Lacunas são permitidas (`validarFeed` só barra duplicata, prefixo e data decrescente). `data` nunca pode ser anterior à da entrada de número menor (todas as novas são ≥ 2026-11). Candidata que for publicada é **sanitizada** antes (087/088 têm id de app, código de erro e id de canal: sai tudo isso), porque o linter roda em todas as entradas e o repositório é público.
+
+## [PLAN] D-P05 — Leitura do Cursor sem copiar 14 GB
+Abrir o `.vscdb` original só com `?mode=ro&immutable=1` e copiar **apenas** as chaves de chat do período para um SQLite novo em `.private/` (a EXECUTORA já fez assim, Q01). Atende o objetivo da regra ("não mexer no banco vivo do Cursor") sem encher o D:.
+
+## [PLAN] D-P06 — CV em PDF sem dependência nova
+Gerar o PDF com o Playwright que já é devDependency (`page.pdf()` sobre a rota `/cv` do build, CSS de impressão), por script versionado (`scripts/pedro-cv-pdf.mjs`), e **versionar os PDFs** em `public-pedro/cv/` (o build da imagem roda em Alpine sem navegador). Teste: cada PDF com ≤ 2 páginas (contagem de `/Type /Page`) e carimbo do hash da fonte (`cv.pdf.json`) igual ao hash atual do conteúdo do CV (PDF desatualizado reprova). Alternativa descartada: Chromium no estágio de build da imagem (pesado, muda o Dockerfile de segurança e o Trivy).
+
+## [PLAN] D-P07 — `{{PREENCHER: …}}` vira selo "pendente"
+Uma função pura (`src-pedro/lib/preencher.ts`: texto → partes) usada pelos componentes, mais um plugin rehype local (sem dependência; a árvore já vem do pipeline de Markdown do Astro) para os corpos em Markdown. Renderiza `<span class="pendente" title="…">pendente</span>`. Teste: 0 `{{PREENCHER` no `dist-pedro` (com canário que injeta um e reprova).
+
+## [PLAN] D-P08 — Formato do conteúdo
+Markdown com frontmatter em `content/pedro/` (raiz do repo, como a SPEC pede), carregado por coleções Astro em `src-pedro/content.config.ts` (glob loader, schema Zod). Fatos (trajetória, Na TV, educação, feed) **não são copiados**: o build pedro importa de `src/data/*` e `src/content/prs` (fonte única, ADR 006). Estrutura detalhada no `PLANO.md` §3.
+
+## [PLAN] D-P09 — Rotas EN e famílias
+EN em `/en/…` no mesmo host, com `hreflang` e `lang="en"`; toda página EN mostra o selo "revisão do Pedro pendente" (campo `revisao_pedro: pendente` no frontmatter). Slugs: `/para/fde` (A), `/para/iiot` (B), `/para/produto` (C), `/para/automacao` (D).
+
+## [PLAN] D-P10 — Contato e dados pessoais
+CTAs: CV, LinkedIn (`https://www.linkedin.com/in/pedro-fernand/`, já público em `src/data/apresentacao.ts`) e e-mail. O e-mail **não** está publicado (sem MX em 2026-11-20, `src/config/contato.ts`): o CTA de e-mail vira `{{PREENCHER: e-mail de contato confirmado}}` (selo), com WhatsApp (já autorizado) como alternativa. Idade, cidade de nascimento e foto pessoal **não** entram no CV (padrão de CV internacional; reduz dado pessoal). Inglês: "intermediário-avançado" / "upper-intermediate".
+
+## [PLAN] D-P11 — Versão e PRs
+`feat/pedro-subdomain` sobe a versão para **1.18.0** (minor: funcionalidade nova) com CHANGELOG; o rodapé do ailow.com.br mostrará 1.18.0 e o `/versoes` a nova linha — são as únicas mudanças visíveis permitidas além das entradas novas do diário (declaradas no gate). `feat/ailow-separacao` **não** sobe versão (quem fizer o merge decide). A verificação de fora do `deploy.yml` **não** ganha o host pedro nesta noite: o run para no Approve e um certificado ACME atrasado reprovaria um deploy bom do apex; a conferência do subdomínio fica no roteiro pós-Approve do relatório.
+
+## [PLAN] D-P12 — Branch da separação (Fase 6) sem reescrever histórico
+O trabalho da Fase 6 começa cedo numa worktree local `wip/ailow-separacao` criada a partir do commit da `feat/pedro-subdomain` que já tem o filtro de `visibilidade` (L-0024/L-0031: worktree manual com commit esperado). Depois do squash da `feat/pedro-subdomain` na `main`, a EXECUTORA cria `feat/ailow-separacao` **a partir da `main`** e aplica o diff da wip (`git diff <base>..wip/ailow-separacao | git apply --index`), commita e abre o PR sem merge. Nada de rebase/force.
+
+## [PLAN] D-P13 — O que de `docs/pedro/` vai para o repositório público
+Versionar: `SPEC.md`, `00-recon.md`, `PLANO.md`, `DECISOES.md`, `01-principios-fontes.md`, `fontes/*.md` (só resumo, princípios e citações de 1 linha), `02`–`05`, `PENDENCIAS.md`, `PERGUNTAS.md`, `qa/`, `screenshots/`, `deploy/` (baseline **mascarada**), `review/`, `RELATORIO-NOITE.md`. **Nunca**: `.state/`, `.private/`, `00-ingestao-index.md` se citar caminhos de sessão com nome de cliente (a EXECUTORA revisa antes; na dúvida, fica uma versão resumida versionada e a completa em `.private/`). Hosts de cliente/terceiro só como `host-NN` no `baseline.md`.
+
+## [EXEC] D-E01 — Fase 0: o que entra no feed e com qual número (2026-12-08)
+
+Revisão Opus das 25 propostas do `pedro-ingestor` (feitas só sobre digests mascarados; nada bruto lido por subagente). O repositório é público, então as regras 4, 5 e 8 valem também para entradas `pendente` (o arquivo é público mesmo sem renderizar).
+
+- **Ficam fora do repositório** (o detalhe fica em `.private/`): ex-087 (processo, não entrega); ex-094 (confidencialidade); ex-106 (segurança da infraestrutura, mesmo pendente); ex-109 (material de terceiros).
+- **091 (Agente SGI):** sai o parágrafo do eval (80,4% → 98,1% etc.). O git prova o módulo, não a medida, que veio do relatório da própria sessão: vira pendência do Pedro (PD03). Regra 4.
+- **088 (Lighthouse, V16):** reescrita só com fatos do diário V16 e do ADR 009; a proposta dizia "4 rotas com nota 1" e "/pedro entre 0,90 e 1", que o diário não sustenta (diz 0,89–0,99). Prova pública: PR #45, merged 2026-11-24T04:45Z.
+- **Numeração cronológica, não a reserva de D-P04:** com a 087 fora e a 088 sem publicação anterior, renumerei para que `data` (que não pode decrescer) fique honesta: novembro em 088–099, dezembro em 100–106 (a coexistência do WhatsApp, fato de 01/12, vira 106). Nenhum número publicado muda (ADR 002): 085–106 nunca foram publicados. A 087 fica como lacuna permitida.
+- **Provas conferidas por mim:** p95 do Pulse (400–480 → 191/191/222 → 155/142/159 ms) nos títulos dos commits S12b/S12c; tags v1.9.0, v1.10.0 e v1.13.0 do Cloud existem (repositório público; link `/releases/tag/` no formato da #078); PR #1 do repositório público de apps merged em 2026-12-01; o Pulse é **privado**, por isso as provas dele são privadas.
+- **"UI do Pulse" no CLAUDE.md** (lista de "feature que não existe") ficou desatualizada: a v1.0.0 do Pulse com planta e cartões está em produção (tags e commits). As entradas 094/095/100/101 descrevem a UI real; a regra do CLAUDE.md fica para o Pedro atualizar (PERGUNTAS Q03).
+- Resultado: 21 arquivos novos (085, 086, 088–106): 18 `confirmado` e 3 `pendente` (098, 099, 106). Visibilidade: 4 só `[pedro]` (097 harness, 098 bancada, 099 voz, 105 orquestração); o resto `[ailow, pedro]`, canonical ailow.
+
+## [EXEC] D-E02 — Testes de conteúdo que travam o feed (fixture V09)
+
+`test/v09-diario.test.ts` e `test/v11-correcoes-feed.test.ts` travam a lista exata de entradas publicadas num fixture (`test/fixtures/v09-feed-main.json`), cuja própria descrição prescreve: "Sessão que acrescentar ou retirar entrada atualiza esta lista no mesmo PR, com registro". Acrescentar entradas é o objetivo da Fase 0 (adendo, item 4). Decisão: seguir o processo prescrito, **sem afrouxar** a regra: o fixture ganha as 18 confirmadas novas, o `toHaveLength(81)` vira `99` e o total de arquivos ganha `+ 3` (pendentes 098, 099, 106), com comentário apontando para esta decisão. Não são testes de segurança, indexação nem deploy. A lista continua exata: qualquer entrada a mais ou a menos reprova.
+
+## [EXEC] D-E03 — Divergências entre a SPEC e o repositório (fatos)
+
+O site tem fonte única de fatos (ADR 006): feed confirmado e `src/data/*`. Onde a SPEC diverge, vale o repositório, e a divergência fica em PERGUNTAS.md (Q05) para o Pedro.
+
+| Fato | SPEC | Repositório | Decisão no conteúdo |
+|---|---|---|---|
+| SGI v1.0.0 | "em produção (nov/2026)" | tag v1.0.0 em 31/12/2025 (feed #25) | usar o feed (dez/2025) |
+| MBA FGV | 2023 | trajetória: 2023; feed #5 (LinkedIn): fev/2024 a abr/2025 | as duas fontes do próprio repositório divergem e o recrutador confere o LinkedIn: o **ano** do MBA vira selo pendente no CV e no site; o curso e a instituição aparecem |
+| Relayout com Sebrae e SENAI | mai/2025 | trajetória: 2025-07 | mostrar só "2025" |
+| OKR FIEC | "projeto de OKR para a FIEC" | feed #26: curso de Gestão Ágil com OKR da FIEC | usar o que o feed registra (curso); "projeto" fica de fora até ter prova |
+| Conta Azul | integração ativa | integração construída e cortada em 20/10/2026 (feed #72) | mostrar como integração feita e depois descontinuada, com o motivo que o feed der |
+
+## [EXEC] D-E05 — A SPEC não vai para o repositório público
+
+A D-P13 previa versionar `docs/pedro/SPEC.md`. A SPEC é um brief interno: lista categorias confidenciais da regra 5, permissões da sessão e dados pessoais além do que o site publica. Num repositório público, a própria lista do que proteger insinua o conteúdo. Ela fica local (`.gitignore`); os demais documentos de `docs/pedro/` citam "a SPEC" e a regra pelo número. O Pedro decide se quer publicá-la.
+
+## [EXEC] D-E04 — Testes de conteúdo da separação (worktree `wip/ailow-separacao`)
+
+A Fase 6 manda a voz institucional na Ailow. Três testes de conteúdo travavam o texto antigo em primeira pessoa: `test/v12-vem-ai.test.ts` (verbos "Uso / Estou testando / Estou construindo" → "Usamos / Estamos testando / Estamos construindo"; o mecanismo que exige a frase começar pelo verbo continua), `e2e/f0-trilha-rapida.e2e.ts` (h1) e `e2e/v09-diario.e2e.ts` (título da visita). As expectativas foram trocadas pelo texto novo, sem afrouxar nenhuma regra; nenhum teste de segurança, indexação, CSP, deploy ou acessibilidade foi tocado. O PR fica sem merge (revisão do Pedro).
+
+## [EXEC] D-E06 — E2E do feed do apex com a regra de visibilidade
+
+`e2e/pedro-feed.e2e.ts` e `e2e/v09-diario.e2e.ts` esperavam que **toda** entrada confirmada aparecesse no feed do ailow.com.br. Com a D-P03, o invariante passou a ser "confirmada **e** visível na Ailow"; as entradas 097 e 105 são só `[pedro]`. O esperado agora é calculado do disco aplicando a mesma regra (lendo `visibilidade` do frontmatter), com uma asserção de que o conjunto só-pedro não está vazio. A contagem continua exata. Suíte E2E completa: 1512 passaram, 0 falharam.
+
+## [EXEC] D-E07 — Orçamento de peso ignora link de PDF; CV impresso na largura do A4
+
+`scripts/peso.mjs` contava o PDF do CV (link de download) no peso da página e estourava o orçamento de `/cv` e `/diario`. Um link `download` não é baixado ao abrir a página, então `.pdf` sai da conta (1 linha; `test/peso.test.ts` intacto; teste novo `test/pedro/peso-pdf.test.ts` com canário: o mesmo arquivo como `.png` ainda reprova). O CSS de impressão do CV passou a usar a largura do A4 (o limite de 60ch é da tela): os PDFs caíram para 1 página (2 na variante de produto).

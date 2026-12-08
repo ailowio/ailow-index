@@ -139,6 +139,7 @@ export const ADRS: readonly { numero: string; titulo: string; arquivo: string }[
   { numero: "007", titulo: "Navegação v2: duas portas e escada", arquivo: "007-navegacao-v2-duas-portas-e-escada.md" },
   { numero: "008", titulo: "Contrato bancada → site", arquivo: "008-contrato-bancada-site.md" },
   { numero: "009", titulo: "Lighthouse CI com orçamento de celular", arquivo: "009-lighthouse-ci-orcamento-mobile.md" },
+  { numero: "010", titulo: "Subdomínio pessoal como segundo build", arquivo: "010-subdominio-pedro.md" },
 ];
 
 export const TOPO = {

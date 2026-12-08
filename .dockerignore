@@ -7,6 +7,10 @@
 !CHANGELOG.md
 !src
 !public
+!astro.pedro.config.mjs
+!src-pedro
+!public-pedro
+!content
 !scripts/csp.mjs
 !ops/web
 !scripts/orcamentos-peso.json

@@ -46,8 +46,12 @@ export function hashesDoDist(dist) {
   return [...todos].sort();
 }
 
-export function confDeHashes(hashes) {
-  return `# Gerado por scripts/csp.mjs a partir do dist/. Não editar.\nset $csp_script_hashes "${hashes.join(" ")}";\n`;
+const NOME_VARIAVEL = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+/** `variavel`: nome da variável do nginx (sem `$`); o dist-pedro usa `csp_script_hashes_pedro` (W1-e). */
+export function confDeHashes(hashes, variavel = "csp_script_hashes") {
+  if (!NOME_VARIAVEL.test(variavel)) throw new Error(`csp: nome de variável inválido: ${variavel}`);
+  return `# Gerado por scripts/csp.mjs a partir do dist/. Não editar.\nset $${variavel} "${hashes.join(" ")}";\n`;
 }
 
 /** Scripts inline do HTML cujo hash não está na `script-src` do cabeçalho (lista vazia = tudo coberto). */
@@ -57,9 +61,9 @@ export function scriptsSemHash(html, cabecalhoCsp) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [dist, saida] = process.argv.slice(2);
+  const [dist, saida, variavel] = process.argv.slice(2);
   if (!dist || !saida) {
-    console.error("uso: node scripts/csp.mjs <dist> <saida.conf>");
+    console.error("uso: node scripts/csp.mjs <dist> <saida.conf> [variavel-nginx]");
     process.exit(2);
   }
   const hashes = hashesDoDist(dist);
@@ -67,6 +71,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error("csp: nenhum script inline encontrado; dist vazio ou errado?");
     process.exit(1);
   }
-  writeFileSync(saida, confDeHashes(hashes), "utf8");
+  let conf;
+  try {
+    conf = confDeHashes(hashes, variavel);
+  } catch (erro) {
+    console.error(erro instanceof Error ? erro.message : String(erro));
+    process.exit(2);
+  }
+  writeFileSync(saida, conf, "utf8");
   console.log(`csp: ${hashes.length} hashes de script inline gravados em ${saida}`);
 }
