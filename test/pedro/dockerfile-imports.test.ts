@@ -12,12 +12,12 @@ const raiz = join(import.meta.dirname, "..", "..");
 const ler = (f: string) => readFileSync(join(raiz, f), "utf8");
 
 /** Imports relativos de um arquivo de config (`from "./x"`), normalizados sem o `./`. */
-export function importsLocais(fonte: string): string[] {
+function importsLocais(fonte: string): string[] {
   return [...fonte.matchAll(/from\s+["']\.\/([^"']+)["']/g)].map((m) => m[1]);
 }
 
 /** O caminho entra no contexto do build: alguma linha `!<prefixo>` da allowlist cobre o arquivo. */
-export function permitidoNoContexto(dockerignore: string, arquivo: string): boolean {
+function permitidoNoContexto(dockerignore: string, arquivo: string): boolean {
   return dockerignore
     .split(/\r?\n/)
     .filter((l) => l.startsWith("!"))
@@ -26,7 +26,7 @@ export function permitidoNoContexto(dockerignore: string, arquivo: string): bool
 }
 
 /** Algum `COPY <origem> ...` do estágio de build leva o arquivo (origem igual ou pasta que o contém). */
-export function copiadoNoBuild(dockerfile: string, arquivo: string): boolean {
+function copiadoNoBuild(dockerfile: string, arquivo: string): boolean {
   return dockerfile
     .split(/\r?\n/)
     .map((l) => /^COPY\s+(?!--from)(\S+)/.exec(l.trim())?.[1])
