@@ -1,7 +1,6 @@
 ---
 familia: "iiot"
 titulo: "Industrial IoT / Industry 4.0"
-revisao_pedro: pendente
 por_que_eu:
   - "From sensor to database, on a real machine: ESP32 firmware from v1.0 (Feb 3, 2026) to v1.9 in validation, MQTT broker (Mosquitto) on my own server, MQTT-to-Postgres collector and a live plant view."
   - "I measured and improved without changing the target: machine-card p95 from 400–480 ms to 155–222 ms (155, 142 and 159 ms in the second round)."

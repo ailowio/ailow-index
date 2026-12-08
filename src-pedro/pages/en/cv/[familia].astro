@@ -1,0 +1,12 @@
+---
+import Cv from "../../../components/paginas/Cv.astro";
+import { FAMILIAS } from "../../../config/site";
+
+// T08: as 4 variantes do CV também em inglês (resumo em `resumo_en` de cv/variantes.json).
+export function getStaticPaths() {
+  return FAMILIAS.map((familia) => ({ params: { familia }, props: { familia } }));
+}
+const { familia } = Astro.props;
+---
+
+<Cv idioma="en" familia={familia} />

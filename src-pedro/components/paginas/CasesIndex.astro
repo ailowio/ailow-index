@@ -16,7 +16,7 @@ const r = ROTULOS[idioma];
 const cases = await Promise.all(SLUGS_CASES.map(async (slug) => ({ slug, dados: (await lerCase(slug, idioma)).dados })));
 ---
 
-<Base titulo={t.cases} idioma={idioma} alternativas={alternativasDe("cases")} revisaoPendente={idioma === "en"}>
+<Base titulo={t.cases} idioma={idioma} alternativas={alternativasDe("cases")}>
   <section aria-labelledby="titulo-cases">
     <h1 id="titulo-cases">{t.cases}</h1>
     <ul class="lista-cards">

@@ -1,8 +1,12 @@
 ---
 import Contato from "../Contato.astro";
 import Corpo from "../Corpo.astro";
+import GlifoSvg from "../GlifoSvg.astro";
+import GradeApps from "../GradeApps.astro";
 import LinkProva from "../LinkProva.astro";
+import QuadroVideo from "../QuadroVideo.astro";
 import Texto from "../Texto.astro";
+import { GLIFOS_PROVA, type IconeProva } from "../../config/apps";
 import { alternativasDe } from "../../config/rotas";
 import type { Idioma } from "../../config/site";
 import { evidenciaPorId } from "../../conteudo/dados";
@@ -19,15 +23,20 @@ const t = UI[idioma];
 const r = ROTULOS[idioma];
 const { dados, Content } = await lerHome(idioma);
 const visiveis = await entradasVisiveis();
+
+// A06: cada prova traz do conteúdo (esquema da R1) o nome do produto, a linha "o que é", o número e o ícone.
 const provas = dados.provas.map((p) => {
   const e = evidenciaPorId.get(p.evidencia);
   if (!e) throw new Error(`evidência inexistente: ${p.evidencia}`);
-  return { ...p, prova: e.prova };
+  return { ...p, prova: e.prova, glifo: GLIFOS_PROVA[p.icone as IconeProva] };
 });
 ---
 
-<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa revisaoPendente={idioma === "en"} semContato>
-  <section aria-labelledby="titulo-home">
+<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa semContato semFaixa>
+  <!-- A02/A07: o quadro de vídeo é o primeiro bloco (exceção D-R04, ver QuadroVideo). -->
+  <QuadroVideo idioma={idioma} />
+
+  <section class="topo-home" aria-labelledby="titulo-home">
     <h1 id="titulo-home"><Texto texto={dados.headline} /></h1>
     <p class="subheadline"><Texto texto={dados.subheadline} /></p>
   </section>
@@ -35,12 +44,18 @@ const provas = dados.provas.map((p) => {
   <!-- CTAs acima da dobra em 390 px (P05/P14; medido no E2E): CV, LinkedIn e e-mail logo depois da apresentação. -->
   <Contato idioma={idioma} ctas={dados.ctas} />
 
+  <!-- T05: a grade de ícones vem logo depois do contato: é a navegação do site e cabe na segunda dobra. -->
+  <GradeApps idioma={idioma} />
+
   <section aria-labelledby="titulo-provas">
     <h2 id="titulo-provas">{t.secaoProvas}</h2>
-    <ul class="lista-cards">
+    <ul class="lista-cards provas">
       {provas.map((p) => (
-        <li class="card">
-          <h3><a href={p.rota}><Texto texto={p.titulo} /></a></h3>
+        <li class="card card-prova">
+          <GlifoSvg glifo={p.glifo} class="glifo-prova" />
+          <h3><a class="card-link" href={p.rota}>{p.nome}</a></h3>
+          <p class="prova-oque">{p.o_que_e}</p>
+          <p class="prova-numero"><Texto texto={p.numero} /></p>
           <p class="ev-prova">{r.prova}: <LinkProva prova={p.prova} idioma={idioma} visiveis={visiveis} /></p>
         </li>
       ))}

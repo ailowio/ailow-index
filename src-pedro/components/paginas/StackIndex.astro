@@ -1,0 +1,65 @@
+---
+import LinkProva from "../LinkProva.astro";
+import "../../styles/stack.css";
+import { alternativasDe, caminho } from "../../config/rotas";
+import type { Idioma } from "../../config/site";
+import { evidenciaPorId, stackNucleo, stackNucleoEn } from "../../conteudo/dados";
+import { GRUPOS_STACK } from "../../conteudo/esquemas";
+import { ROTULOS } from "../../conteudo/rotulos";
+import { ROTULOS_CV_STACK } from "../../conteudo/rotulos-cv-stack";
+import Base from "../../layouts/Base.astro";
+import { entradasVisiveis } from "../../lib/colecoes";
+
+// Stack agrupada (P03, P06, P04): 6 grupos com índice de âncoras; cada tecnologia é um cartão com nível (selo com texto),
+// "Como uso", "Problema que resolvi" e o link da prova. Os campos vêm de content/pedro/stack.<idioma>.json.
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const r = ROTULOS[idioma];
+const rc = ROTULOS_CV_STACK[idioma];
+const visiveis = await entradasVisiveis();
+const itens = (idioma === "en" ? stackNucleoEn : stackNucleo).map((s) => {
+  const e = evidenciaPorId.get(s.evidencia);
+  if (!e) throw new Error(`evidência inexistente: ${s.evidencia}`);
+  return { ...s, prova: e.prova };
+});
+const grupos = GRUPOS_STACK[idioma].map((nome, i) => ({ nome, id: `grupo-${i + 1}`, itens: itens.filter((s) => s.grupo === nome) }));
+const vazio = grupos.filter((g) => g.itens.length === 0).map((g) => g.nome);
+if (vazio.length > 0) throw new Error(`grupo da stack sem item: ${vazio.join(", ")}`);
+---
+
+<Base titulo={rc.stackTitulo} descricao={rc.stackDescricao} idioma={idioma} alternativas={alternativasDe("stack")}>
+  <section class="stack" aria-labelledby="titulo-stack">
+    <h1 id="titulo-stack">{rc.stackTitulo}</h1>
+    <p class="stack-intro">{rc.stackIntro}</p>
+    <nav class="stack-indice" aria-label={rc.indiceGrupos}>
+      <ul>
+        {grupos.map((g) => (
+          <li><a href={`#${g.id}`}>{g.nome} <span class="stack-contagem">{g.itens.length}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    {grupos.map((g) => (
+      <section class="stack-grupo" id={g.id} aria-labelledby={`${g.id}-t`}>
+        <h2 id={`${g.id}-t`}>{g.nome}</h2>
+        <ul class="stack-cartoes">
+          {g.itens.map((s) => (
+            <li class="stack-cartao">
+              <div class="stack-cabeca">
+                <h3 class="stack-nome">{s.nome}</h3>
+                <span class={`nivel nivel-${s.nivel}`}>{r.niveis[s.nivel]}</span>
+              </div>
+              <p class="stack-rotulo">{rc.comoUso}</p>
+              <p>{s.como_uso}</p>
+              <p class="stack-rotulo">{rc.problemaResolvido}</p>
+              <p>{s.problema}</p>
+              <p class="stack-prova">{rc.prova}: <LinkProva prova={s.prova} idioma={idioma} visiveis={visiveis} /></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p><a href={caminho(idioma, "stack/todas")}>{rc.stackTodas}</a></p>
+  </section>
+</Base>

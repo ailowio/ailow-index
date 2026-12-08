@@ -1,0 +1,26 @@
+---
+import ferramentas from "../../../src/data/ferramentas.json";
+import { alternativasDe, caminho } from "../../config/rotas";
+import type { Idioma } from "../../config/site";
+import { ROTULOS_CV_STACK } from "../../conteudo/rotulos-cv-stack";
+import Base from "../../layouts/Base.astro";
+
+// A lista completa vem da fonte única do site (ADR 006): nome e categoria, sem nível nem prova (isso é o /stack).
+// Decisão R3a (D-R35): a página fica, como "ver tudo" da Stack, nos dois idiomas; os nomes de ferramenta não se traduzem.
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const rc = ROTULOS_CV_STACK[idioma];
+---
+
+<Base titulo={rc.stackTodasTitulo} descricao={rc.stackTodasIntro} idioma={idioma} alternativas={alternativasDe("stack/todas")}>
+  <section aria-labelledby="titulo-todas">
+    <h1 id="titulo-todas">{rc.stackTodasH1}</h1>
+    <p>{rc.stackTodasIntro}</p>
+    <ul class="lista-simples">
+      {ferramentas.map((f) => <li>{f.nome}</li>)}
+    </ul>
+    <a href={caminho(idioma, "stack")}>{rc.voltarStack}</a>
+  </section>
+</Base>

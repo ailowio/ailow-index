@@ -65,6 +65,24 @@ As 3 provas da home: Ailow Cloud (`cloud-v1-0-0-producao`), Pulse (`pulse-read-m
 | Cada experiência com até cerca de 3 bullets com entrega + número e uma linha "Tecnologias:" [P01, P02, P13] | Cumprido | `cv.pt.md` |
 | Variantes só reordenam e mudam ênfase; mesmos fatos [P03] | Cumprido, com uma tensão | `cv/variantes.json` muda só `cases_destaque` e `resumo`. A ordem das seções não varia porque P04 fixa a ordem; se a EXECUTORA quiser variar a ordem das duas experiências por família, é decisão dela |
 
+## Rodada 2 (2026-12-08): posicionamento abrangente
+
+Pedido do Pedro (áudio de 12h30, itens A04 e A05): a headline "do chão de fábrica à produção" prende o site à indústria, e o Ailow Cloud é para lojistas; "sócio-gestor da Copel desde 2015 até hoje" pode soar como barreira. Decisões D-R02 e D-R03 do `rodada-2/PLANO.md`.
+
+| # | Headline (PT) | Prós | Contras |
+|---|---|---|---|
+| 1 (**escolhida**) | "Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo" | Abrange os três produtos (Cloud no varejo; Pulse e SGI na indústria); diz o que faço (produto, software, IA) e o ciclo inteiro; sem "chão de fábrica" | "Builder de produto" não é título de vaga; a função buscada fica no corpo ("Procuro funções de…") |
+| 2 | "Engenheiro de produto e IA: do discovery ao deploy, para quem opera de verdade" | Usa termo de mercado ("engenheiro"); "do discovery ao deploy" é a história do Cloud | "Engenheiro" sugere cargo e formação que não tenho no papel; "para quem opera de verdade" soa a slogan |
+| 3 | "Forward Deployed Engineer em software, IoT e IA, da fábrica ao varejo" | Mantém a função-alvo da família A na primeira linha | Fecha o site numa função só (as famílias B, C, D ficam abaixo) e "FDE" é cargo ainda não exercido |
+
+Escolhida: a opção 1. EN: "Product builder: I take software and AI from idea to production, in industry and retail". A fábrica deixa de ser fronteira e vira prova: Pulse e SGI são os dois cartões industriais, o Cloud é o de varejo. Contraponto: um título genérico perde a busca por palavra-chave que a opção 3 ganharia; por isso o corpo da home e o resumo do CV dizem as quatro funções por extenso ("Procuro funções de Forward Deployed Engineer e AI Solutions, Industrial IoT, automação e IA aplicada e produto de ERP e back-office"), e o `/para/*` continua sendo a página que casa com cada vaga.
+
+**Subheadline (A05):** "Fundador da Ailow desde out/2025 · Sócio-gestor da Copel, empresa da família, desde 2015, onde aprendi operação e construí os sistemas · Fortaleza-CE". A data de 2015 fica à vista; o texto diz o que é fato (empresa da família; sistemas que a equipe usa) e não afirma disponibilidade, saída da Copel nem estrutura de gestão (D-R03). Pergunta aberta ao Pedro: confirmar uma frase de disponibilidade, se quiser uma.
+
+**Provas da home (A06):** três cartões com nome exato (Ailow Cloud, Ailow Pulse, SGI Copel), "o que é" em uma linha, um número que está na métrica da evidência (teste confere) e o glifo (`cloud`, `pulse`, `sgi`).
+
+**CV (P01, P04, P05, T10):** o base é a união (30 competências em 5 grupos, 11 experiências em problema → o que fiz → resultado, 10 certificados com emissor e mês/ano, formação, mídia, idiomas); as variantes só trocam resumo e destaques.
+
 ## 5. Pendências de conteúdo (`{{PREENCHER}}`)
 
 Contagem e descrição por arquivo estão no relatório da tarefa; todas aparecem como selo "pendente" no site e vão para `PENDENCIAS.md`.

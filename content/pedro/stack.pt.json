@@ -1,17 +1,146 @@
 [
-  { "nome": "TypeScript e Node.js (Fastify)", "nivel": "producao", "evidencia": "cloud-api-fastify-rls-ci-seguranca" },
-  { "nome": "React e Ant Design", "nivel": "producao", "evidencia": "sgi-modulos-v2-antd" },
-  { "nome": "Postgres com RLS", "nivel": "producao", "evidencia": "pulse-v1-0-0" },
-  { "nome": "Supabase e Edge Functions (Deno)", "nivel": "producao", "evidencia": "sgi-nfe-brasil-nfe" },
-  { "nome": "MQTT (Mosquitto)", "nivel": "producao", "evidencia": "pulse-v1-0-0" },
-  { "nome": "ESP32 e FreeRTOS (firmware)", "nivel": "com-apoio", "evidencia": "pulse-subcontagem-firmware-v1-9" },
-  { "nome": "Docker, Docker Swarm e Traefik", "nivel": "producao", "evidencia": "cloud-v1-0-0-producao" },
-  { "nome": "GitHub Actions e CI de segurança (gitleaks, Semgrep, Trivy)", "nivel": "producao", "evidencia": "cloud-api-fastify-rls-ci-seguranca" },
-  { "nome": "Playwright e k6 (E2E e carga)", "nivel": "producao", "evidencia": "cloud-testes-k6-e2e-slo" },
-  { "nome": "OpenAPI, Spectral e Schemathesis", "nivel": "producao", "evidencia": "cloud-testes-k6-e2e-slo" },
-  { "nome": "n8n (agentes e automações)", "nivel": "producao", "evidencia": "agente-producao-telegram" },
-  { "nome": "APIs de LLM com consulta tipada (OpenAI)", "nivel": "com-apoio", "evidencia": "agente-sgi-consulta-com-fonte" },
-  { "nome": "RAG", "nivel": "com-apoio", "evidencia": "agente-lina-whatsapp-rag" },
-  { "nome": "Python", "nivel": "com-apoio", "evidencia": "pulse-coletor-mqtt-postgres" },
-  { "nome": "Claude Code e Cursor (desenvolvimento com subagentes)", "nivel": "producao", "evidencia": "agentes-orquestracao-subagentes" }
+  {
+    "nome": "TypeScript e Node.js (Fastify)",
+    "nivel": "producao",
+    "evidencia": "cloud-api-fastify-rls-ci-seguranca",
+    "grupo": "Back-end e dados",
+    "como_uso": "API do Ailow Cloud em Fastify, com contrato OpenAPI 3.1 e validação com Zod.",
+    "problema": "Isolar os dados de cada loja e manter o contrato testado: RLS no banco e testes de contrato no CI de 10/11/2026."
+  },
+  {
+    "nome": "Postgres com RLS",
+    "nivel": "producao",
+    "evidencia": "pulse-v1-0-0",
+    "grupo": "Back-end e dados",
+    "como_uso": "Banco multiempresa do Pulse e do Cloud, com RLS forçada por empresa; no SGI, as regras de estoque ficam em funções do banco.",
+    "problema": "Guardar dados de mais de uma empresa no mesmo banco sem vazamento entre elas: Pulse v1.0.0 cerca de 15 horas depois do primeiro commit."
+  },
+  {
+    "nome": "Supabase e Edge Functions (Deno)",
+    "nivel": "producao",
+    "evidencia": "sgi-nfe-brasil-nfe",
+    "grupo": "Back-end e dados",
+    "como_uso": "Tudo o que o SGI conversa com o mundo de fora: Brasil NFe, Asaas, Base ERP e a API do banco.",
+    "problema": "Emitir NF-e dentro do ERP, e não em ferramenta separada: mais de 20 Edge Functions de integração, escritas em agosto de 2026."
+  },
+  {
+    "nome": "OpenAPI, Spectral e Schemathesis",
+    "nivel": "producao",
+    "evidencia": "cloud-testes-k6-e2e-slo",
+    "grupo": "Back-end e dados",
+    "como_uso": "O contrato OpenAPI 3.1 é a fonte; Spectral e Schemathesis conferem a API contra ele no CI.",
+    "problema": "Pegar no CI a divergência entre a API e o contrato, antes do deploy; alertas de SLO cobrem o que passa (12/11/2026)."
+  },
+  {
+    "nome": "React e Ant Design",
+    "nivel": "producao",
+    "evidencia": "sgi-modulos-v2-antd",
+    "grupo": "Front-end",
+    "como_uso": "Telas do SGI v2, módulo a módulo, em Ant Design; o front do Ailow Cloud é em Mantine.",
+    "problema": "Migrar um ERP em uso, um módulo por vez: dez módulos na v2, sete deles entre 9 e 20/10/2026."
+  },
+  {
+    "nome": "MQTT (Mosquitto)",
+    "nivel": "producao",
+    "evidencia": "pulse-v1-0-0",
+    "grupo": "IoT e firmware",
+    "como_uso": "Broker em servidor próprio; um coletor em Python grava as mensagens no Postgres.",
+    "problema": "Levar a contagem do sensor até o banco com a rede da fábrica caindo: o buffer em flash do gateway cobre cerca de 4 dias sem rede (v1.8)."
+  },
+  {
+    "nome": "ESP32 e FreeRTOS (firmware)",
+    "nivel": "com-apoio",
+    "evidencia": "pulse-subcontagem-firmware-v1-9",
+    "grupo": "IoT e firmware",
+    "como_uso": "Firmware do gateway, da v1.0 (03/02/2026) à v1.9: fila e tarefas FreeRTOS, 25 entradas de sensor e buffer em flash.",
+    "problema": "Subcontagem e reinício em loop depois de dias em campo: v1.9 gravada nos dois gateways em 18/11/2026, em validação desde 19/11."
+  },
+  {
+    "nome": "Python",
+    "nivel": "com-apoio",
+    "evidencia": "pulse-coletor-mqtt-postgres",
+    "grupo": "IoT e firmware",
+    "como_uso": "Coletor que lê o broker MQTT e grava no Postgres, em dois containers.",
+    "problema": "Gravar as mensagens do broker no banco: testado com uma publicação de teste em 11/11/2026, ainda sem validação com sensores em campo."
+  },
+  {
+    "nome": "n8n (agentes e automações)",
+    "nivel": "producao",
+    "evidencia": "agente-producao-telegram",
+    "grupo": "IA e automação",
+    "como_uso": "Agente de Produção no Telegram (consulta o banco de produção e responde) e resumo diário de gestão.",
+    "problema": "Responder sobre a produção dos teares com dado do banco: agente ativo desde 22/01/2026."
+  },
+  {
+    "nome": "APIs de LLM com consulta tipada (OpenAI)",
+    "nivel": "com-apoio",
+    "evidencia": "agente-sgi-consulta-com-fonte",
+    "grupo": "IA e automação",
+    "como_uso": "Agente SGI: o modelo chama ferramentas de consulta tipadas, não escreve SQL, e o número só sai com fonte.",
+    "problema": "Impedir que o agente invente número ou altere dado: consulta somente leitura, com os passos e as fontes à vista."
+  },
+  {
+    "nome": "RAG",
+    "nivel": "com-apoio",
+    "evidencia": "agente-lina-whatsapp-rag",
+    "grupo": "IA e automação",
+    "como_uso": "LINA, agente de atendimento no WhatsApp com RAG (n8n, Evolution API e Chatwoot).",
+    "problema": "Atender no WhatsApp com base em conteúdo próprio: cerca de 14 fluxos criados de 21/05 a 26/06/2025; o registro cobre a construção, não o volume de atendimentos."
+  },
+  {
+    "nome": "Claude Code e Cursor (desenvolvimento com subagentes)",
+    "nivel": "producao",
+    "evidencia": "agentes-orquestracao-subagentes",
+    "grupo": "IA e automação",
+    "como_uso": "Um orquestrador dispara um subagente por tarefa, no máximo dois por vez; cada tarefa é um PR com CI verde e eu reviso o diff antes do merge.",
+    "problema": "Entregar rápido sem abrir mão da revisão: cinco versões do Ailow Cloud (v1.9.0 a v1.13.0) em nove dias, de 24/11 a 02/12/2026."
+  },
+  {
+    "nome": "Docker, Docker Swarm e Traefik",
+    "nivel": "producao",
+    "evidencia": "cloud-v1-0-0-producao",
+    "grupo": "Infra e entrega",
+    "como_uso": "Stack do Cloud e do Pulse em Docker Swarm atrás do Traefik, com deploy por pipeline e aprovação humana.",
+    "problema": "Pôr o Cloud em produção com aprovação humana: v1.0.0 em 13/11/2026; a v1.0.1 foi a primeira implantada pelo pipeline."
+  },
+  {
+    "nome": "Linux (servidor VPS)",
+    "nivel": "com-apoio",
+    "evidencia": "formacao-fullcycle-4-0",
+    "grupo": "Infra e entrega",
+    "como_uso": "Servidores virtuais com Linux (VPS) onde rodam o Docker Swarm e o broker MQTT; eu opero a infraestrutura, sem nuvem gerenciada.",
+    "problema": "Operar a própria infraestrutura do Cloud como parte do Projeto Final do FullCycle 4.0, entregue em 16/11/2026."
+  },
+  {
+    "nome": "GitHub Actions e CI de segurança (gitleaks, Semgrep, Trivy)",
+    "nivel": "producao",
+    "evidencia": "cloud-api-fastify-rls-ci-seguranca",
+    "grupo": "Infra e entrega",
+    "como_uso": "Pipeline com verify, gitleaks, Semgrep, SCA e Trivy desde a primeira versão do Cloud.",
+    "problema": "Impedir que segredo, dependência ou imagem com falha chegue ao deploy; um valor fictício de teste acusou no scan e virou exceção com data de revisão, e não regra desligada."
+  },
+  {
+    "nome": "Playwright e k6 (E2E e carga)",
+    "nivel": "producao",
+    "evidencia": "cloud-testes-k6-e2e-slo",
+    "grupo": "Infra e entrega",
+    "como_uso": "Quatro fluxos E2E no CI (a suíte chegou a 138 cenários) e carga com k6 contra o requisito de latência.",
+    "problema": "Tratar o RNF-02 como critério de aceite: ele reprovou em três rodadas em produção e a falha ficou registrada no changelog da v1.0.1."
+  },
+  {
+    "nome": "BPMN e mapeamento de processos",
+    "nivel": "com-apoio",
+    "evidencia": "gestao-relayout-sebrae-senai",
+    "grupo": "Gestão e processo",
+    "como_uso": "Mapeamento de processos no novo layout da fábrica (2025, consultorias do Sebraetec) e curso de Mapeamento de Processos e Automação Inteligente (IEL, set/2026).",
+    "problema": "Reorganizar a operação com os dois galpões trocando de função: o mapeamento é a base que hoje liga comercial, PCP, produção e dados."
+  },
+  {
+    "nome": "Custos, formação de preços e gestão comercial",
+    "nivel": "estudou",
+    "evidencia": "formacao-iel-ceara-2026",
+    "grupo": "Gestão e processo",
+    "como_uso": "Cursos do IEL em 2026: Desenvolvimento de Times Comerciais (jun) e Custos e Formação de Preços (jul).",
+    "problema": "Ainda sem problema resolvido registrado nesta frente: é estudo de 2026, com a aplicação em aberto."
+  }
 ]

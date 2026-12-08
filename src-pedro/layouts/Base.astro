@@ -7,6 +7,9 @@ import "../../src/styles/tokens.css";
 import "../styles/pedro.css";
 import BotaoTema from "../../src/components/BotaoTema.astro";
 import Contato from "../components/Contato.astro";
+import GradeApps from "../components/GradeApps.astro";
+import SeletorIdioma from "../components/SeletorIdioma.astro";
+import { VERSAO } from "../../src/config/versao";
 import { metaRobots, PEDRO_PUBLIC_LAUNCH } from "../config/lancamento";
 import { jsonLdPessoa } from "../config/seo";
 import { type Idioma, OG_PEDRO, SITE_PEDRO } from "../config/site";
@@ -25,13 +28,13 @@ interface Props {
   alternativas?: { pt?: string; en?: string };
   /** JSON-LD Person (só na home). */
   pessoa?: boolean;
-  /** Selo "revisão do Pedro pendente" (toda página EN, D-P09). */
-  revisaoPendente?: boolean;
   /** A página já mostra os CTAs de contato no corpo (home): não repete o bloco do rodapé. */
   semContato?: boolean;
+  /** A home mostra a grade de ícones no corpo: não repete a faixa compacta no topo. */
+  semFaixa?: boolean;
 }
 
-const { titulo, descricao, idioma = "pt", alternativas, pessoa = false, semContato = false } = Astro.props;
+const { titulo, descricao, idioma = "pt", alternativas, pessoa = false, semContato = false, semFaixa = false } = Astro.props;
 const t = UI[idioma];
 const robots = metaRobots(PEDRO_PUBLIC_LAUNCH);
 const tituloPagina = titulo ? `${textoPlano(titulo)} | ${SITE_PEDRO.nome}` : SITE_PEDRO.nome;
@@ -43,7 +46,11 @@ const imagem = `${SITE_PEDRO.url}${OG_PEDRO.caminho}`;
 const base = idioma === "en" ? "/en" : "";
 const hreflang = { pt: "pt-BR", en: "en" } as const;
 const outro = idioma === "en" ? "pt" : "en";
-const caminhoOutro = alternativas?.[outro];
+// Sem `alternativas` (página sem par declarado), o seletor aponta para o caminho equivalente: /x <-> /en/x.
+// A rota EN que ainda não existir é criada pela R3; o <link rel="alternate"> só sai quando o par é declarado.
+const caminhoPar =
+  idioma === "en" ? Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/" : `/en${Astro.url.pathname === "/" ? "/" : Astro.url.pathname}`;
+const caminhoOutro = alternativas?.[outro] ?? caminhoPar;
 
 // Tema sem flash e botão de tema: os mesmos do site (a escolha fica no localStorage deste host).
 const scriptTema = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ailow-tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"}d.setAttribute("data-tema",t)})()`;
@@ -85,24 +92,11 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
       <header class="cabecalho">
         <a class="assinatura" href={`${base}/` || "/"} aria-label={`${SITE_PEDRO.nome}, ${t.inicio}`}>{SITE_PEDRO.nome}</a>
         <div class="cabecalho-acoes">
-          {caminhoOutro && <a class="idioma" href={caminhoOutro} hreflang={hreflang[outro]} lang={outro === "en" ? "en" : "pt-BR"}>{t.outroIdioma}</a>}
+          <SeletorIdioma idioma={idioma} href={caminhoOutro} />
           <BotaoTema />
         </div>
       </header>
-      <nav class="nav" aria-label={t.navegacao}>
-        <ul>
-          <li><a href={`${base}/cases`}>{t.cases}</a></li>
-          <li><a href={`${base}/cv`}>{t.cv}</a></li>
-          {idioma === "pt" && (
-            <>
-              <li><a href="/stack">{t.stack}</a></li>
-              <li><a href="/diario">{t.diario}</a></li>
-              <li><a href="/trajetoria">{t.trajetoria}</a></li>
-              <li><a href="/midia">{t.midia}</a></li>
-            </>
-          )}
-        </ul>
-      </nav>
+      {!semFaixa && <GradeApps idioma={idioma} faixa />}
       <main class="conteudo" id="conteudo">
         {/* Selo de revisão da versão EN desligado: o Pedro aprovou o conteúdo em 2026-12-08. */}
         <slot />
@@ -112,6 +106,7 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
         <p>
           {t.fundador} →{" "}
           <a href={SITE_PEDRO.apexUrl}>ailow.com.br</a>
+          <span class="versao"> · v{VERSAO}</span>
         </p>
       </footer>
     </div>

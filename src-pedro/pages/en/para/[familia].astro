@@ -2,7 +2,7 @@
 import Familia from "../../../components/paginas/Familia.astro";
 import { FAMILIAS_EN } from "../../../config/site";
 
-// D-P09: a EN cobre só as famílias fde e iiot.
+// T08: a EN cobre as 4 famílias (D-R3x).
 export function getStaticPaths() {
   return FAMILIAS_EN.map((familia) => ({ params: { familia }, props: { familia } }));
 }

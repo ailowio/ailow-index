@@ -13,6 +13,9 @@ COPY src src
 COPY public public
 # W1-e (D-P01): segundo build, o do subdomínio pedro.ailow.com.br (npm run build roda os dois).
 COPY astro.pedro.config.mjs astro.pedro.config.mjs
+# Rodada 2 (D-R05/D-R42): a config do pedro importa a integração que copia os vídeos da bancada para o dist-pedro.
+# test/pedro/dockerfile-imports.test.ts reprova import local de config que não esteja aqui e no .dockerignore.
+COPY scripts/integracao-midia-pedro.mjs scripts/integracao-midia-pedro.mjs
 COPY src-pedro src-pedro
 COPY public-pedro public-pedro
 # content/pedro (W4/W6): conteúdo das coleções do subdomínio. test/pedro/nginx-pedro.test.ts reprova se a pasta

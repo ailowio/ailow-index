@@ -3,7 +3,6 @@ titulo: "AI agents in operation"
 cliente: "Copel (printing and textile manufacturer)"
 periodo: "May 2025 to Dec 2026"
 status: "producao"
-revisao_pedro: pendente
 stack: ["n8n", "Telegram", "Supabase", "Deno", "OpenAI", "Postgres", "Evolution API", "Chatwoot", "RAG", "Python", "XGBoost", "Claude Code", "Cursor", "GitHub Actions"]
 evidencias: ["agente-producao-telegram", "agente-resumo-diario-n8n", "agente-lina-whatsapp-rag", "agentes-administrativos-pcp-n8n", "agente-cotacionista-xgboost", "agente-sgi-consulta-com-fonte", "agentes-harness-publico", "agentes-orquestracao-subagentes"]
 familias: ["A", "D"]

@@ -3,7 +3,6 @@ titulo: "SGI: finance, in-house NF-e and bank reconciliation"
 cliente: "Copel (printing and textile manufacturer)"
 periodo: "Dec 2025 to Nov 2026"
 status: "producao"
-revisao_pedro: pendente
 stack: ["React", "TypeScript", "Ant Design", "Supabase", "Postgres", "Deno", "Edge Functions", "NF-e", "Brasil NFe", "Asaas", "Base ERP", "OAuth 2.0", "Vitest", "GitHub Actions"]
 evidencias: ["sgi-v1-0-0", "sgi-modulos-v2-antd", "sgi-financeiro-v2", "sgi-nfe-brasil-nfe", "sgi-cobranca-asaas-base-erp", "sgi-conta-azul-oauth-outbox", "sgi-conciliacao-c6", "sgi-integracao-bancaria-homologada", "sgi-estoque-ledger", "sgi-ci-qualidade", "sgi-modo-tablet", "sgi-central-atendimento"]
 familias: ["A", "C", "D"]

@@ -4,6 +4,24 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-08
+
+### Adicionado
+- **pedro.ailow.com.br, rodada 2** (plano e backlog de 30 itens em `docs/pedro/rodada-2/PLANO.md`; decisões D-R01..D-R50 em `docs/pedro/DECISOES.md`):
+  - home com quadro de vídeo 16:9 no topo (por enquanto a foto como pôster, exceção D-R04 até 2026-12-15), grade de 6 ícones de app (Cases, CV, Stack, Diário, Trajetória, Mídia), seletor de idioma com bandeira e provas Ailow Cloud, Ailow Pulse e SGI Copel com ícone, "o que é", número e prova (3 colunas no desktop);
+  - CV com foto, 30 competências em grupos (inclui as do LinkedIn), experiências em "problema → o que fiz → resultado" e os 10 certificados do LinkedIn; PDF base com 3 páginas e as 4 variantes com 2;
+  - Stack em 6 grupos, cada tecnologia com "como uso", "problema que resolvi" e prova;
+  - Trajetória em linha do tempo (19 marcos com data e prova);
+  - Mídia com a escada da Na TV e os vídeos da bancada tocando no próprio site (`preload="none"`, pôster e legenda; sem YouTube), copiados para o `dist-pedro` no build sem duplicar no git;
+  - versão em inglês com as mesmas rotas do português (teste de paridade de rotas) e versão do site no rodapé.
+
+### Alterado
+- Headline do subdomínio mais ampla: "Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo"; a Copel aparece como a empresa da família onde o Pedro aprendeu operação e construiu os sistemas. As 4 funções procuradas sobem para logo depois das provas.
+- Texto corrido justificado com hifenização; fundo com grade técnica e brilho na cor da marca, só CSS.
+
+### Corrigido
+- Contraste do número em destaque do CV no tema claro (1,59:1 → texto na cor de leitura com sublinhado amarelo).
+
 ## [1.19.0] - 2026-12-08
 
 ### Alterado

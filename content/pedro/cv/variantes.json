@@ -3,24 +3,36 @@
     "familia": "fde",
     "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
     "cases_destaque": ["ailow-cloud-saas", "pulse-iot-industrial", "agentes-ia-operacao"],
-    "resumo": "Builder que leva sistemas do chão de fábrica à produção, com cliente real: Ailow Cloud em produção em 13/11/2026 e Pulse com p95 de 400 a 480 ms reduzido para 155 a 222 ms.\nUso IA no desenvolvimento e em produto, com revisão, e conto o que quebrou e o que mudei em cada projeto."
+    "grupos_competencias": [0, 1, 3],
+    "certificados": ["fullcycle-engenharia-de-software", "fgv-ia-aplicada-negocios", "iel-mapeamento-processos-automacao", "fiec-gestao-agil-okr"],
+    "resumo": "Builder que leva sistemas do chão de fábrica à produção, com cliente real: Ailow Cloud em produção em 13/11/2026 e Pulse com p95 de 400 a 480 ms reduzido para 155 a 222 ms.\nUso IA no desenvolvimento e em produto, com revisão, e conto o que quebrou e o que mudei em cada projeto.",
+    "resumo_en": "A builder who takes systems from the factory floor to production, with a real customer: Ailow Cloud in production on Nov 13, 2026 and Pulse with p95 cut from 400–480 ms to 155–222 ms.\nI use AI in development and in product, with review, and I tell what broke and what I changed in each project."
   },
   "B": {
     "familia": "iiot",
     "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
     "cases_destaque": ["pulse-iot-industrial", "gestao-aquisicao-relayout", "agentes-ia-operacao"],
-    "resumo": "Industrial IoT do sensor ao banco, em máquina real: firmware ESP32 da v1.0 (03/02/2026) à v1.9 em validação, broker MQTT, Postgres com RLS e planta ao vivo.\nDiagnóstico em campo documentado: subcontagem e reinício em loop do gateway, depois de dias de operação."
+    "grupos_competencias": [2, 1, 0],
+    "certificados": ["fullcycle-engenharia-de-software", "iel-mapeamento-processos-automacao", "fiec-ia-agilidade-graficas", "fiec-workshop-nr1-riscos-psicossociais"],
+    "resumo": "Industrial IoT do sensor ao banco, em máquina real: firmware ESP32 da v1.0 (03/02/2026) à v1.9 em validação, broker MQTT, Postgres com RLS e planta ao vivo.\nDiagnóstico em campo documentado: subcontagem e reinício em loop do gateway, depois de dias de operação.",
+    "resumo_en": "Industrial IoT from the sensor to the database, on a real machine: ESP32 firmware from v1.0 (Feb 3, 2026) to v1.9 in validation, MQTT broker, Postgres with RLS and a live floor plan.\nField diagnosis on record: undercounting and a boot loop on the gateway, after days of operation."
   },
   "C": {
     "familia": "produto",
     "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
     "cases_destaque": ["sgi-financeiro-nfe-conciliacao", "ailow-cloud-saas", "gestao-aquisicao-relayout"],
-    "resumo": "Dono de produto de ERP e back-office: SGI com NF-e própria, financeiro v2, conciliação do extrato C6 e estoque com ledger de porta única.\nDiscovery e evolução por rodadas com cliente real: 48 itens entregues em v1.11.0 a v1.13.0 do Ailow Cloud, com decisões em ADR."
+    "grupos_competencias": [4, 0, 1],
+    "certificados": ["iel-custos-formacao-precos", "iel-times-comerciais", "sebrae-gestao-financeira-graficas", "fiec-gestao-agil-okr", "fullcycle-engenharia-de-software"],
+    "resumo": "Dono de produto de ERP e back-office: SGI com NF-e própria, financeiro v2, conciliação do extrato C6 e estoque com ledger de porta única.\nDiscovery e evolução por rodadas com cliente real: 48 itens entregues em v1.11.0 a v1.13.0 do Ailow Cloud, com decisões em ADR.",
+    "resumo_en": "Product owner for ERP and back office: SGI with its own NF-e, financial v2, C6 statement reconciliation and inventory with a single-entry ledger.\nDiscovery and evolution in rounds with a real customer: 48 items delivered in Ailow Cloud v1.11.0 to v1.13.0, with decisions recorded in ADRs."
   },
   "D": {
     "familia": "automacao",
     "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
     "cases_destaque": ["agentes-ia-operacao", "sgi-financeiro-nfe-conciliacao", "pulse-iot-industrial"],
-    "resumo": "Automação e IA aplicada em produção: Agente de Produção no Telegram ativo desde 22/01/2026, resumo diário de gestão em n8n desde 03/07/2026 e Agente SGI de consulta somente leitura.\nPostgres em produção e integração de APIs reais: NF-e, cobrança, atendimento."
+    "grupos_competencias": [3, 0, 4],
+    "certificados": ["fgv-ia-aplicada-negocios", "fiec-ia-agilidade-graficas", "iel-mapeamento-processos-automacao", "fullcycle-engenharia-de-software"],
+    "resumo": "Automação e IA aplicada em produção: Agente de Produção no Telegram ativo desde 22/01/2026, resumo diário de gestão em n8n desde 03/07/2026 e Agente SGI de consulta somente leitura.\nPostgres em produção e integração de APIs reais: NF-e, cobrança, atendimento.",
+    "resumo_en": "Automation and applied AI in production: a Production Agent on Telegram active since Jan 22, 2026, a daily management summary in n8n since Jul 3, 2026 and a read-only SGI query agent.\nPostgres in production and integration of real APIs: NF-e, billing, customer service."
   }
 }

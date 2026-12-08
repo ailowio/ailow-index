@@ -1,0 +1,157 @@
+/*
+ * /midia (P08/P10): a escada da Na TV (tarja de TV: chapéu amarelo com o degrau, barra com o veículo em caixa alta
+ * condensada e a data em mono), os vídeos locais e a seção "Mais vídeos". Só papéis de tokens.css. Sem JavaScript e
+ * sem movimento. Mobile primeiro; vídeos verticais (720x1280) limitados em largura para não passarem da tela.
+ */
+
+.subtitulo-pagina {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.escada-tv {
+  gap: var(--espaco-4);
+}
+
+.registro {
+  gap: var(--espaco-2);
+  min-inline-size: 0;
+}
+
+/* Chapéu da tarja: preenchimento amarelo, texto `sobre-acento`. */
+.gc-chapeu {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  justify-self: start;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mini-escada {
+  inline-size: 1.75rem;
+  block-size: 1.375rem;
+  flex: none;
+}
+
+.mini-escada .cheio {
+  fill: currentColor;
+}
+
+.mini-escada .vazio {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Barra do veículo: superfície com o filete amarelo à esquerda, como a tarja de telejornal. */
+.gc-barra {
+  display: grid;
+  gap: var(--espaco-1);
+  margin-block-start: calc(-1 * var(--espaco-2));
+  padding: var(--espaco-2);
+  background: var(--fundo);
+  border-inline-start: var(--traco-borda) solid var(--acento);
+  min-inline-size: 0;
+}
+
+.gc-veiculo {
+  font-size: clamp(1.5rem, 6.5vw, 2.25rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.gc-barra .entrada-topo {
+  margin: 0;
+}
+
+.gc-barra .entrada-topo .pr-data {
+  margin-inline-start: 0;
+  color: var(--dado);
+}
+
+.registro-titulo {
+  font-weight: 600;
+}
+
+.registro-poster {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 40rem;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: var(--traco-fino) solid var(--borda);
+}
+
+/* ---------- Vídeos locais ---------- */
+
+.videos-registro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--espaco-3) var(--espaco-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.video-local {
+  display: grid;
+  gap: var(--espaco-1);
+  align-content: start;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.video-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-subtitulo);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.video-rotulo {
+  display: inline-block;
+  margin-inline-end: var(--espaco-1);
+  padding: 0 var(--espaco-1);
+  border: var(--traco-fino) solid var(--borda-ui);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.video-tela {
+  inline-size: min(100%, 18rem);
+  min-inline-size: 0;
+}
+
+.video-tela video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--grafite);
+  border: var(--traco-fino) solid var(--borda);
+}
+
+.mais-videos {
+  gap: var(--espaco-2);
+}
+
+.mais-videos .videos-registro {
+  margin-block-start: var(--espaco-1);
+}

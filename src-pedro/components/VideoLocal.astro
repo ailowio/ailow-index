@@ -1,0 +1,28 @@
+---
+import type { Idioma } from "../config/site";
+import { ROTULOS_B } from "../conteudo/rotulos-midia";
+
+// Player local de um vídeo do pacote da bancada (ADR 008): arquivos de /midia/<slug>/, copiados para o dist no build
+// (D-R05). `preload="none"` + pôster: nenhum byte do vídeo é pedido antes do toque (ADR 005). Legenda .vtt em português
+// (os vídeos são falados em português), padrão ligada. Nunca YouTube.
+interface Props {
+  slug: string;
+  titulo: string;
+  idioma: Idioma;
+  /** Rótulo curto acima do vídeo ("Trecho", "Vídeo"). */
+  rotulo: string;
+}
+const { slug, titulo, idioma, rotulo } = Astro.props;
+const rb = ROTULOS_B[idioma];
+const base = `/midia/${slug}`;
+---
+
+<figure class="video-local">
+  <figcaption class="video-titulo"><span class="video-rotulo">{rotulo}</span> {titulo}</figcaption>
+  <div class="video-tela">
+    <video controls preload="none" playsinline poster={`${base}/poster.webp`} width="720" height="1280" aria-label={titulo}>
+      <source src={`${base}/video-720p.mp4`} type="video/mp4" />
+      <track kind="captions" src={`${base}/legenda.vtt`} srclang="pt" label={rb.legenda} default />
+    </video>
+  </div>
+</figure>

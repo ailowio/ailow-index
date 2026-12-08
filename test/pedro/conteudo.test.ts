@@ -16,7 +16,7 @@ const cases = arquivos.filter((r) => r.startsWith("cases/"));
 
 describe("content/pedro: frontmatter de todos os arquivos", () => {
   it("há conteúdo a validar (home, cases, para, cv, trajetória e mídia)", () => {
-    expect(arquivos.length).toBe(22);
+    expect(arquivos.length).toBe(26);
     for (const prefixo of ["home.", "cases/", "para/", "cv.", "trajetoria.", "midia."]) {
       expect(arquivos.some((r) => r.startsWith(prefixo)), prefixo).toBe(true);
     }
@@ -31,10 +31,10 @@ describe("content/pedro: frontmatter de todos os arquivos", () => {
     });
   }
 
-  it("todo arquivo EN carrega revisao_pedro: pendente e nenhum PT carrega", () => {
+  it("nenhum arquivo, PT ou EN, carrega revisao_pedro (sem selo de revisão pendente; D-R12)", () => {
     for (const rel of arquivos) {
       const { dados } = lerArquivo(rel);
-      expect(dados.revisao_pedro, rel).toBe(idiomaDe(rel) === "en" ? "pendente" : undefined);
+      expect(dados.revisao_pedro, rel).toBeUndefined();
     }
   });
 });
@@ -71,17 +71,17 @@ describe("cases: H2 na ordem fechada e resumo curto", () => {
 });
 
 describe("para: famílias, stack e variantes do CV", () => {
-  it("as 4 famílias existem em PT e fde/iiot em EN (D-P09)", () => {
+  it("as 4 famílias existem em PT e em EN (D-P09; paridade total na Rodada 2, T08)", () => {
     const para = arquivos.filter((r) => r.startsWith("para/"));
     for (const f of ["fde", "iiot", "produto", "automacao"]) expect(para).toContain(`para/${f}.pt.md`);
-    for (const f of ["fde", "iiot"]) expect(para).toContain(`para/${f}.en.md`);
+    for (const f of ["fde", "iiot", "automacao", "produto"]) expect(para).toContain(`para/${f}.en.md`);
     for (const rel of para) expect(lerArquivo(rel).dados.familia).toBe(rel.split("/")[1]?.split(".")[0]);
   });
 
-  it("stack.pt.json: de 10 a 15 itens com nível e evidência", () => {
+  it("stack.pt.json: de 10 a 20 itens com nível e evidência", () => {
     const stack = esquemaStack.parse(lerJson("stack.pt.json"));
     expect(stack.length).toBeGreaterThanOrEqual(10);
-    expect(stack.length).toBeLessThanOrEqual(15);
+    expect(stack.length).toBeLessThanOrEqual(20);
   });
 
   it("cv/variantes.json: 4 variantes, ordem de seções válida, mesmos fatos (só ordem e ênfase)", () => {

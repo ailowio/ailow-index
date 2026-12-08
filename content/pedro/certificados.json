@@ -1,0 +1,15 @@
+{
+  "prova": "https://www.linkedin.com/in/pedro-fernand/details/certifications/",
+  "itens": [
+    { "id": "fullcycle-engenharia-de-software", "nome": { "pt": "Formação FullCycle - Engenharia de Software", "en": "FullCycle Training - Software Engineering" }, "emissor": "Geração Tech", "emissao": "2026-11" },
+    { "id": "iel-mapeamento-processos-automacao", "nome": { "pt": "Mapeamento de Processos e Automação Inteligente", "en": "Process Mapping and Intelligent Automation" }, "emissor": "IEL - Instituto Euvaldo Lodi", "emissao": "2026-09" },
+    { "id": "iel-custos-formacao-precos", "nome": { "pt": "Custos e Formação de Preços", "en": "Costs and Pricing" }, "emissor": "IEL - Instituto Euvaldo Lodi", "emissao": "2026-07" },
+    { "id": "iel-times-comerciais", "nome": { "pt": "Desenvolvimento de Times Comerciais", "en": "Commercial Team Development" }, "emissor": "IEL - Instituto Euvaldo Lodi (IEL/CE)", "emissao": "2026-06" },
+    { "id": "sebrae-gestao-financeira-graficas", "nome": { "pt": "Gestão Financeira para Gráficas - Finanças Estratégicas", "en": "Financial Management for Print Shops - Strategic Finance" }, "emissor": "Sebrae", "emissao": "2025-07" },
+    { "id": "fiec-gestao-agil-okr", "nome": { "pt": "Gestão Ágil com OKR", "en": "Agile Management with OKR" }, "emissor": "Sistema FIEC", "emissao": "2025-12" },
+    { "id": "sebrae-feira-empreendedor-siara-tech", "nome": { "pt": "Feira do Empreendedor e Siará Tech Summit 2025", "en": "Entrepreneur Fair and Siará Tech Summit 2025" }, "emissor": "Sebrae", "emissao": "2025-10" },
+    { "id": "fiec-workshop-nr1-riscos-psicossociais", "nome": { "pt": "Workshop NR-1 - Riscos Psicossociais", "en": "NR-1 Workshop - Psychosocial Risks" }, "emissor": "Sistema FIEC", "emissao": "2025-08" },
+    { "id": "fiec-ia-agilidade-graficas", "nome": { "pt": "A Aplicação da Inteligência Artificial para Agilidade nas Gráficas", "en": "Applying Artificial Intelligence to Agility in Print Shops" }, "emissor": "Sistema FIEC (IEL-CE)", "emissao": "2025-07" },
+    { "id": "fgv-ia-aplicada-negocios", "nome": { "pt": "Inteligência Artificial Aplicada aos Negócios", "en": "Artificial Intelligence Applied to Business" }, "emissor": "Fundação Getulio Vargas", "emissao": "2025-05" }
+  ]
+}

@@ -34,9 +34,14 @@ const ROTAS = [
   "/en/",
   "/en/cases/",
   ...SLUGS.map((s) => `/en/cases/${s}/`),
-  "/en/para/fde/",
-  "/en/para/iiot/",
+  ...FAMILIAS_PT.map((f) => `/en/para/${f}/`),
   "/en/cv/",
+  ...FAMILIAS_PT.map((f) => `/en/cv/${f}/`),
+  "/en/stack/",
+  "/en/stack/todas/",
+  "/en/trajetoria/",
+  "/en/midia/",
+  "/en/diario/",
 ];
 
 /** Rotas de todas as páginas HTML do dist-pedro (fonte independente da lista acima). */
@@ -143,7 +148,8 @@ test("sem rolagem horizontal em nenhuma rota (390 e 1440; tabelas do plano viram
 test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da dobra em 390 x 844 (L-0015)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Builder que leva sistemas do chão de fábrica à produção");
+  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo");
+  expect(((await page.locator("h1").textContent()) ?? "").toLowerCase()).not.toContain("chão de fábrica");
   const provas = page.locator("#titulo-provas ~ ul > li a[href^='/cases/']");
   await expect(provas).toHaveCount(3);
   // Meça o fim dos CTAs (a última caixa do bloco de contato) contra a altura da janela de um celular comum.
@@ -206,10 +212,10 @@ test("para: cada família lista requisitos com cobertura, os cases e o plano do 
   }
 });
 
-test("stack: 15 itens com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
+test("stack: 18 itens (D-R11) em cartões com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
   await page.goto("/stack/");
-  await expect(page.locator("ul.stack-lista > li")).toHaveCount(15);
-  await expect(page.locator("ul.stack-lista > li a[href^='/diario#pr-']").first()).toBeVisible();
+  await expect(page.locator(".stack-cartao")).toHaveCount(18);
+  await expect(page.locator(".stack-cartao a[href^='/diario#pr-']").first()).toBeVisible();
   await page.goto("/stack/todas/");
   const total = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "src", "data", "ferramentas.json"), "utf8")) as unknown[]).length;
   await expect(page.locator("main ul.lista-simples > li")).toHaveCount(total);
@@ -233,22 +239,21 @@ test("mídia: sem requisição a terceiros e sem iframe antes do toque (ADR 005)
   if (await page.locator(".fachada-youtube").count()) expect(html).not.toContain("youtube-nocookie.com/embed");
 });
 
-test("cv: coluna única na ordem do P04, sem foto nem imagem, e variantes mudam só resumo e destaques", async ({ page }) => {
+test("cv: coluna única na ordem do P04, foto só na tela (some no papel), e variantes recortam ao foco (D-R13)", async ({ page }) => {
   await page.goto("/cv/");
   const ordem = ["resumo", "competencias", "experiencia", "formacao"];
   expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
-  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação e idiomas"]);
-  await expect(page.locator("article.cv img, article.cv table")).toHaveCount(0);
-  const secao = (nome: string) => page.locator(`article.cv .cv-secao[data-secao="${nome}"]`).textContent();
-  const base = { experiencia: await secao("experiencia"), competencias: await secao("competencias"), formacao: await secao("formacao"), resumo: await secao("resumo") };
+  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação, certificados e idiomas"]);
+  await expect(page.locator("article.cv table")).toHaveCount(0);
+  await expect(page.locator("article.cv img")).toHaveCount(1);
+  const itens = await page.locator("article.cv .cv-item").count();
+  const certs = await page.locator("article.cv .cv-certificado").count();
   await page.goto("/cv/iiot/");
   expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
   await expect(page.locator("article.cv .cv-destaques a")).toHaveCount(3);
-  // Mesmos fatos: experiência, competências e formação são idênticas; muda o resumo (com os destaques).
-  expect(await secao("experiencia")).toBe(base.experiencia);
-  expect(await secao("competencias")).toBe(base.competencias);
-  expect(await secao("formacao")).toBe(base.formacao);
-  expect(await secao("resumo")).not.toBe(base.resumo);
+  // Variante: mesmos fatos, recortados ao foco da família (menos experiências, competências e certificados).
+  expect(await page.locator("article.cv .cv-item").count()).toBeLessThan(itens);
+  expect(await page.locator("article.cv .cv-certificado").count()).toBeLessThan(certs);
 });
 
 test("print do CV: navegação, contato e rodapé somem; o corpo permanece", async ({ page }) => {
@@ -277,10 +282,10 @@ test("EN: lang, hreflang cruzado, sem selo de revisão (aprovada em 2026-12-08) 
 
 test("W8: link de download do PDF (home e /cv; PT e EN) com `download`, KB no texto e arquivo application/pdf", async ({ page, request }) => {
   const casos = [
-    { rota: "/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
+    { rota: "/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar CV \(PDF\) · \d+ KB$/ },
     { rota: "/cv/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
     { rota: "/cv/iiot/", pdf: "/cv/pedro-fernandes-cv-pt-iiot.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
-    { rota: "/en/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download PDF \(\d+ KB\)$/ },
+    { rota: "/en/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download CV \(PDF\) · \d+ KB$/ },
     { rota: "/en/cv/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download PDF \(\d+ KB\)$/ },
   ];
   for (const c of casos) {

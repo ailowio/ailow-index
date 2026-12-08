@@ -1,0 +1,433 @@
+/*
+ * CV redesenhado (Rodada 2, R3a: P01, P02, P04, T10, A09). Importado por components/paginas/Cv.astro; as regras base do
+ * CV (coluna, títulos, versões) seguem em pedro.css. Mobile primeiro (360/390): uma coluna, nada de largura fixa.
+ * `article.cv` nos seletores para ganhar de empate com pedro.css, qualquer que seja a ordem dos arquivos no bundle.
+ */
+
+/* Cabeçalho: foto, nome e headline lado a lado; contato empilhado abaixo (botões de largura total no celular). */
+article.cv .cv-topo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espaco-2);
+  padding-block-end: var(--espaco-2);
+  border-block-end: var(--traco-fino) solid var(--borda);
+}
+
+article.cv .cv-foto {
+  inline-size: 5.5rem;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--traco-fino) solid var(--borda);
+  background: var(--superficie);
+}
+
+article.cv .cv-identidade {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+article.cv .cv-identidade h1,
+article.cv .cv-identidade p {
+  margin: 0;
+}
+
+article.cv .cv-local {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+article.cv .cv-contato {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+article.cv .cv-contato .botao-acao,
+article.cv .cv-contato .botao-sec {
+  inline-size: 100%;
+}
+
+article.cv .cv-contato-site {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+article.cv .cv-aviso {
+  margin: 0;
+  padding: var(--espaco-1) var(--espaco-2);
+  border-inline-start: 0.25rem solid var(--acento);
+  background: var(--superficie);
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+@media (min-width: 48rem) {
+  article.cv .cv-topo {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--espaco-3);
+  }
+
+  article.cv .cv-foto {
+    inline-size: 7.5rem;
+  }
+
+  article.cv .cv-contato {
+    grid-column: auto;
+    justify-items: stretch;
+    min-inline-size: 14rem;
+  }
+}
+
+/* Competências (T10): grupos de chips. O chip é texto com borda (quina reta, sem cor como único sinal). */
+article.cv .cv-grupos {
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+article.cv .cv-grupo h3 {
+  margin: 0 0 0.375rem;
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+article.cv .cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+article.cv .cv-chips li {
+  margin: 0;
+  padding: 0.25rem 0.625rem;
+  border: var(--traco-fino) solid var(--borda);
+  background: var(--superficie);
+  font-size: var(--texto-pequeno);
+  line-height: 1.3;
+  text-align: start;
+  hyphens: manual;
+}
+
+/* Experiência: linha do tempo curta por cargo; cada item em 3 passos com rótulo. */
+article.cv .cv-cargo {
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+article.cv .cv-cargo > h3 {
+  margin: 0;
+  font-size: var(--texto-subtitulo);
+}
+
+article.cv .cv-linha {
+  position: relative;
+  display: grid;
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0 0 0 var(--espaco-3);
+  list-style: none;
+  border-inline-start: 0.125rem solid var(--borda);
+}
+
+article.cv .cv-item {
+  position: relative;
+  display: grid;
+  gap: var(--espaco-1);
+  margin: 0;
+}
+
+article.cv .cv-item::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: calc(-1 * var(--espaco-3) - 0.4375rem);
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  background: var(--acento);
+}
+
+article.cv .cv-passo {
+  display: grid;
+  gap: 0.125rem;
+}
+
+article.cv .cv-passo p {
+  margin: 0;
+}
+
+article.cv .cv-rotulo {
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+article.cv .cv-passo-resultado {
+  padding: var(--espaco-1) var(--espaco-2);
+  border-inline-start: 0.25rem solid var(--acento);
+  background: var(--superficie);
+}
+
+/* Cartão do resultado é estreito: justificar abre "rios"; fica à esquerda (D-R01, revisão de rios em 360 px). */
+article.cv .cv-passo-resultado p {
+  text-align: start;
+  hyphens: manual;
+}
+
+article.cv .cv-numero {
+  /* Amarelo sobre fundo claro reprova no contraste (1,59:1): o texto usa a cor de leitura e o amarelo vira sublinhado. */
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.12em;
+  font-family: var(--fonte-titulo);
+  font-size: 1.25em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+article.cv .cv-case {
+  margin: 0;
+  font-size: var(--texto-pequeno);
+}
+
+@media (min-width: 48rem) {
+  article.cv .cv-item {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espaco-2);
+  }
+
+  article.cv .cv-case {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Certificados (P02): cartões; 1 coluna no celular, 2 a partir de 48 rem. */
+article.cv .cv-bloco {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+article.cv .cv-certificados {
+  display: grid;
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+article.cv .cv-certificado {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: var(--espaco-1) var(--espaco-2);
+  border: var(--traco-fino) solid var(--borda);
+  border-inline-start: 0.25rem solid var(--acento);
+  background: var(--superficie);
+}
+
+article.cv .cv-certificado p {
+  margin: 0;
+  text-align: start;
+  hyphens: manual;
+}
+
+article.cv .cv-cert-nome {
+  font-weight: 600;
+}
+
+article.cv .cv-cert-emissor,
+article.cv .cv-cert-data {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+article.cv .cv-cert-data {
+  font-family: var(--fonte-mono);
+}
+
+article.cv .cv-prova {
+  margin: 0;
+  font-size: var(--texto-pequeno);
+}
+
+article.cv .cv-lista {
+  margin: 0;
+  padding-inline-start: var(--espaco-3);
+}
+
+@media (min-width: 48rem) {
+  article.cv .cv-certificados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Impressão (PDF do W8): coluna única, sem foto, sem cartão, sem chip; só texto, em ordem de leitura (ATS). */
+@media print {
+  /* A seção inteira não pode ser indivisível (a experiência é a mais longa): só cada item e cada grupo evitam quebra. */
+  article.cv .cv-secao {
+    break-inside: auto;
+  }
+
+  article.cv .cv-foto,
+  article.cv .cv-contato-pdf,
+  article.cv .cv-aviso,
+  article.cv .cv-case {
+    display: none;
+  }
+
+  article.cv .cv-topo {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  article.cv .cv-contato {
+    display: block;
+  }
+
+  article.cv .cv-contato li {
+    display: inline;
+  }
+
+  article.cv .cv-contato li:not(:last-child)::after {
+    content: " · ";
+  }
+
+  article.cv .cv-contato .botao-sec {
+    display: inline;
+    padding: 0;
+    min-block-size: 0;
+    inline-size: auto;
+    border: 0;
+    background: none;
+    color: #000;
+    font-weight: 400;
+  }
+
+  article.cv .cv-chips {
+    display: block;
+  }
+
+  article.cv .cv-chips li {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  article.cv .cv-chips li:not(:last-child)::after {
+    content: " · ";
+  }
+
+  article.cv .cv-grupo {
+    break-inside: avoid;
+  }
+
+  article.cv .cv-grupo h3 {
+    display: inline;
+    margin: 0;
+    color: #000;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  article.cv .cv-grupo h3::after {
+    content: ": ";
+  }
+
+  article.cv .cv-linha {
+    gap: 2mm;
+    padding: 0;
+    border: 0;
+  }
+
+  article.cv .cv-item {
+    display: block;
+    break-inside: avoid;
+  }
+
+  article.cv .cv-item::before {
+    display: none;
+  }
+
+  article.cv .cv-passo,
+  article.cv .cv-passo-resultado {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  article.cv .cv-passo p {
+    display: inline;
+  }
+
+  article.cv .cv-rotulo {
+    color: #000;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  article.cv .cv-rotulo::after {
+    content: ": ";
+  }
+
+  article.cv .cv-passo-resultado::after {
+    content: "";
+  }
+
+  article.cv .cv-numero {
+    color: #000;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  article.cv .cv-certificados {
+    display: block;
+  }
+
+  article.cv .cv-certificado {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  article.cv .cv-certificado p {
+    display: inline;
+    font-size: inherit;
+    color: #000;
+    font-family: inherit;
+  }
+
+  article.cv .cv-cert-nome::after,
+  article.cv .cv-cert-emissor::after {
+    content: ", ";
+  }
+
+  article.cv .cv-bloco {
+    gap: 1mm;
+  }
+}

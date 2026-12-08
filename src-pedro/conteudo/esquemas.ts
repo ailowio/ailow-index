@@ -13,6 +13,15 @@ export const LETRAS = ["A", "B", "C", "D"] as const;
 export const COBERTURAS = ["forte", "parcial", "lacuna"] as const;
 export const NIVEIS = ["producao", "com-apoio", "estudou"] as const;
 export const RESUMO_CASE_MAX = 220;
+/** Glifo de cada cartão de prova da home (Rodada 2, A06): a UI desenha o SVG correspondente. */
+export const ICONES_PROVA = ["cloud", "pulse", "sgi"] as const;
+/** Grupos da stack (Rodada 2, P03/P06), alinhados por posição: o índice de um idioma é o do outro. */
+export const GRUPOS_STACK = {
+  pt: ["Back-end e dados", "Front-end", "IoT e firmware", "IA e automação", "Infra e entrega", "Gestão e processo"],
+  en: ["Back end and data", "Front end", "IoT and firmware", "AI and automation", "Infrastructure and delivery", "Management and process"],
+} as const;
+/** Prova pública dos certificados: a página de certificados do LinkedIn (D-R06); o site não publica código de credencial. */
+export const PROVA_CERTIFICADOS = "https://www.linkedin.com/in/pedro-fernand/details/certifications/";
 
 /** A família de vaga de cada letra do evidence.json (D-P09: A fde, B iiot, C produto, D automacao). */
 export const FAMILIA_DA_LETRA = { A: "fde", B: "iiot", C: "produto", D: "automacao" } as const;
@@ -60,7 +69,17 @@ export const esquemaHome = z.strictObject({
   subheadline: z.string().min(1),
   revisao_pedro: revisao,
   provas: z
-    .array(z.strictObject({ titulo: z.string().min(1), evidencia: idEvidencia, rota: z.string().regex(/^\/(en\/)?cases\/[a-z0-9-]+$/) }))
+    .array(
+      z.strictObject({
+        nome: z.string().min(1),
+        o_que_e: z.string().min(1).max(110),
+        numero: z.string().regex(/\d/, "numero: precisa conter um número"),
+        icone: z.enum(ICONES_PROVA),
+        titulo: z.string().min(1),
+        evidencia: idEvidencia,
+        rota: z.string().regex(/^\/(en\/)?cases\/[a-z0-9-]+$/),
+      }),
+    )
     .length(3),
   ctas: z.strictObject({ cv: z.string().regex(/^\/(en\/)?cv$/), linkedin: z.url(), email: z.string().min(1) }),
 });
@@ -98,10 +117,75 @@ export const esquemaCv = z.strictObject({
   revisao_pedro: revisao,
 });
 
-export const esquemaTrajetoria = z.strictObject({ titulo: z.string().min(1), revisao_pedro: revisao });
-export const esquemaMidia = z.strictObject({ titulo: z.string().min(1), evidencias: z.array(idEvidencia), revisao_pedro: revisao });
+/** Marco da linha do tempo: data, título, 1 linha e a prova (igual à da evidência quando há `evidencia`). */
+const esquemaMarco = z.strictObject({
+  data: z.string().regex(/^\d{4}(-\d{2}){0,2}$/, "AAAA, AAAA-MM ou AAAA-MM-DD"),
+  titulo: z.string().min(1),
+  texto: z.string().min(1).max(200),
+  evidencia: idEvidencia.optional(),
+  prova: z.string().regex(PROVA, "prova: feed:#NNN, https://…, dado:src/data/… ou spec:§N"),
+});
+export const esquemaTrajetoria = z.strictObject({
+  titulo: z.string().min(1),
+  revisao_pedro: revisao,
+  marcos: z.array(esquemaMarco).min(10),
+});
 
-export const esquemaStack = z.array(z.strictObject({ nome: z.string().min(1), nivel: z.enum(NIVEIS), evidencia: idEvidencia })).min(10).max(15);
+const slugVideo = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug de pacote da bancada (public/midia/<slug>)");
+const esquemaVideo = z.strictObject({ slug: slugVideo, titulo: z.string().min(1) });
+export const esquemaMidia = z.strictObject({
+  titulo: z.string().min(1),
+  evidencias: z.array(idEvidencia),
+  revisao_pedro: revisao,
+  /** Os 4 registros públicos; `poster` e `videos` só apontam para arquivos já importados (ADR 008). */
+  registros: z
+    .array(
+      z.strictObject({
+        evidencia: idEvidencia,
+        veiculo: z.string().min(1),
+        data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        titulo: z.string().min(1),
+        texto: z.string().min(1),
+        poster: z
+          .string()
+          .regex(/^\/entrevistas\/[a-z0-9-]+\.webp$/)
+          .optional(),
+        videos: z.array(esquemaVideo),
+      }),
+    )
+    .length(4),
+  /** Episódios da bancada que não são de um dos 4 registros (a UI decide se os mostra). */
+  videos_bancada: z.array(esquemaVideo),
+});
+
+export const esquemaStack = z
+  .array(
+    z.strictObject({
+      nome: z.string().min(1),
+      nivel: z.enum(NIVEIS),
+      evidencia: idEvidencia,
+      grupo: z.enum([...GRUPOS_STACK.pt, ...GRUPOS_STACK.en]),
+      como_uso: z.string().min(1),
+      problema: z.string().min(1),
+    }),
+  )
+  .min(10)
+  .max(20);
+
+/** 10 certificados do LinkedIn (P02): emissor e mês/ano, sem código de credencial (D-R06). */
+export const esquemaCertificados = z.strictObject({
+  prova: z.literal(PROVA_CERTIFICADOS),
+  itens: z
+    .array(
+      z.strictObject({
+        id: idEvidencia,
+        nome: z.strictObject({ pt: z.string().min(1), en: z.string().min(1) }),
+        emissor: z.string().min(1),
+        emissao: z.string().regex(/^\d{4}-\d{2}$/, "AAAA-MM"),
+      }),
+    )
+    .length(10),
+});
 
 export const esquemaVariantes = z.record(
   z.enum(LETRAS),
@@ -112,6 +196,11 @@ export const esquemaVariantes = z.record(
       .length(SECOES_CV.length)
       .refine((o) => new Set(o).size === SECOES_CV.length, "ordem_secoes deve ser uma permutação das 4 seções"),
     cases_destaque: z.array(slugCase).min(1),
+    /** Posições (0 a 4) dos grupos de competências do foco da família, na ordem de exibição (D-R13). */
+    grupos_competencias: z.array(z.number().int().min(0).max(4)).min(1),
+    /** Ids de `certificados.json` que ficam na variante (os mais relevantes à família). */
+    certificados: z.array(idEvidencia).min(1),
     resumo: z.string().min(1),
+    resumo_en: z.string().min(1),
   }),
 );

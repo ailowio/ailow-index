@@ -3,7 +3,6 @@ titulo: "Pulse: industrial IoT from sensor to database"
 cliente: "Copel (printing and textile manufacturer)"
 periodo: "Feb 2026 to Dec 2026"
 status: "producao"
-revisao_pedro: pendente
 stack: ["ESP32", "FreeRTOS", "LittleFS", "MQTT", "Mosquitto", "Python", "Postgres", "RLS", "Docker", "Docker Swarm", "GitHub Actions", "Playwright", "k6", "PWA"]
 evidencias: ["pulse-firmware-v1-0", "pulse-firmware-v1-2-freertos", "pulse-firmware-v1-3-v1-4", "pulse-firmware-v1-5-buffer-flash", "pulse-broker-mqtt-firmware-v1-6", "pulse-firmware-v1-8", "pulse-mvp-desmontado", "pulse-subcontagem-firmware-v1-9", "pulse-piloto-novo-fabrica", "pulse-coletor-mqtt-postgres", "pulse-v1-0-0", "pulse-read-model-p95", "pulse-rodadas-v1-1-a-v1-2-2", "pulse-cadastro-maquinas-auditoria", "gestao-nr10-nr12-quadro-de-comando"]
 familias: ["B", "A"]

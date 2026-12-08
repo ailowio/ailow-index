@@ -1,7 +1,6 @@
 ---
 familia: "fde"
 titulo: "Forward Deployed Engineer / AI Solutions"
-revisao_pedro: pendente
 por_que_eu:
   - "I take systems to production with a real customer: Ailow Cloud with discovery on Oct 26–29, 2026 and v1.0.0 in production on Nov 13, 2026; Pulse v1.0.0 about 15 hours after the first commit of the new repository."
   - "I diagnose in the field and say what broke: firmware undercounting and boot loops, RNF-02 failed in three rounds, an eight-loom MVP taken apart."

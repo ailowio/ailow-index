@@ -30,7 +30,7 @@ const requisitos = dados.requisitos.map((q) => ({
 const cases = await Promise.all(dados.cases.map(async (slug) => ({ slug, dados: (await lerCase(slug, idioma)).dados })));
 ---
 
-<Base titulo={dados.titulo} idioma={idioma} alternativas={temEn ? alternativasDe(`para/${familia}`) : undefined} revisaoPendente={idioma === "en"}>
+<Base titulo={dados.titulo} idioma={idioma} alternativas={temEn ? alternativasDe(`para/${familia}`) : undefined}>
   <article>
     <h1><Texto texto={dados.titulo} /></h1>
 

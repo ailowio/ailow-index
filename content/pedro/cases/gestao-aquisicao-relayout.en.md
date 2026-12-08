@@ -3,7 +3,6 @@ titulo: "Management: acquiring a competitor and a new factory layout"
 cliente: "Copel (printing and textile manufacturer)"
 periodo: "2015 to 2026"
 status: "producao"
-revisao_pedro: pendente
 stack: []
 evidencias: ["gestao-socio-gestor-copel", "gestao-aquisicao-concorrente", "gestao-relayout-sebrae-senai", "gestao-nr10-nr12-quadro-de-comando", "formacao-fiec-iel-2025"]
 familias: ["C", "B", "A"]

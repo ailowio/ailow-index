@@ -1,0 +1,21 @@
+---
+// SVG 24x24 de traço (quina reta), o mesmo do apex. Decorativo: o rótulo vem do texto ao lado.
+interface Props {
+  glifo: string;
+  class?: string;
+}
+const { glifo, class: classe = "glifo" } = Astro.props;
+---
+
+<svg
+  class={classe}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="square"
+  stroke-linejoin="miter"
+  set:html={glifo}
+/>
