@@ -117,4 +117,14 @@ Registro dos testes antigos que mudaram de expectativa, cada um por uma regra eq
 ### D-R14 — Posicionamento e fatos novos (A04, A05, D-R02, D-R03)
 - Headline PT/EN trocada em `home.*` e `cv.*` (ver `03-posicionamento.md`, seção "Rodada 2"). Nenhum teste travava a frase antiga.
 - Fatos novos no texto, todos com fonte: "Copel, empresa da família" (trajetória do apex: "Entra na empresa da família"); "SaaS multiempresa para lojistas" (case do Cloud). Nada de disponibilidade, saída da Copel ou estrutura de gestão (D-R03).
-- Fora por falta de fonte: o ano do MBA segue como o do LinkedIn (feed #5); o eval do Agente SGI (o case diz que ainda não foi conferido, a evidência traz 80,4% para 98,1%: não usei); código de credencial dos certificados (D-R06).
+- Fora por falta de fonte: o ano do MBA segue como o do LinkedIn (feed #5); código de credencial dos certificados (D-R06). Nota do orquestrador: o eval do Agente SGI (80,4% → 98,1%) já estava no case e no feed #091, confirmado pelo Pedro na v1.19.0; a R1 só não o repetiu em outras páginas.
+
+### D-R20 — Casca e home da rodada 2 (sessão R2, 2026-12-08)
+
+- **Grade e faixa de ícones (T05/P10):** fonte única `src-pedro/config/apps.ts` (6 apps, PT e EN, glifos do apex mais 3 novos). A grade fica na home logo depois do contato (é a navegação do site e cabe na segunda dobra); nas demais páginas a faixa compacta de 6 colunas substitui o menu de texto. Página atual: `aria-current="page"`; numa subpágina da seção, `aria-current="true"`.
+- **Seletor de idioma (T09):** bandeira SVG inline do idioma de destino; sem `alternativas` declaradas, o link aponta para o caminho equivalente (`/x` e `/en/x`). O `<link rel="alternate">` continua só onde o par está declarado.
+- **Topo da home (T03):** centralizado no celular (até 47,99 rem), à esquerda no desktop. Motivo: o quadro de vídeo e o botão de CV em largura total ficam alinhados com o título.
+- **Texto justificado (D-R01):** `.corpo p/li` e `.cv-secao p/li` com `text-align: justify` e `hyphens: auto`; cartões e subheadline ficam à esquerda.
+- **Fundo (A08):** só `background-image` do `body` (brilho radial na cor de acento e grade de 32/128 px a 4–6 %); referências em `rodada-2/referencias-fundo.md`.
+- **Exceção D-R04:** o quadro de vídeo placeholder está documentado no próprio `QuadroVideo.astro` (revisão 2026-12-15).
+- **Teste antigo alterado (regra equivalente nova):** `e2e/pedro/pedro.e2e.ts`, teste "W8: link de download do PDF": na home PT/EN o botão principal do contato passou de "Baixar PDF (N KB)" para "Baixar CV (PDF) · N KB" (EN: "Download CV (PDF) · N KB"), pelo pedido T01 ("Baixar CV (PDF)"). A rota `/cv` mantém "Baixar PDF (N KB)". Nenhuma regra foi afrouxada: o href, o `download`, o content-type e o magic `%PDF-` seguem conferidos.

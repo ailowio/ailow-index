@@ -1,0 +1,38 @@
+---
+import type { Idioma } from "../config/site";
+
+/*
+ * Quadro 16:9 da apresentação (A02/A07).
+ * EXCEÇÃO D-R04 (PROTOCOLO §7): o CLAUDE.md proíbe "episódio de vídeo a produzir" em conteúdo público. Este quadro é
+ * um placeholder pedido explicitamente pelo Pedro em 2026-12-08: foto como pôster, rótulo, sem player e sem prometer
+ * data. O site segue noindex. REVISAR em 2026-12-15 ou quando o vídeo chegar pela bancada (ADR 008), o que vier antes.
+ * Quando houver arquivo: passe `src` (arquivo local, nunca YouTube), `poster` e `track` (legenda .vtt) e o quadro
+ * vira <video controls preload="none">; nenhum byte do vídeo é pedido antes do toque.
+ */
+interface Props {
+  idioma: Idioma;
+  /** Vídeo local (ex.: /midia/apresentacao.mp4). Sem ele, só o pôster. */
+  src?: string;
+  /** Pôster local. */
+  poster?: string;
+  /** Legenda WebVTT local (obrigatória quando houver `src`). */
+  track?: string;
+}
+const { idioma, src, poster = "/pedro-foto/pedro-480.webp", track } = Astro.props;
+const rotulo = idioma === "en" ? "Video introduction" : "Apresentação em vídeo";
+const alt = "Pedro Fernandes";
+---
+
+<figure class="quadro-video">
+  {src ? (
+    <video controls preload="none" poster={poster} playsinline>
+      <source src={src} />
+      {track && <track kind="captions" src={track} srclang={idioma === "en" ? "en" : "pt-BR"} label={idioma === "en" ? "English" : "Português"} default />}
+    </video>
+  ) : (
+    <>
+      <img src={poster} alt={alt} width="480" height="480" decoding="async" />
+      <figcaption>{rotulo}</figcaption>
+    </>
+  )}
+</figure>

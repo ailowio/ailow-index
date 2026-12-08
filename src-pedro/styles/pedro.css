@@ -10,6 +10,18 @@
   box-sizing: border-box;
 }
 
+:root {
+  --fundo-brilho: 9%;
+  --fundo-grade: rgb(255 255 255 / 0.04);
+  --fundo-grade-2: rgb(255 255 255 / 0.06);
+}
+
+:root[data-tema="claro"] {
+  --fundo-brilho: 7%;
+  --fundo-grade: rgb(0 0 0 / 0.04);
+  --fundo-grade-2: rgb(0 0 0 / 0.06);
+}
+
 html {
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
@@ -21,7 +33,21 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--fundo);
+  background-color: var(--fundo);
+  /* Fundo (A08, docs/pedro/rodada-2/referencias-fundo.md): brilho radial na cor da marca no topo e grade técnica de
+     duas escalas, só com gradientes (sem imagem, sem fixed, sem blur). Sutil: o contraste do texto não muda. */
+  background-image:
+    radial-gradient(60rem 26rem at 50% -8rem, color-mix(in srgb, var(--acento) var(--fundo-brilho), transparent), transparent 70%),
+    linear-gradient(var(--fundo-grade-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fundo-grade-2) 1px, transparent 1px),
+    linear-gradient(var(--fundo-grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fundo-grade) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    128px 128px,
+    128px 128px,
+    32px 32px,
+    32px 32px;
   color: var(--texto);
   font-family: var(--fonte-corpo);
   font-size: var(--texto-base);
@@ -180,32 +206,204 @@ a {
   gap: var(--espaco-1);
 }
 
+/* T09: seletor de idioma com a bandeira do idioma de destino (SVG inline). */
 .idioma {
   display: inline-flex;
   align-items: center;
+  gap: 0.375rem;
   min-block-size: var(--alvo);
   padding-inline: var(--espaco-1);
+  color: var(--texto);
+  font-family: var(--fonte-mono);
   font-size: var(--texto-pequeno);
+  text-decoration: none;
+  touch-action: manipulation;
 }
 
+.bandeira {
+  inline-size: 1.75rem;
+  block-size: 1.25rem;
+  border: var(--traco-fino) solid var(--borda-ui);
+}
+
+/* T05/P10: ícones de app. Mesmo desenho do apex (quadrado de traço 24x24, quina reta, rótulo de uma palavra). */
+.app {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.375rem;
+  min-block-size: var(--alvo);
+  color: var(--texto);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-tile {
+  display: grid;
+  place-items: center;
+  background: var(--icone-fundo);
+  color: var(--icone-traco);
+  border: var(--traco-fino) solid var(--linha);
+  border-radius: var(--raio-0);
+  box-shadow: inset 0 -0.25rem 0 var(--acento);
+}
+
+.app-rotulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.glifo {
+  display: block;
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+/* Grade da home: 3 colunas em 360/390 px, 6 em tela larga. */
+.apps-grade ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espaco-3) var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apps-grade .app-tile {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.apps-grade .app-rotulo {
+  font-size: 1.125rem;
+}
+
+/* Faixa compacta das páginas internas: os mesmos 6 ícones numa linha; sem rolagem da página (a faixa rola só se não couber). */
 .nav {
   border-block-end: var(--traco-fino) solid var(--borda);
 }
 
-.nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--espaco-2);
+.faixa-apps ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
   margin: 0;
-  padding: 0 var(--espaco-2);
+  padding: var(--espaco-1);
   list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.nav a {
-  display: inline-flex;
+.faixa-apps .app {
+  gap: 0.125rem;
+  padding-block: 0.25rem;
+  min-inline-size: 0;
+}
+
+.faixa-apps .app-tile {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  box-shadow: inset 0 -0.1875rem 0 var(--acento);
+}
+
+.faixa-apps .glifo {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.faixa-apps .app-rotulo {
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Toque e página atual (depois dos tamanhos, por especificidade): o tile vira acento cheio; o rótulo da página atual
+   também fica sublinhado, para não depender só de cor. */
+.app:active .app-tile,
+.app[aria-current] .app-tile {
+  background: var(--acento);
+  color: var(--sobre-acento);
+  box-shadow: none;
+}
+
+.app[aria-current] .app-rotulo {
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 0.1875rem;
+  text-underline-offset: 0.2em;
+}
+
+/* A02/A07 (exceção D-R04, ver QuadroVideo.astro): quadro 16:9; sem vídeo, a foto à esquerda e o rótulo ao lado. */
+.quadro-video {
+  position: relative;
+  display: flex;
   align-items: center;
-  min-block-size: var(--alvo);
-  font-size: var(--texto-pequeno);
+  margin: 0;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  /* A foto é um quadrado da altura do quadro (9/16 da largura); o rótulo ocupa o resto. */
+  padding-inline-start: calc(56.25% + var(--espaco-2));
+  overflow: hidden;
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-inline-start: var(--traco-borda) solid var(--acento);
+}
+
+.quadro-video img {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: block;
+  block-size: 100%;
+  inline-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.quadro-video figcaption {
+  padding-inline-end: var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(0.9375rem, 4.4vw, var(--texto-subtitulo));
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  /* Nunca parte a palavra ao meio (o body usa overflow-wrap: anywhere). */
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+@media (min-width: 48rem) {
+  .quadro-video {
+    max-inline-size: 40rem;
+  }
+
+  .apps-grade ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.quadro-video:has(video) {
+  padding-inline-start: 0;
+}
+
+.quadro-video video {
+  inline-size: 100%;
+  block-size: 100%;
+  background: #000;
+}
+
+/* Topo da home: centralizado no celular (decisão R2, ver DECISOES), à esquerda no desktop. */
+@media (max-width: 47.99rem) {
+  .topo-home {
+    justify-items: center;
+    text-align: center;
+  }
 }
 
 .conteudo {
@@ -294,28 +492,91 @@ a {
   border-block-start: var(--traco-fino) solid var(--borda);
 }
 
+/* T01: um bloco só. Celular: botões empilhados, largura total; a partir de 48rem, em linha. */
 .contato-lista {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espaco-1) var(--espaco-3);
+  display: grid;
+  gap: var(--espaco-1);
   margin: 0;
   padding: 0;
   list-style: none;
+  inline-size: 100%;
 }
 
-/* CV: o botão da página e, ao lado, o link de download do PDF (W8). */
-.contato-cv {
-  display: flex;
-  flex-wrap: wrap;
+.contato-lista > li {
+  min-inline-size: 0;
+}
+
+.contato-lista .botao-acao,
+.botao-sec {
+  inline-size: 100%;
+}
+
+.botao-sec {
+  display: inline-flex;
   align-items: center;
-  gap: var(--espaco-1) var(--espaco-2);
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-block-size: var(--alvo);
+  padding-inline: var(--espaco-3);
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-0);
+}
+
+.botao-sec:active {
+  background: var(--superficie);
+  border-color: var(--acento);
+}
+
+.glifo-botao {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
 .contato-link {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--alvo);
+}
+
+/* CV: o botão principal e, logo abaixo, o link para o CV na web (texto, alvo de 2 rem: WCAG 2.5.8). */
+.contato-cv {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+}
+
+.contato-cv .contato-link {
+  min-block-size: 2rem;
+  font-size: var(--texto-pequeno);
+}
+
+@media (max-width: 47.99rem) {
+  .conteudo {
+    gap: var(--espaco-3);
+  }
+}
+
+@media (min-width: 48rem) {
+  .contato-lista {
+    grid-template-columns: auto auto auto;
+    justify-content: start;
+    align-items: start;
+    gap: var(--espaco-1) var(--espaco-2);
+  }
+
+  .contato-lista .botao-acao,
+  .botao-sec {
+    inline-size: auto;
+  }
+
+  .contato-cv {
+    justify-items: start;
+  }
 }
 
 .contato-rotulo {
@@ -382,6 +643,17 @@ a {
 
 .ev-titulo {
   font-weight: 600;
+}
+
+/* T03/D-R01: parágrafo longo justificado e com hifenização (o `lang` está no <html>). Contraponto: WCAG 1.4.8 (AAA)
+   desaconselha justificado; o alvo é AA e o pedido do Pedro é explícito. Revisar se aparecerem "rios" em 360 px. */
+.corpo p,
+.corpo li,
+.cv-secao p,
+.cv-secao li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* Corpo em Markdown: texto corrido, listas e tabelas legíveis em 390 px. */
@@ -649,6 +921,63 @@ a {
   font-size: var(--texto-pequeno);
 }
 
+/* A06/T03: cartões de prova. O cartão inteiro é o link (título sem sublinhado em bloco); empilhados no celular,
+   3 colunas de mesma altura a partir de 1024 px (a grade estica as células; a prova fica no pé do cartão). */
+.provas {
+  align-items: stretch;
+}
+
+.card-prova {
+  position: relative;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+}
+
+.glifo-prova {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0.375rem;
+  color: var(--icone-traco);
+  background: var(--icone-fundo);
+  border: var(--traco-fino) solid var(--linha);
+  box-shadow: inset 0 -0.1875rem 0 var(--acento);
+}
+
+.card-prova h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.card-prova h3 a {
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-prova .ev-prova {
+  align-self: end;
+}
+
+.card-prova .ev-prova a {
+  position: relative;
+  z-index: 1;
+}
+
+.prova-oque {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+@media (min-width: 64rem) {
+  .provas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Impressão (W8 gera o PDF a partir de `article.cv`): papel branco, tinta preta, sem cromo do site. */
 @media print {
   @page {
@@ -666,6 +995,8 @@ a {
   .pular,
   .cabecalho,
   .nav,
+  .apps-grade,
+  .faixa-apps,
   .conteudo .contato,
   .rodape-pedro,
   .cv-versoes,

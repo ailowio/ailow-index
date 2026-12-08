@@ -2,8 +2,10 @@
 import { CONTATO, type Idioma } from "../config/site";
 import { UI } from "../conteudo/ui";
 import { pdfDoCv } from "../lib/cv-pdf";
+import GlifoSvg from "./GlifoSvg.astro";
 
-// P17: contato visível em toda página, sem formulário. LinkedIn, CV e e-mail (confirmado pelo Pedro em 2026-12-08).
+// P17/T01: contato visível em toda página, sem formulário. Um bloco só: botão principal (baixar o CV em PDF), depois
+// LinkedIn e e-mail como botões secundários com ícone, empilhados no celular. O e-mail foi confirmado pelo Pedro em 2026-12-08.
 // A home passa os `ctas` do próprio frontmatter e se encarrega de mostrá-los acima da dobra (Base `semContato`).
 interface Props {
   idioma: Idioma;
@@ -15,15 +17,35 @@ const cv = ctas?.cv ?? (idioma === "en" ? "/en/cv" : "/cv");
 const linkedin = ctas?.linkedin ?? CONTATO.linkedin;
 const email = ctas?.email ?? CONTATO.email;
 const pdf = pdfDoCv(idioma);
+const GLIFO_CV = '<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>';
+const GLIFO_LINKEDIN = '<rect x="3" y="3" width="18" height="18"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13c0-2 1.5-3 3-3s2 1 2 3v4"/>';
+const GLIFO_EMAIL = '<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>';
 ---
 
 <section class="contato" aria-label={t.contato}>
   <ul class="contato-lista">
     <li class="contato-cv">
-      <a class="botao-acao" href={cv}>{t.baixarCv}</a>
-      {pdf && <a class="contato-link" href={pdf.href} download data-cv-pdf>{t.baixarPdf} ({pdf.kb} KB)</a>}
+      {pdf ? (
+        <a class="botao-acao" href={pdf.href} download data-cv-pdf>
+          <GlifoSvg glifo={GLIFO_CV} class="glifo-botao" />
+          <span>{t.baixarCvPdf} · {pdf.kb} KB</span>
+        </a>
+      ) : (
+        <a class="botao-acao" href={cv}><span>{t.verCv}</span></a>
+      )}
+      <a class="contato-link" href={cv}>{t.verCvOnline}</a>
     </li>
-    <li><a class="contato-link" href={linkedin} rel="me noopener">{t.linkedin}</a></li>
-    <li class="contato-email"><span class="contato-rotulo">{t.email}:</span> <a class="contato-link" href={`mailto:${email}`}>{email}</a></li>
+    <li>
+      <a class="botao-sec" href={linkedin} rel="me noopener">
+        <GlifoSvg glifo={GLIFO_LINKEDIN} class="glifo-botao" />
+        <span>{t.linkedin}</span>
+      </a>
+    </li>
+    <li class="contato-email">
+      <a class="botao-sec" href={`mailto:${email}`}>
+        <GlifoSvg glifo={GLIFO_EMAIL} class="glifo-botao" />
+        <span>{email}</span>
+      </a>
+    </li>
   </ul>
 </section>
