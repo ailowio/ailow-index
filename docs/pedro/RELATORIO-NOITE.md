@@ -1,5 +1,22 @@
 # Relatório da noite — 2026-12-07/08 (sessão EXECUTORA)
 
+## Atualização de 2026-12-08, manhã (prevalece sobre o resto)
+
+- **Deploy da v1.19.0 parado no Approve:** https://github.com/ailowio/ailow-index/actions/runs/48084087904. O deploy antigo da v1.18.0 (run 48019909584) foi cancelado, sem aprovação. Nada foi aprovado pelo agente (L-0027).
+- **Por que os PRs estavam vermelhos:** o `/cv` do subdomínio tinha CLS de 0,236, porque a lista de versões mudava de 3 para 2 linhas quando a fonte carregava. O Lighthouse dava 0,88, e o relatório tinha chamado isso de oscilação, mas o problema era fixo. Com as fontes pré-carregadas, a nota foi para 1,0. Lição L-0058.
+- **#51 mergeado como v1.19.0**, com as respostas do Pedro às 10 perguntas abaixo:
+  - headline para várias funções;
+  - Gmail como contato;
+  - MBA fev/2024–abr/2025, como no LinkedIn;
+  - aquisição na home e no CV;
+  - eval do Agente SGI de 80,4% para 98,1%, também na #091;
+  - UI do Pulse pública;
+  - nenhum selo "pendente";
+  - versão EN sem selo de revisão.
+- **Site alinhado às conversas desde o deploy de 24/11:** o `/pulse` e o Vem aí mostram o Pulse v1.2.2 em produção, com tela, e o `/cloud` mostra a 1.13.0.
+- **Indexação:** o subdomínio continua noindex. Ligar é um PR que troca `PEDRO_PUBLIC_LAUNCH` e tira o `X-Robots-Tag` do nginx e do Traefik.
+- **Dependabot:** o #48 (minimatch) e o #50 (devDependencies, com o schema do Biome 2.6.10 e 6 supressões locais de lint com motivo) entram no `main` quando o CI passar. Não exigem deploy.
+
 ## ⚠ Topo: deploy e revisão
 
 - **Deploy da v1.18.0 disparado e PARADO NO APPROVE (aguardando você):** https://github.com/ailowio/ailow-index/actions/runs/48019909584 — job `implantar em producao` em `waiting` no Environment `producao`. **Nada foi aprovado pelo agente** (L-0027). Enquanto você não aprovar, produção segue na v1.17.0 e `pedro.ailow.com.br` continua respondendo com o certificado padrão do Traefik.
