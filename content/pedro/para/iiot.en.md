@@ -55,4 +55,4 @@ Safety comes before measuring: on May 25, 2026 I reorganized the control panel o
 | Cloud (AWS) | Move the MQTT-to-Postgres collector, with synthetic data, to a managed cloud, with minimal IAM | Diary entry with a public repository and measured cost | Feb 6, 2027 |
 | Python as a primary language | New pieces of the plan (RAG, dbt) in Python, with tests and typing | Public repositories in the diary | Mar 8, 2027 |
 | Formal degree in Computing or Engineering | Does not close in 90 days. My education is Business Administration (UFC, 2021) and an MBA (FGV); field firmware work and documented diagnosis make up for it. Evaluate a recognized technical certification | This page; the certification, if done, goes under Education | decision by Mar 8, 2027 |
-| Firmware v1.9 check | Count by hand and compare with the database to close the validation | Update to the diary entry and to the Pulse case | {{PREENCHER: date of the v1.9 check}} |
+| Firmware v1.9 check | Count by hand and compare with the database to close the validation | Update to the diary entry and to the Pulse case | Next 60 days |

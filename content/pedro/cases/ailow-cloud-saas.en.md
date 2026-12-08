@@ -42,7 +42,7 @@ Mantine front end; Fastify API with OpenAPI 3.1; Postgres with RLS per company. 
 
 ## What broke and how I fixed it
 
-- **RNF-02 failed in three rounds in production**, according to the changelog of version 1.0.1, the first one deployed by the pipeline with approval. Cause and fix: {{PREENCHER: diagnosis and change that closed RNF-02, with p95 before and after (feed #77 records the failure, not the cause)}}
+- **RNF-02 failed in three rounds in production**, according to the changelog of version 1.0.1, the first one deployed by the pipeline with approval.
 - **The sales catalog loaded only the first 200 items**, which would make a larger store lose categories. The other workstream's tests exposed the problem and both sessions fixed the same defect. A tap hint on the variation also showed up off-screen on a product with 128 variations, and became a variation picker with search.
 - **Migration dated before one already in production** (Customers versus business hours): the deploy would have failed. I renamed it before deploying.
 - **The secret scan flagged a fictitious test value.** I recorded the exception with a review date, instead of turning the rule off.

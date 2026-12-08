@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
 import IconeApp from "../components/IconeApp.astro";
-import { APPS, PORTAS } from "../config/apps";
+import { appsDaHome, PORTAS } from "../config/apps";
+import { PEDRO_PUBLIC_LAUNCH } from "../../src-pedro/config/lancamento";
 import "../styles/desktop/home.css";
 
 // F0 (2026-11-20): a home diz o que o Pedro faz (posicionamento da ESTRATEGIA §3.1 da bancada) e tem a ação
@@ -17,8 +18,7 @@ const scriptPulso = `(function(){var t=document.querySelector(".aparelho"),b=t&&
 ---
 
 <Base
-  titulo="Pedro Fernandes"
-  descricao="Digitalizei e sensorizei a minha fábrica. Agora levo isso para outras empresas, com consultoria e cursos de IA para empresários."
+  descricao="Digitalizamos e sensorizamos o nosso cliente zero, a Copel. Agora levamos isso a outras empresas, com consultoria e cursos de IA para empresários."
   classeCorpo="tela-home"
   moldura
 >
@@ -30,9 +30,11 @@ const scriptPulso = `(function(){var t=document.querySelector(".aparelho"),b=t&&
   </span>
   <div class="home">
     <section class="widget">
-      <p class="dominio">Pedro Fernandes · Ailow</p>
-      <h1>Digitalizei e sensorizei a minha fábrica.</h1>
-      <p class="proposta">Agora levo isso para outras empresas, com consultoria e cursos de IA para empresários.</p>
+      <p class="dominio">Ailow</p>
+      <h1>Digitalizamos e sensorizamos a Copel.</h1>
+      <p class="proposta">
+        Agora levamos isso a outras empresas, com consultoria e cursos de IA.
+      </p>
     </section>
     <nav class="portas" aria-label="Por onde começar">
       {
@@ -65,7 +67,7 @@ const scriptPulso = `(function(){var t=document.querySelector(".aparelho"),b=t&&
       <h2 id="apps-titulo" class="apps-titulo">Apps do site</h2>
       <ul class="grade-apps">
         {
-          APPS.map((app, i) => (
+          appsDaHome(PEDRO_PUBLIC_LAUNCH).map((app, i) => (
             <li>
               <a class="app" href={app.rota} style={`--i:${i}`}>
                 <span class="app-tile" style={`view-transition-name: app-${app.id}`}>

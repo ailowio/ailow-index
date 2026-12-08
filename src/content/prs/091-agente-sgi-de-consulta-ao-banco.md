@@ -15,4 +15,4 @@ Em 25 de novembro de 2026 o SGI ganhou o Agente SGI: um chat só de leitura que 
 
 No dia seguinte fiz uma rodada de precisão guiada pelo curso de IA generativa que tenho no harness. Os números passaram a vir de funções do banco que conferem com as telas do financeiro e do painel; um verificador barra resposta com número que não está nas fontes; perguntas que ninguém previu passam por uma consulta tipada montada pelo servidor sobre uma lista fechada de views, e o modelo não escreve SQL. O agente enxerga só o que cada usuário pode ver, mostra os passos enquanto trabalha, lista as fontes, tem botão de parar, feedback com correção e memória por usuário e da empresa com cartão de confirmação.
 
-A rodada foi medida com um conjunto próprio de perguntas, antes e depois. Os números entram aqui quando eu conferir o eval; até lá, o que a entrada afirma é o desenho do agente, não o resultado.
+A rodada foi medida com um conjunto próprio de 107 perguntas, antes e depois, com o número certo conferido por SQL: o acerto foi de 80,4% para 98,1%, e nas perguntas fora do roteiro, de 46% para 100%. O agente está em produção.

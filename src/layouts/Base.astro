@@ -31,7 +31,7 @@ interface Props {
 const { titulo, descricao, indexar = true, classeCorpo, moldura = false, rodape = true } = Astro.props;
 const tituloPagina = titulo ? `${titulo} | ${SITE.nome}` : SITE.nome;
 const urlPagina = urlCanonica(Astro.url.pathname);
-const descricaoPreview = descricao ?? "Pedro Fernandes, da Ailow: sistemas, sensores e IA para empresas.";
+const descricaoPreview = descricao ?? "Ailow: sistemas, sensores e IA para empresas.";
 const imagemPreview = `${SITE.url}${OG_IMAGEM.caminho}`;
 
 // Tema sem flash (ADR 003, D6): roda antes da pintura. Padrão do sistema; a escolha do usuário vence.

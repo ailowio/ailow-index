@@ -8,7 +8,7 @@ export { RESUMO_MAX } from "../changelog/tipos";
 export const TOPO = {
   titulo: "Diário de obra",
   subtitulo: "cada entrega, com data e prova",
-  descricao: "Diário de obra do Pedro Fernandes: cada entrega, com data e prova, em leitura para empresários e para técnicos.",
+  descricao: "Diário de obra da Ailow: cada entrega, com data e prova, em leitura para empresários e para técnicos.",
 } as const;
 
 export const LENTE = {
@@ -26,7 +26,7 @@ export const LENTE = {
  * (iot), o sistema de gestão da fábrica (sgi) e o produto em produção para a loja piloto (cloud).
  */
 export const VISITA = {
-  titulo: "Os 3 que eu mostraria numa visita",
+  titulo: "Os 3 que mostramos numa visita",
   criterio:
     "Uma por frente (chão de fábrica, sistema da fábrica e produto para cliente), todas confirmadas e entregues, fora das que ainda estão em validação.",
   numeros: [47, 69, 78],

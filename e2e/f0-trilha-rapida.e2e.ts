@@ -178,7 +178,7 @@ test.describe("home", () => {
 
   test("diz o que o Pedro faz no título principal", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("Digitalizei e sensorizei a minha fábrica");
+    await expect(page.locator("h1")).toContainText("Digitalizamos e sensorizamos a Copel");
     await expect(page.locator(".home")).toContainText("consultoria");
     await expect(page.locator(".home")).toContainText("cursos de IA");
   });

@@ -23,7 +23,7 @@ Este app herda `D:\apps\harness`. Antes de qualquer trabalho:
 ## Conteúdo público (o que nunca entra)
 IP, segredo, certificado, tópico MQTT, número de fatura, id de projeto Supabase, JSON de fluxo n8n,
 nome de cliente/prospect sem ok, projeto pessoal privado, KPI do SGI sem claim confirmado, feature que não existe
-(venda por voz, UI do Pulse), episódio de vídeo "a produzir". Material do `_scratch/` e do acervo do Cloud não é copiado.
+(venda por voz; a UI do Pulse existe e é pública desde 2026-12-08, ok do Pedro), episódio de vídeo "a produzir". Material do `_scratch/` e do acervo do Cloud não é copiado.
 
 ## Segurança
 - `.env` real nunca é lido nem colado; o site não usa variáveis (ver `.env.example`).

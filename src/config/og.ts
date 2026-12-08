@@ -6,5 +6,5 @@ export const OG_IMAGEM = {
   caminho: "/og/ailow.png",
   largura: 1200,
   altura: 630,
-  alt: "Pedro Fernandes, da Ailow: digitalizei e sensorizei a minha fábrica; agora levo isso para outras empresas.",
+  alt: "Ailow: digitalizamos e sensorizamos o nosso cliente zero, a Copel; agora levamos isso a outras empresas. Foto de Pedro Fernandes, fundador.",
 } as const;

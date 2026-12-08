@@ -4,6 +4,16 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-08
+
+### Alterado
+- **ailow.com.br fala como empresa** (Fase 6 da SPEC do subdomínio; `docs/pedro/04-separacao-ailow.md`): textos institucionais em voz B2B, h1 "Digitalizamos e sensorizamos a Copel.", colunas do Vem aí com "Usamos / Estamos testando / Estamos construindo". O link do bloco "Fundador" e os 301 das rotas pessoais estão prontos, desligados enquanto `PEDRO_PUBLIC_LAUNCH` for falso.
+- **Estado real dos apps no site:** o `/pulse` mostra o Ailow Pulse v1.2.2 em produção (planta com cartões ao vivo, tela da máquina, PIN por papel) em vez de "ainda não há tela"; o Vem aí ganha o card do Pulse em uso, tira o coletor antigo e põe a conferência formal da v1.9 como próximo passo; o `/cloud` mostra a versão 1.13.0. A UI do Pulse passa a ser conteúdo público (ok do Pedro, 2026-12-08).
+- **pedro.ailow.com.br com as respostas do Pedro:** headline para várias funções (software, Industrial IoT e IA aplicada), e-mail de contato, MBA FGV fev/2024–abr/2025 (LinkedIn), aquisição de uma concorrente na home e no CV, eval do Agente SGI (107 perguntas, 80,4% → 98,1%; fora do roteiro, 46% → 100%) também na entrada #091, 27 máquinas cadastradas com sensor no Pulse. Nenhum selo "pendente" sobra no subdomínio, e a versão EN deixa de mostrar "revisão pendente". CV em PDF regenerado.
+
+### Corrigido
+- `/cv` do subdomínio com CLS 0,236 (a lista de versões quebrava em 3 linhas com a fonte provisória e em 2 com a Barlow): as fontes de texto são pré-carregadas, e o Lighthouse do `/cv` vai de 0,88 para 1,0.
+
 ## [1.18.0] - 2026-12-08
 
 ### Adicionado

@@ -57,7 +57,7 @@ React com Ant Design no front, Postgres no Supabase com as regras de estoque no 
 - Dez módulos na v2 (sete entre 9 e 20/10/2026).
 - Estoque: 10 funções do banco que gravam no estoque conferidas antes de fechar o lançamento direto (24/11/2026).
 - Integração direta com o banco: homologação concluída em 19/11/2026, segundo o meu relato; a conciliação automática ainda está em validação.
-- Financeiro v2 em produção; indicador de uso: {{PREENCHER: indicador de uso do Financeiro v2 (o feed #61 registra o código, não o uso)}}
+- Financeiro v2 em produção.
 
 ## Stack
 

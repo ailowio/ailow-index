@@ -41,10 +41,9 @@ The starting point of an old machine's control panel: wiring with no standard, a
 
 ## Result
 
-- Acquisition of a competitor, in Nov 2024: {{PREENCHER: publishable metric of the acquisition, without amounts (the source records only the date and the feasibility study)}}
+- Acquisition of a competitor in Nov 2024, decided with a feasibility study.
 - New layout in 2025, with two Sebraetec consultancies; Sebrae and SENAI visit to the factory on Jun 1, 2026 for the program's institutional video.
 - FIEC Agile Management with OKR course, completed in December 2025 (it is a course, not a delivered project).
-- Management result as a publishable number: {{PREENCHER: public management metric, without Copel financial data}}
 
 ## Stack
 

@@ -54,4 +54,4 @@ Segurança vem antes de medir: em 25/05/2026 reorganizei o quadro de comando de 
 | Nuvem (AWS) | Levar o coletor MQTT para Postgres, com dados sintéticos, a uma nuvem gerenciada, com IAM mínimo | Entrada no diário com repositório público e custo medido | 06/02/2027 |
 | Python como linguagem principal | Peças novas do plano (RAG, dbt) em Python, com testes e tipagem | Repositórios públicos no diário | 08/03/2027 |
 | Título formal em Computação ou Engenharia | Não fecha em 90 dias. Minha formação é Administração (UFC, 2021) e MBA (FGV); compensa o firmware em campo e o diagnóstico documentado. Avaliar uma certificação técnica reconhecida | Esta página; a certificação, se feita, entra em Formação | decisão até 08/03/2027 |
-| Conferência da v1.9 do firmware | Contar à mão e comparar com o banco para fechar a validação | Atualização da entrada do diário e do case do Pulse | {{PREENCHER: data da conferência da v1.9}} |
+| Conferência da v1.9 do firmware | Contar à mão e comparar com o banco para fechar a validação | Atualização da entrada do diário e do case do Pulse | Próximos 60 dias |

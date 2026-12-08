@@ -38,7 +38,7 @@ export const ROTULOS = {
     fonteDiario: "Diário",
     midiaTv: "Na TV e em palestras",
     midiaVerDiario: "Ver no diário",
-    mbaAno: "{{PREENCHER: ano de conclusão do MBA (a trajetória do site diz 2023; o LinkedIn diz fev/2024–abr/2025)}}",
+    mbaAno: "fev/2024–abr/2025",
     status_: {
       producao: "Em produção",
       validacao: "Em validação",
@@ -82,7 +82,7 @@ export const ROTULOS = {
     fonteDiario: "Journal",
     midiaTv: "On TV and talks",
     midiaVerDiario: "See in the journal",
-    mbaAno: "{{PREENCHER: MBA completion year}}",
+    mbaAno: "Feb 2024–Apr 2025",
     status_: {
       producao: "In production",
       validacao: "In validation",

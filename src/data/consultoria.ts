@@ -21,7 +21,7 @@ export const ETAPAS: Etapa[] = [
     id: "diagnostico",
     nome: "Diagnóstico no chão de fábrica",
     oQue:
-      "Começo olhando o processo como ele é, no lugar onde acontece e com quem faz. Processo que ninguém desenhou não se automatiza.",
+      "Começamos olhando o processo como ele é, no lugar onde acontece e com quem faz. Processo que ninguém desenhou não se automatiza.",
     naCopel:
       "A fábrica passou por duas consultorias do Sebraetec, de layout industrial e de gestão de processos, e o mapeamento ajudou a reorganizar a operação. Num quadro de comando antigo, a segurança elétrica e mecânica veio antes de qualquer sensor.",
     prs: [48, 47, 67],
@@ -110,7 +110,7 @@ export const CASOS: Caso[] = [
     nome: "Copel",
     papel: "Cliente zero, o laboratório",
     texto:
-      "A fábrica de que sou sócio. O método foi testado lá primeiro: sensores de produção nas máquinas, o SGI com dez módulos na v2 e agentes de IA no planejamento da produção.",
+      "Indústria gráfica e têxtil, nosso cliente zero. O método foi testado lá primeiro: sensores de produção nas máquinas, o SGI com dez módulos na v2 e agentes de IA no planejamento da produção.",
     prs: [81, 69, 13],
   },
   {

@@ -40,10 +40,9 @@ O ponto de partida do quadro de comando de uma máquina antiga: fiação sem pad
 
 ## Resultado
 
-- Aquisição de uma concorrente, em nov/2024: {{PREENCHER: métrica publicável da aquisição, sem valores (a fonte registra só a data e o estudo de viabilidade)}}
+- Aquisição de uma concorrente em nov/2024, decidida com um estudo de viabilidade.
 - Novo layout em 2025, com duas consultorias do Sebraetec; visita do Sebrae e do SENAI à fábrica em 01/06/2026 para o vídeo institucional do programa.
 - Curso de Gestão Ágil com OKR da FIEC, concluído em dezembro de 2025 (é um curso, não um projeto entregue).
-- Resultado da gestão em número publicável: {{PREENCHER: métrica pública da gestão, sem dado financeiro da Copel}}
 
 ## Stack
 

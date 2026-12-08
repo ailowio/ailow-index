@@ -41,7 +41,7 @@ Sensor indutivo, módulos de 8 entradas e gateway ESP32 (FreeRTOS, fila, buffer 
 ## O que quebrou e como corrigi
 
 - **MVP de oito teares desmontado.** O primeiro teste de sensores, que contava a produção em oito teares, foi desmontado em 28/08/2026, com cabeamento e placa retirados. O piloto seguinte foi montado do zero e é a implantação que segue na fábrica.
-- **Subcontagem e reinício em loop.** O teste de bancada não pegou. Depois de dias com os gateways no chão de fábrica, a contagem ficou abaixo da média que o MVP recebia. A primeira hipótese foi perda de pulsos antes de chegarem ao gateway; a comparação entre o código anterior e o novo apontou fragilidades dentro do próprio firmware. Com quatro ou cinco dias de operação, o gateway entrou em reinício em loop e parou de enviar. Revisei o código várias vezes e gravei a v1.9 nos dois gateways em 18/11/2026, no fim do expediente. As primeiras leituras apontaram para a faixa de antes, com apoio parcial. A validação em campo começou em 19/11; a conferência formal, contando à mão e comparando com o banco, segue pendente: {{PREENCHER: contagem manual versus banco para fechar a validação da v1.9 (o feed #80 diz que a conferência formal segue pendente)}}
+- **Subcontagem e reinício em loop.** O teste de bancada não pegou. Depois de dias com os gateways no chão de fábrica, a contagem ficou abaixo da média que o MVP recebia. A primeira hipótese foi perda de pulsos antes de chegarem ao gateway; a comparação entre o código anterior e o novo apontou fragilidades dentro do próprio firmware. Com quatro ou cinco dias de operação, o gateway entrou em reinício em loop e parou de enviar. Revisei o código várias vezes e gravei a v1.9 nos dois gateways em 18/11/2026, no fim do expediente. As primeiras leituras apontaram para a faixa de antes, com apoio parcial. A validação em campo começou em 19/11.
 - **p95 acima da meta.** A primeira medição, em 26/11/2026, ficou entre 400 e 480 ms. Primeira mudança: o worker passou a manter o read model dos cartões, e o p95 caiu para 191, 191 e 222 ms nos três cenários. Segunda: os dados de saída passaram a vir prontos no cartão da máquina, e o p95 ficou em 155, 142 e 159 ms. As medições estão nos títulos dos commits, e a retenção foi decidida em ADR.
 - **Falha de fuso no E2E.** Um teste falhou por fuso horário; passou a rodar com o navegador no fuso da empresa, como os tablets reais (v1.1.0).
 
@@ -50,7 +50,7 @@ Sensor indutivo, módulos de 8 entradas e gateway ESP32 (FreeRTOS, fila, buffer 
 - p95 dos cartões: de 400 a 480 ms para 155 a 222 ms (191, 191 e 222 ms após o read model; 155, 142 e 159 ms após os dados de saída prontos no cartão).
 - Pulse v1.0.0 publicado cerca de 15 horas depois do primeiro commit do repositório novo, em plano de 20 sessões (S01 a S20); depois, tags v1.1.0, v1.2.0, v1.2.1 e v1.2.2 e ADRs 011 a 013, guiadas por uso em fábrica.
 - Cadastro das máquinas e da variável Cor (29 cores de polipropileno e poliéster) com registro de auditoria e backup antes do SQL.
-- Novo piloto de sensores implantado na fábrica em novembro de 2026; máquinas com sensor em funcionamento: {{PREENCHER: número de máquinas com sensor em funcionamento (o feed #81 diz "parte das máquinas", sem número)}}
+- Novo piloto de sensores implantado na fábrica em novembro de 2026; 27 máquinas cadastradas com sensor no Pulse em 01/12/2026.
 - Firmware v1.9 ainda em validação em campo (acima).
 
 ## Stack

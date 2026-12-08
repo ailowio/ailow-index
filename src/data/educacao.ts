@@ -15,7 +15,7 @@ import { ESCADA } from "./consultoria";
 
 export const TOPO = {
   sobretitulo: "Educação corporativa em IA",
-  titulo: "Ensino IA do jeito que uso na fábrica.",
+  titulo: "Ensinamos IA do jeito que usamos no nosso cliente zero, a Copel.",
   tese:
     "Palestra, oficina e trilha para empresários e equipes, levadas à sua instituição: Sistema S, sindicatos e associações que capacitam empresas.",
 };
@@ -64,7 +64,7 @@ export const PALCOS: Palco[] = [
 /** Do outro lado da mesa: o Sistema S como aluno e como empresa atendida. */
 export const SISTEMA_S = {
   texto:
-    "Conheço o Sistema S como empresa atendida e como aluno: a fábrica passou por duas consultorias do Sebraetec, de layout industrial e de gestão de processos, e fiz cursos no IEL, na FIEC e no Sebrae.",
+    "Conhecemos o Sistema S como empresa atendida e como aluno: a Copel, nosso cliente zero, passou por duas consultorias do Sebraetec, de layout industrial e de gestão de processos, e o fundador da Ailow fez cursos no IEL, na FIEC e no Sebrae.",
   prs: [48, 8, 67, 9],
 };
 
@@ -85,7 +85,7 @@ export const FORMATOS: Formato[] = [
     nome: "Palestra",
     oQue: "Uma conversa para muitos: o que a IA já faz numa fábrica de verdade e por onde uma empresa pode começar.",
     paraQuem: "Empresários e gestores, em evento, reunião de associados ou abertura de programa.",
-    saiCom: "Exemplos tirados da fábrica e um primeiro uso para testar no dia seguinte.",
+    saiCom: "Exemplos tirados da Copel, nosso cliente zero, e um primeiro uso para testar no dia seguinte.",
   },
   {
     id: "oficina",
@@ -163,14 +163,14 @@ export const FORMACAO: ItemFormacao[] = [
 export const KIT = {
   quem: {
     texto:
-      "Pedro Fernandes. Sócio da Copel, a fábrica onde aplico primeiro o que ensino, e fundador da Ailow, em outubro de 2025.",
+      "Pedro Fernandes, fundador da Ailow, em outubro de 2025. A Ailow aplica primeiro na Copel, nosso cliente zero, o que ensina.",
     prs: [16],
   },
   duracao: "Combinados com a instituição, para cada formato.",
 };
 
 export const CREDENCIAMENTO =
-  "Cada entidade tem as próprias regras para contratar palestra, oficina ou consultoria. Consulte a sua instituição sobre o que ela pede e me diga do que precisa.";
+  "Cada entidade tem as próprias regras para contratar palestra, oficina ou consultoria. Consulte a sua instituição sobre o que ela pede e diga à Ailow do que precisa.";
 
 /**
  * Fontes oficiais lidas por inteiro sobre credenciamento (URL + data). Vazia em 2026-11-20: as páginas do Sebrae
