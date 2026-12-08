@@ -1,8 +1,8 @@
 import { lerMd } from "./frontmatter-mini";
 
 /**
- * Paridade PT/EN (W5). Mesmas evidências, mesmo conjunto de números e mesma contagem de `{{PREENCHER`; todo EN
- * marcado `revisao_pedro: pendente`. Datas: o mês por extenso/abreviado vira o número, para "out/2025" e
+ * Paridade PT/EN (W5). Mesmas evidências, mesmo conjunto de números e mesma contagem de `{{PREENCHER`; nenhum arquivo
+ * com `revisao_pedro` (o selo de revisão pendente saiu na v1.19.0, decisão do Pedro; D-R12). Datas: o mês por extenso/abreviado vira o número, para "out/2025" e
  * "Oct 2025" contarem igual (forma do `.private/traducao/paridade.mjs`).
  */
 const MESES: Record<string, number> = {
@@ -47,6 +47,6 @@ export function problemasDeParidade(pt: string, en: string): string[] {
   if (evidenciasDoTexto(pt).join(",") !== evidenciasDoTexto(en).join(",")) problemas.push("evidências diferem");
   if (contarPreencher(pt) !== contarPreencher(en)) problemas.push(`PREENCHER: PT ${contarPreencher(pt)} × EN ${contarPreencher(en)}`);
   const dados = lerMd(en).dados;
-  if (dados.revisao_pedro !== "pendente") problemas.push("EN sem revisao_pedro: pendente");
+  if (dados.revisao_pedro !== undefined) problemas.push("EN com revisao_pedro (selo removido)");
   return problemas;
 }

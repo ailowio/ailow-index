@@ -78,14 +78,14 @@ describe("PDFs do CV (D-P06)", () => {
 
   for (const p of pdfs) {
     describe(p.arquivo, () => {
-      it("existe e é PDF, com no máximo 2 páginas", () => {
+      it("existe e é PDF, com no máximo 3 páginas (base completo da Rodada 2, D-R13; variantes voltam a 2 quando a UI cortar)", () => {
         const arquivo = join(raiz, p.arquivo);
         expect(existsSync(arquivo), `falta ${p.arquivo} (npm run build:pedro && npm run cv:pdf)`).toBe(true);
         const bytes = readFileSync(arquivo);
         expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
         const paginas = contarPaginas(bytes);
         expect(paginas).toBeGreaterThanOrEqual(1);
-        expect(paginas).toBeLessThanOrEqual(2);
+        expect(paginas).toBeLessThanOrEqual(3);
         expect(manifesto()[p.arquivo.split("/").pop() ?? ""]?.paginas).toBe(paginas);
       });
 

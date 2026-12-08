@@ -3,7 +3,6 @@ titulo: "Ailow Cloud: multi-company SaaS, from discovery to deploy"
 cliente: "Cloud pilot store (intimate apparel retail)"
 periodo: "Oct 2026 to Dec 2026"
 status: "producao"
-revisao_pedro: pendente
 stack: ["Fastify", "Zod", "OpenAPI 3.1", "Postgres", "RLS", "Mantine", "Docker Swarm", "Traefik", "nginx", "GitHub Actions", "gitleaks", "Semgrep", "Trivy", "k6", "Schemathesis", "Spectral", "Playwright", "Prometheus"]
 evidencias: ["cloud-discovery-loja-piloto", "cloud-api-fastify-rls-ci-seguranca", "cloud-testes-k6-e2e-slo", "cloud-rnf02-reprovado-tres-rodadas", "cloud-v1-0-0-producao", "cloud-v1-9-0-ondas", "cloud-v1-10-0-produtos-modelagem", "cloud-v1-13-0-rodada-48-melhorias", "agentes-orquestracao-subagentes", "formacao-fullcycle-4-0"]
 familias: ["A", "C"]
