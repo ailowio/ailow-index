@@ -9,6 +9,11 @@ export interface AppDoSite {
   /** Título curto da página interna. */
   titulo: string;
   glifo: string | null;
+  /**
+   * Fase 6 (separação Pedro × Ailow): rota pessoal, que vai para o subdomínio pessoal. Segue na grade enquanto o
+   * lançamento do subdomínio estiver desligado; sai dela quando ele for ligado (`appsDaHome`).
+   */
+  pessoal?: boolean;
 }
 
 export const APPS: readonly AppDoSite[] = [
@@ -31,6 +36,7 @@ export const APPS: readonly AppDoSite[] = [
     rotulo: "Trajetória",
     rota: "/trajetoria",
     titulo: "Trajetória",
+    pessoal: true,
     glifo: '<circle cx="5" cy="19" r="2.5"/><path d="M7.5 19H15v-7H9V5h7.5"/><circle cx="19" cy="5" r="2.5"/>',
   },
   {
@@ -39,6 +45,7 @@ export const APPS: readonly AppDoSite[] = [
     rotulo: "Na TV",
     rota: "/na-tv",
     titulo: "Na TV",
+    pessoal: true,
     glifo:
       '<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/>',
   },
@@ -59,6 +66,9 @@ export const APPS: readonly AppDoSite[] = [
     glifo: '<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   },
 ];
+
+/** Ícones da grade da home. Com o subdomínio lançado, os pessoais (Trajetória, Na TV) saem: moram no subdomínio. */
+export const appsDaHome = (lancado: boolean): readonly AppDoSite[] => APPS.filter((a) => !(lancado && a.pessoal));
 
 /**
  * V02 (ADR 007 item 1): as duas portas da home, de mesmo peso. Não entram na grade de apps; o selo da página

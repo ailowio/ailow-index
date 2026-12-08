@@ -42,7 +42,7 @@ An inductive sensor, 8-input modules and an ESP32 gateway (FreeRTOS, queue, flas
 ## What broke and how I fixed it
 
 - **Eight-loom MVP taken apart.** The first sensor test, which counted production on eight looms, was taken apart on Aug 28, 2026, with cabling and board removed. The next pilot was built from scratch and is the deployment that remains in the factory.
-- **Undercounting and boot loops.** The bench test did not catch it. After days with the gateways on the factory floor, the count was below the average the MVP had been getting. The first hypothesis was pulse loss before reaching the gateway; comparing the previous code with the new code pointed to weaknesses inside the firmware itself. After four or five days of operation, the gateway went into a boot loop and stopped sending. I reviewed the code several times and flashed v1.9 on both gateways on Nov 18, 2026, at the end of the shift. The first readings pointed to the earlier range, with partial support. Field validation started on Nov 19; the formal check, counting by hand and comparing with the database, is still pending: {{PREENCHER: manual count versus database to close the v1.9 validation (feed #80 says the formal check is still pending)}}
+- **Undercounting and boot loops.** The bench test did not catch it. After days with the gateways on the factory floor, the count was below the average the MVP had been getting. The first hypothesis was pulse loss before reaching the gateway; comparing the previous code with the new code pointed to weaknesses inside the firmware itself. After four or five days of operation, the gateway went into a boot loop and stopped sending. I reviewed the code several times and flashed v1.9 on both gateways on Nov 18, 2026, at the end of the shift. The first readings pointed to the earlier range, with partial support. Field validation started on Nov 19.
 - **p95 above target.** The first measurement, on Nov 26, 2026, came in between 400 and 480 ms. First change: the worker started keeping the card read model, and p95 dropped to 191, 191 and 222 ms in the three scenarios. Second: output data started to arrive ready on the machine card, and p95 settled at 155, 142 and 159 ms. The measurements are in the commit titles, and retention was decided in an ADR.
 - **Time zone failure in E2E.** A test failed because of time zone; it now runs with the browser in the company's time zone, like the real tablets (v1.1.0).
 
@@ -51,7 +51,7 @@ An inductive sensor, 8-input modules and an ESP32 gateway (FreeRTOS, queue, flas
 - Card p95: from 400–480 ms to 155–222 ms (191, 191 and 222 ms after the read model; 155, 142 and 159 ms after the output data arrived ready on the card).
 - Pulse v1.0.0 published about 15 hours after the first commit of the new repository, in a 20-session plan (S01 to S20); then tags v1.1.0, v1.2.0, v1.2.1 and v1.2.2 and ADRs 011 to 013, driven by factory use.
 - Machine registry and the Color variable (29 polypropylene and polyester colors) with an audit record and a backup before the SQL.
-- New sensor pilot deployed in the factory in Nov 2026; machines with a working sensor: {{PREENCHER: number of machines with a working sensor (feed #81 says "part of the machines", with no number)}}
+- New sensor pilot deployed in the factory in Nov 2026; 27 machines registered with a sensor in Pulse on Dec 1, 2026.
 - Firmware v1.9 still in field validation (above).
 
 ## Stack

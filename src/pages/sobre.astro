@@ -1,6 +1,11 @@
 ---
 import App from "../layouts/App.astro";
 import "../styles/institucional.css";
+import { linkFundador } from "../config/separacao";
+import { PEDRO_PUBLIC_LAUNCH } from "../../src-pedro/config/lancamento";
+
+// Fase 6 (separação Pedro × Ailow): o link para o subdomínio só existe com o lançamento ligado (regra 6 da SPEC).
+const linkPedro = linkFundador(PEDRO_PUBLIC_LAUNCH);
 ---
 
 <App
@@ -29,20 +34,34 @@ import "../styles/institucional.css";
     <section aria-labelledby="produtos-titulo">
       <h2 id="produtos-titulo">Produtos</h2>
       <ul class="pontos">
-        <li><a href="/pulse">Pulse</a>: dados de produção das máquinas, do gateway ao banco de dados.</li>
+        <li><a href="/pulse">Pulse</a>: dados de produção das máquinas ao vivo, do sensor à tela.</li>
         <li><a href="/cloud">Cloud</a>: ERP no celular para quem vende no balcão, em operação.</li>
       </ul>
+    </section>
+
+    <section aria-labelledby="fundador-titulo">
+      <h2 id="fundador-titulo">Fundador</h2>
+      <p>
+        <strong>Pedro Fernandes</strong>, fundador da Ailow desde outubro de 2025. Trabalha com IoT, dados e automação
+        no chão de fábrica.
+      </p>
+      {
+        linkPedro && (
+          <div class="provas">
+            <a href={linkPedro}>Conhecer o fundador</a>
+          </div>
+        )
+      }
     </section>
 
     <section aria-labelledby="prova-titulo">
       <h2 id="prova-titulo">Prova no portfólio</h2>
       <p>
-        O que já foi construído está registrado no portfólio de changelog do fundador, com a data e a prova de cada
-        entrega.
+        O que já foi construído está registrado no Diário de obra da Ailow, com a data e a prova de cada entrega.
       </p>
       <div class="provas">
-        <a href="/pedro">Portfólio completo</a>
-        <a href="/trajetoria">Trajetória</a>
+        <a href="/pedro">Diário de obra completo</a>
+        {!PEDRO_PUBLIC_LAUNCH && <a href="/trajetoria">Trajetória</a>}
         <a href="/como-e-feito">Como este site é feito</a>
         <a href="/pedro/label/escopo-pulse">Pulse no feed</a>
         <a href="/pedro/label/escopo-cloud">Cloud no feed</a>

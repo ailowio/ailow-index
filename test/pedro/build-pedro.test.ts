@@ -85,8 +85,10 @@ describe("build do subdomínio pedro", () => {
     expect(htmlsComPreencherCru(outDir)).toEqual([]);
   });
 
-  it("os marcadores viram o selo pendente com a descrição no title", () => {
-    expect(ler("")).toMatch(/<span class="pendente" title="[^"]+">pendente<\/span>/);
+  // 2026-12-08: o Pedro respondeu as pendências; o site sai sem nenhum selo "pendente" (o componente segue
+  // coberto pelos testes do marcador em test/pedro/preencher*.test.ts).
+  it("nenhuma página publicada mostra o selo pendente", () => {
+    for (const f of htmls(outDir)) expect(readFileSync(f, "utf8"), f).not.toContain('class="pendente"');
   });
 
   it("CANÁRIO: a varredura de PREENCHER reprova um dist com marcador cru", () => {
@@ -104,13 +106,13 @@ describe("build do subdomínio pedro", () => {
     expect(carregamentosDeTerceiros(outDir)).toEqual([]);
   });
 
-  it("contato (LinkedIn, CV, e-mail pendente) em toda página", () => {
+  it("contato (LinkedIn, CV, e-mail confirmado em 2026-12-08) em toda página", () => {
     for (const f of htmls(outDir)) {
       const html = readFileSync(f, "utf8");
       expect(html, f).toContain("https://www.linkedin.com/in/pedro-fernand/");
       expect(html, f).toMatch(/href="\/(?:en\/)?cv\/?"/);
-      // W6: o selo do e-mail vem do frontmatter da home de cada idioma (PT e EN), não de uma constante única.
-      expect(html, f).toMatch(/e-mail de contato confirmado|confirmed contact email/);
+      // E-mail confirmado pelo Pedro em 2026-12-08: link mailto em toda página, sem selo pendente.
+      expect(html, f).toContain('href="mailto:pedrovictorfer@gmail.com"');
     }
   });
 
@@ -128,14 +130,14 @@ describe("build do subdomínio pedro", () => {
     expect(html).toMatch(/Fundador da Ailow →\s*<a href="https:\/\/ailow\.com\.br">ailow\.com\.br<\/a>/);
   });
 
-  it("PT em pt-BR; EN em en, com hreflang cruzado e o selo de revisão pendente", () => {
+  it("PT em pt-BR; EN em en, com hreflang cruzado e sem o selo de revisão (aprovada pelo Pedro em 2026-12-08)", () => {
     expect(ler("")).toContain('<html lang="pt-BR"');
     expect(ler("")).toContain('hreflang="en" href="https://pedro.ailow.com.br/en/"');
     for (const p of ROTAS_EN) {
       const html = ler(p);
       expect(html, p).toContain('<html lang="en"');
       expect(html, p).toContain('hreflang="pt-BR"');
-      expect(html, p).toContain("Pedro’s review pending");
+      expect(html, p).not.toContain("Pedro’s review pending");
     }
   });
 

@@ -9,7 +9,7 @@ export const SITE_PEDRO = {
 export const CONTATO = {
   linkedin: "https://www.linkedin.com/in/pedro-fernand/",
   // D-P10 / A3: o e-mail não está publicado (sem MX confirmado); vira selo pendente até o Pedro confirmar.
-  email: "{{PREENCHER: e-mail de contato confirmado}}",
+  email: "pedrovictorfer@gmail.com",
 } as const;
 
 export type Idioma = "pt" | "en";

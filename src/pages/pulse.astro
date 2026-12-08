@@ -3,34 +3,35 @@ import App from "../layouts/App.astro";
 import "../styles/institucional.css";
 ---
 
-<App id="pulse" descricao="Pulse: dados de produção das máquinas, do gateway ao Postgres.">
+<App id="pulse" descricao="Pulse: a produção das máquinas ao vivo, do sensor à tela.">
   <div class="institucional">
     <section aria-labelledby="o-que-titulo">
       <h2 id="o-que-titulo">Dados de produção sem planilha</h2>
       <p class="tese">
-        O Pulse leva o sinal da máquina até um banco de dados confiável: a máquina conta, o gateway envia, o coletor
-        grava.
+        O Pulse leva o sinal da máquina até a tela de quem gere a fábrica: a máquina conta, o gateway envia, o sistema
+        grava e mostra ao vivo.
       </p>
       <p class="estado">
-        Estado: implantação dos sensores em andamento na fábrica, em parte das máquinas; firmware v1.9 dos gateways em validação em campo
-        desde 19/11/2026
+        Estado: v1.2.2 em produção desde 01/12/2026 (a v1.0.0 entrou em 26/11/2026); implantação dos sensores em
+        andamento na fábrica; firmware v1.9 dos gateways em validação em campo desde 19/11/2026
       </p>
     </section>
 
     <section aria-labelledby="como-titulo">
       <h2 id="como-titulo">Como funciona hoje</h2>
       <ul class="pontos">
-        <li>Na fábrica, dois gateways com módulos de entrada registram os sinais das máquinas.</li>
-        <li>O gateway publica as leituras por MQTT, num broker no servidor próprio da Ailow.</li>
-        <li>Um coletor grava essas mensagens em Postgres, em dois containers.</li>
+        <li>Na fábrica, dois gateways com módulos de entrada registram os sinais das máquinas e publicam as leituras por MQTT.</li>
+        <li>O Pulse recebe as leituras, calcula estados e produção por máquina e guarda tudo num banco multiempresa.</li>
+        <li>Na tela: a planta com os cartões ao vivo de cada máquina e a tela da máquina, com a justificativa de parada em 3 toques.</li>
+        <li>Acesso por papel: PIN do operador, do gestor e do administrador.</li>
       </ul>
     </section>
 
     <section aria-labelledby="limite-titulo">
-      <h2 id="limite-titulo">O que ainda não existe</h2>
+      <h2 id="limite-titulo">O que ainda está em validação</h2>
       <p>
-        O Pulse hoje é só a coleta e o armazenamento. Ainda não há tela, painel nem alerta: eles vêm depois que os
-        dados estiverem validados em campo.
+        A conferência formal da v1.9 do firmware, contando à mão e comparando com o banco, e o mapa de cada canal para
+        a sua máquina seguem em andamento no chão de fábrica.
       </p>
       <div class="provas">
         <a href="/vem-ai">O que está em uso, em teste e o próximo passo</a>
@@ -40,11 +41,11 @@ import "../styles/institucional.css";
     <section aria-labelledby="prova-titulo">
       <h2 id="prova-titulo">Prova no Diário de obra</h2>
       <p>
-        O trabalho vem de uma série de firmwares para o gateway, do broker MQTT e do coletor, todos registrados no
-        Diário de obra.
+        O trabalho vem de uma série de firmwares para o gateway, do broker MQTT, do coletor e do Ailow Pulse, todos
+        registrados no Diário de obra.
       </p>
       <div class="provas">
-        <a href="/pedro/label/escopo-pulse">Coletor MQTT para Postgres</a>
+        <a href="/pedro/label/escopo-pulse">Ailow Pulse</a>
         <a href="/pedro/label/escopo-iot">Firmware e implantação de sensores</a>
         <a href="/pedro/label/mqtt">Entradas com MQTT</a>
       </div>

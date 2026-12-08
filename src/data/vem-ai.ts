@@ -6,7 +6,7 @@
  *   repete o status (ADR 006: um fato, um status, um lugar). Se a entrada mudar de status, o card muda de coluna e
  *   o verbo antigo reprova o build;
  * - só o card cujo fato não tem entrada própria com status usa `semFato`: o status e um trecho copiado, ao pé da
- *   letra, do corpo da entrada que o sustenta (hoje só o software do Pulse, "Próximo passo: ..." da #081);
+ *   letra, do corpo da entrada que o sustenta (hoje só a conferência formal da v1.9, citada da #080);
  * - a frase começa pelo verbo do PLANO §4 da bancada ("Uso", "Estou testando", "Estou construindo", "O próximo
  *   passo é"); nada de data futura, prazo, promessa ou preço; todo número da frase está no corpo da entrada citada;
  * - card sem fonte não entra: toda prova é uma entrada publicada (#NNN) ou uma rota indexável do site.
@@ -17,9 +17,9 @@ import { STATUS_FATO, type StatusFato } from "../changelog/tipos";
 import { ROTAS_INDEXAVEIS } from "../config/indexacao";
 
 export const COLUNAS = [
-  { status: "uso", titulo: "Em uso", verbo: "Uso", luz: "acesa", sinal: "Luz acesa" },
-  { status: "testando", titulo: "Em teste", verbo: "Estou testando", luz: "meia", sinal: "Meia luz" },
-  { status: "construindo", titulo: "Construindo", verbo: "Estou construindo", luz: "obra", sinal: "Fita de obra" },
+  { status: "uso", titulo: "Em uso", verbo: "Usamos", luz: "acesa", sinal: "Luz acesa" },
+  { status: "testando", titulo: "Em teste", verbo: "Estamos testando", luz: "meia", sinal: "Meia luz" },
+  { status: "construindo", titulo: "Construindo", verbo: "Estamos construindo", luz: "obra", sinal: "Fita de obra" },
   { status: "proximo", titulo: "Próximo passo", verbo: "O próximo passo é", luz: "apagada", sinal: "Luz apagada" },
 ] as const satisfies readonly { status: StatusFato; titulo: string; verbo: string; luz: string; sinal: string }[];
 
@@ -50,7 +50,7 @@ export interface EntradaQuadro {
 
 export const TOPO = {
   sobretitulo: "Vem aí",
-  titulo: "O que eu uso, o que estou testando e o que estou construindo.",
+  titulo: "O que usamos, o que estamos testando e o que estamos construindo.",
   tese: "Cada cartão diz em que pé a coisa está, com o verbo certo e a prova no Diário de obra. O que ainda não começou aparece como próximo passo, sem data.",
 } as const;
 
@@ -58,54 +58,54 @@ export const CARDS: readonly Card[] = [
   {
     id: "cloud",
     titulo: "Cloud, o ERP no celular",
-    frase: "Uso em produção desde 13 de novembro de 2026; a versão seguinte já saiu pelo pipeline, com aprovação.",
+    frase: "Usamos em produção desde 13 de novembro de 2026; a versão seguinte já saiu pelo pipeline, com aprovação.",
     fato: 78,
-    provas: [{ pr: 78 }, { rota: "/cloud", rotulo: "Página do Cloud" }],
+    provas: [{ pr: 78 }, { pr: 104 }, { rota: "/cloud", rotulo: "Página do Cloud" }],
+  },
+  {
+    id: "pulse",
+    titulo: "Ailow Pulse, a produção ao vivo",
+    frase: "Usamos em produção: planta com cartões ao vivo e tela da máquina, com justificativa de parada em 3 toques.",
+    fato: 94,
+    provas: [{ pr: 94 }, { pr: 100 }, { rota: "/pulse", rotulo: "Página do Pulse" }],
   },
   {
     id: "agente-teares",
     titulo: "Agente de Produção dos teares",
-    frase: "Uso desde janeiro de 2026: um agente de IA consulta o banco de produção e responde no Telegram sobre os teares.",
+    frase: "Usamos desde janeiro de 2026: um agente de IA consulta o banco de produção e responde no Telegram sobre os teares.",
     fato: 33,
     provas: [{ pr: 33 }, { rota: "/explorar/agente-producao-teares", rotulo: "Ver o fluxo" }],
   },
   {
     id: "resumo-diario",
     titulo: "Resumo diário de gestão",
-    frase: "Uso desde julho de 2026: um fluxo do n8n serve o resumo diário de gestão.",
+    frase: "Usamos desde julho de 2026: um fluxo do n8n serve o resumo diário de gestão.",
     fato: 54,
     provas: [{ pr: 54 }],
   },
   {
     id: "firmware-v19",
     titulo: "Firmware v1.9 dos gateways",
-    frase: "Estou testando a v1.9, gravada nos dois gateways da fábrica em 18 de novembro de 2026; a conferência formal segue pendente.",
+    frase: "Estamos testando a v1.9, gravada nos dois gateways da Copel em 18 de novembro de 2026.",
     fato: 80,
     provas: [{ pr: 80 }, { rota: "/chao-de-fabrica#ep-3", rotulo: "Relatório de campo" }],
   },
   {
-    id: "coletor",
-    titulo: "Coletor do Pulse",
-    frase: "Estou testando o coletor que grava no banco o que os gateways enviam; falta a validação com os sensores em campo.",
-    fato: 76,
-    provas: [{ pr: 76 }, { rota: "/pulse", rotulo: "Página do Pulse" }],
-  },
-  {
     id: "sensores",
     titulo: "Sensores de produção na fábrica",
-    frase: "Estou construindo a implantação: há caixas instaladas em parte das máquinas, e o mapa de cada canal para a sua máquina está em conferência.",
+    frase: "Estamos construindo a implantação: há caixas instaladas em parte das máquinas, e o mapa de cada canal para a sua máquina está em conferência.",
     fato: 81,
     provas: [{ pr: 81 }, { rota: "/chao-de-fabrica", rotulo: "Série Chão de Fábrica" }],
   },
   {
-    id: "software-pulse",
-    titulo: "Plataforma de monitoramento do Pulse",
-    frase: "O próximo passo é atualizar a plataforma de monitoramento. Hoje o Pulse só coleta e guarda os dados: ainda não tem tela, painel nem alerta.",
+    id: "conferencia-v19",
+    titulo: "Conferência formal da v1.9",
+    frase: "O próximo passo é a conferência formal da v1.9: contar à mão e comparar com o banco.",
     semFato: {
       status: "proximo",
-      citacao: { pr: 81, trecho: "Próximo passo: atualizar a plataforma de monitoramento" },
+      citacao: { pr: 80, trecho: "A conferência formal da v1.9, contando à mão e comparando com o banco, segue pendente" },
     },
-    provas: [{ pr: 81 }, { rota: "/pulse", rotulo: "O que o Pulse ainda não tem" }],
+    provas: [{ pr: 80 }, { rota: "/pulse", rotulo: "Página do Pulse" }],
   },
 ];
 

@@ -78,7 +78,7 @@ test.describe("/vem-ai: o quadro", () => {
     }
     await expect(page.locator("#card-sensores")).toHaveAttribute("data-status", "construindo");
     await expect(page.locator("#card-firmware-v19")).toHaveAttribute("data-status", "testando");
-    await expect(page.locator("#card-software-pulse")).toHaveAttribute("data-status", "proximo");
+    await expect(page.locator("#card-conferencia-v19")).toHaveAttribute("data-status", "proximo");
     await expect(page.locator("main")).not.toContainText(/em breve|lançamento|até dezembro|20(2[7-9]|[3-9]\d)\b|R\$/i);
   });
 

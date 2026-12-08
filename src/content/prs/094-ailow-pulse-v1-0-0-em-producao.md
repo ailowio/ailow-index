@@ -6,6 +6,7 @@ estado: merged
 ferramentas: [postgres, rls, mqtt, docker-swarm, github-actions, playwright, k6, pwa, claude-code]
 soft_skills: [priorizacao, decisao-documentada, gestao-de-mudanca]
 prova: { privada: "histórico do repositório do Ailow Pulse de 25 e 26/11/2026: primeiro commit do repositório novo, PRs das sessões S01 a S20 e tags v0.1.0, v0.2.0 e v1.0.0" }
+status_fato: uso
 verificacao: confirmado
 visibilidade: [ailow, pedro]
 canonical: ailow

@@ -41,10 +41,10 @@ p{font-size:30px;line-height:1.35;color:${ACO};margin-top:22px;max-width:700px}
 <svg class="pulso" viewBox="0 0 360 96" preserveAspectRatio="none"><path class="base" d="M0 48h220l16-32 24 64 20-48 12 16h68"/><path class="luz" d="M0 48h220l16-32 24 64 20-48 12 16h68"/></svg>
 <div class="conteudo"><div>
 <div class="marca"><img src="${logoUri}" alt="">AILOW</div>
-<h1>Digitalizei e sensorizei a minha fábrica.</h1>
-<p>Agora levo isso para outras empresas, com consultoria e cursos de IA para empresários.</p>
+<h1>Digitalizamos e sensorizamos o nosso cliente zero.</h1>
+<p>Agora levamos isso a outras empresas.</p>
 </div><img class="foto" src="${foto}" alt=""></div>
-<div class="rodape"><b>Pedro Fernandes</b> · ailow.com.br</div>
+<div class="rodape"><b>Ailow</b> · ailow.com.br</div>
 </body></html>`;
 
 const saida = join(raiz, "public", "og", "ailow.png");

@@ -66,7 +66,7 @@ export const USOS: readonly Uso[] = [
     titulo: "Pedir bem à IA",
     onde: "Na Copel",
     fato:
-      "Fiz um curso de engenharia de prompts, sobre como pedir bem à IA, em abril de 2025. Depois, escrevi o prompt de branding da Ailow.",
+      "O fundador da Ailow fez um curso de engenharia de prompts, sobre como pedir bem à IA, em abril de 2025. Depois, escreveu o prompt de branding da Ailow.",
     prs: [4, 17],
   },
   {
@@ -85,7 +85,7 @@ export const USOS: readonly Uso[] = [
     titulo: "Falar em vez de digitar",
     onde: "Na Copel",
     fato:
-      "Mando um áudio no Telegram e recebo o texto de volta. É o exemplo mais simples de IA útil na rotina, em uso desde outubro de 2025.",
+      "Um áudio enviado no Telegram volta como texto. É o exemplo mais simples de IA útil na rotina, em uso desde outubro de 2025.",
     prs: [18],
     fluxo: "transcritor-de-audio",
   },
@@ -96,7 +96,7 @@ export const USOS: readonly Uso[] = [
     titulo: "Perguntar e a IA consulta o banco",
     onde: "Na Copel",
     fato:
-      "Pergunto em português, pelo Telegram, e uma IA consulta o banco de produção dos teares e responde. Está ativo desde janeiro de 2026.",
+      "A pergunta é feita em português, pelo Telegram, e uma IA consulta o banco de produção dos teares e responde. Está ativo desde janeiro de 2026.",
     prs: [33],
     fluxo: "agente-producao-teares",
   },
@@ -113,7 +113,7 @@ export const USOS: readonly Uso[] = [
     nivel: "automacao",
     titulo: "Boletos conferidos por fluxo",
     onde: "Na Copel",
-    fato: "Em outubro de 2025, montei um fluxo no n8n para gerenciar e conciliar os boletos do financeiro.",
+    fato: "Em outubro de 2025, montamos um fluxo no n8n para gerenciar e conciliar os boletos do financeiro.",
     prs: [19],
   },
   {
@@ -131,7 +131,7 @@ export const USOS: readonly Uso[] = [
     nivel: "automacao",
     titulo: "Comprovantes da folha",
     onde: "Na Copel",
-    fato: "Em agosto de 2025, montei um fluxo no n8n que automatiza o envio dos comprovantes da folha de pagamento.",
+    fato: "Em agosto de 2025, montamos um fluxo no n8n que automatiza o envio dos comprovantes da folha de pagamento.",
     prs: [11],
   },
   // ---------- Sistema (Sistema sob medida) ----------
@@ -175,7 +175,7 @@ export const USOS: readonly Uso[] = [
     titulo: "Planejamento e produção no sistema",
     onde: "Na Copel",
     fato:
-      "Implementei no SGI os módulos de planejamento e controle da produção (PCP) e de produção têxtil, em janeiro de 2026, e comecei o de produção de teares em fevereiro.",
+      "Implementamos no SGI os módulos de planejamento e controle da produção (PCP) e de produção têxtil, em janeiro de 2026, e começamos o de produção de teares em fevereiro.",
     prs: [30, 35],
   },
   {
@@ -192,7 +192,7 @@ export const USOS: readonly Uso[] = [
     nivel: "sistema",
     titulo: "Portal do cliente",
     onde: "Na Copel",
-    fato: "Fiz um portal do cliente para o SGI, com a versão 1.0.0 em junho de 2026. Ainda não afirmo uso por clientes.",
+    fato: "Fizemos um portal do cliente para o SGI, com a versão 1.0.0 em junho de 2026. Ainda não afirmamos uso por clientes.",
     prs: [50],
   },
 ];
@@ -234,10 +234,10 @@ export const SETORES: readonly Setor[] = [
     fonte: "copel",
     chamada: "Direto da frente gráfica da Copel.",
     abertura:
-      "A Copel, a fábrica de que sou sócio, tem uma frente gráfica. Estes são usos que tenho lá, com a prova de cada um, e como eu levaria cada um para a sua gráfica.",
+      "A Copel, nosso cliente zero, tem uma frente gráfica. Estes são usos que temos lá, com a prova de cada um, e como levaríamos cada um para a sua gráfica.",
     tituloPagina: "IA para gráfica: do celular ao sistema sob medida",
     descricao:
-      "Usos de IA para gráfica em três níveis, do celular ao sistema sob medida, tirados do que o Pedro usa na Copel, cada um com a prova no Diário de obra.",
+      "Usos de IA para gráfica em três níveis, do celular ao sistema sob medida, tirados do que a Ailow usa na Copel, cada um com a prova no Diário de obra.",
     usos: [
       {
         uso: "pedir-bem",
@@ -287,10 +287,10 @@ export const SETORES: readonly Setor[] = [
     fonte: "copel",
     chamada: "Direto da frente têxtil da Copel, dos teares ao comercial.",
     abertura:
-      "A Copel, a fábrica de que sou sócio, tem uma frente têxtil, com teares. Estes são usos que tenho lá, com a prova de cada um, e como eu levaria cada um para a sua fábrica.",
+      "A Copel, nosso cliente zero, tem uma frente têxtil, com teares. Estes são usos que temos lá, com a prova de cada um, e como levaríamos cada um para a sua fábrica.",
     tituloPagina: "IA para indústria têxtil: do celular ao sistema sob medida",
     descricao:
-      "Usos de IA para a indústria têxtil em três níveis, do celular ao sistema sob medida, tirados do que o Pedro usa na Copel, cada um com a prova no Diário de obra.",
+      "Usos de IA para a indústria têxtil em três níveis, do celular ao sistema sob medida, tirados do que a Ailow usa na Copel, cada um com a prova no Diário de obra.",
     usos: [
       {
         uso: "pedir-bem",
@@ -340,10 +340,10 @@ export const SETORES: readonly Setor[] = [
     fonte: "mecanismo",
     chamada: "Só o que tem o mesmo mecanismo já rodando, na Copel ou no Cloud.",
     abertura:
-      "Aqui entram só usos cujo mecanismo já roda comigo, na Copel ou no Cloud. Como cada um ficaria numa loja é sugestão, e está marcado assim.",
+      "Aqui entram só usos cujo mecanismo já roda na Copel ou no Cloud. Como cada um ficaria numa loja é sugestão, e está marcado assim.",
     tituloPagina: "IA para comércio e loja: do celular ao sistema sob medida",
     descricao:
-      "Usos de IA para comércio em três níveis, do celular ao sistema sob medida, com o mesmo mecanismo do que o Pedro já usa e a prova de cada um no Diário de obra.",
+      "Usos de IA para comércio em três níveis, do celular ao sistema sob medida, com o mesmo mecanismo do que a Ailow já usa e a prova de cada um no Diário de obra.",
     usos: [
       {
         uso: "pedir-bem",
@@ -393,10 +393,10 @@ export const SETORES: readonly Setor[] = [
     fonte: "mecanismo",
     chamada: "Só o que tem o mesmo mecanismo já rodando na Copel.",
     abertura:
-      "Aqui entram só usos cujo mecanismo já roda comigo, na Copel. Como cada um ficaria numa empresa de serviço é sugestão, e está marcado assim.",
+      "Aqui entram só usos cujo mecanismo já roda na Copel. Como cada um ficaria numa empresa de serviço é sugestão, e está marcado assim.",
     tituloPagina: "IA para empresa de serviço: do celular ao sistema sob medida",
     descricao:
-      "Usos de IA para empresas de serviço em três níveis, do celular ao sistema sob medida, com o mesmo mecanismo do que o Pedro já usa e a prova de cada um no Diário de obra.",
+      "Usos de IA para empresas de serviço em três níveis, do celular ao sistema sob medida, com o mesmo mecanismo do que a Ailow já usa e a prova de cada um no Diário de obra.",
     usos: [
       {
         uso: "pedir-bem",
@@ -457,17 +457,17 @@ export function usosDoSetor(s: Setor): { nivel: Nivel; usos: (Uso & { sugestao: 
 }
 
 export const LEGENDA = {
-  fato: "O que eu uso, com a prova no Diário de obra ou no fluxo aberto.",
+  fato: "O que a Ailow usa, com a prova no Diário de obra ou no fluxo aberto.",
   sugestao: "Como o mesmo mecanismo ficaria no seu setor. É sugestão: não é caso nem resultado.",
 };
 
 export const INDICE = {
   tituloPagina: "IA no seu negócio: usos de IA por setor",
   descricao:
-    "Escolha o setor (gráfica, têxtil, comércio ou serviço) e veja usos de IA em três níveis, do celular ao sistema sob medida, tirados da prática do Pedro, cada um com a prova.",
+    "Escolha o setor (gráfica, têxtil, comércio ou serviço) e veja usos de IA em três níveis, do celular ao sistema sob medida, tirados da prática da Ailow, cada um com a prova.",
   titulo: "Escolha o seu setor.",
   tese:
-    "Para cada setor, usos de IA em três níveis, do celular ao sistema sob medida. Cada um sai do que eu uso, com a prova, e o jeito de levar para o seu negócio vem marcado como sugestão.",
+    "Para cada setor, usos de IA em três níveis, do celular ao sistema sob medida. Cada um sai do que a Ailow usa, com a prova, e o jeito de levar para o seu negócio vem marcado como sugestão.",
 };
 
 export interface Caminho {
