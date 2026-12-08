@@ -1,4 +1,13 @@
-import { type Catalogos, ESCOPOS, type EntradaPR, type Escopo, TIPOS, type Tipo } from "./tipos";
+import {
+  type Catalogos,
+  ESCOPOS,
+  type EntradaPR,
+  type Escopo,
+  type Site,
+  TIPOS,
+  type Tipo,
+  VISIBILIDADE_PADRAO,
+} from "./tipos";
 
 export interface Titulo {
   tipo: Tipo;
@@ -72,6 +81,17 @@ export function publicaveis(entradas: EntradaPR[]): EntradaPR[] {
   return entradas
     .filter((e) => e.verificacao === "confirmado")
     .sort((a, b) => a.numero - b.numero);
+}
+
+/** D-P03: entradas visíveis num site; sem `visibilidade`, vale o default (aparece nos dois). */
+export function visiveisEm(entradas: EntradaPR[], site: Site): EntradaPR[] {
+  return entradas.filter((e) => (e.visibilidade ?? VISIBILIDADE_PADRAO).includes(site));
+}
+
+/** D-P03: `canonical` explícito, senão `ailow` se visível na Ailow, senão `pedro`. */
+export function canonicalDe(e: EntradaPR): Site {
+  if (e.canonical) return e.canonical;
+  return (e.visibilidade ?? VISIBILIDADE_PADRAO).includes("ailow") ? "ailow" : "pedro";
 }
 
 export type EntradaComNovidades = EntradaPR & { novas: string[] };

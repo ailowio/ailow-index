@@ -5,7 +5,7 @@ import { lintConteudo } from "./bloqueio";
 import { carregarTermosLocais } from "./carregar-termos";
 import { esquemaCatalogos } from "./esquemas";
 import { agruparPainel, labelsDoFeed } from "./labels";
-import { comNovidades, painelFerramentas, publicaveis, validarFeed } from "./regras";
+import { comNovidades, painelFerramentas, publicaveis, validarFeed, visiveisEm } from "./regras";
 import type { Catalogos, EntradaPR } from "./tipos";
 
 async function montar() {
@@ -30,7 +30,8 @@ async function montar() {
     throw new Error(`Feed do changelog inválido:\n- ${erros.join("\n- ")}`);
   }
 
-  const publicadas = publicaveis(entradas);
+  // D-P03: o feed do ailow.com.br mostra só o que é visível na Ailow (todas as consumidoras passam por aqui).
+  const publicadas = publicaveis(visiveisEm(entradas, "ailow"));
   console.log(`[ailow-index] feed: ${entradas.length} entradas, ${publicadas.length} publicadas`);
   // Corpo em Markdown renderizado só das publicadas (o Astro cuida do HTML).
   const ids = new Set(publicadas.map((e) => e.id));
