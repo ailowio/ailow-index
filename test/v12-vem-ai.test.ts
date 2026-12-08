@@ -59,9 +59,10 @@ const base = (extra: Partial<Card>): Card => ({
 describe("/vem-ai: as 4 colunas", () => {
   it("Em uso · Em teste · Construindo · Próximo passo, nessa ordem, com o verbo do PLANO §4", () => {
     expect(COLUNAS.map((c) => [c.status, c.titulo, c.verbo])).toEqual([
-      ["uso", "Em uso", "Uso"],
-      ["testando", "Em teste", "Estou testando"],
-      ["construindo", "Construindo", "Estou construindo"],
+      // SPEC pedro, Fase 6 (voz institucional da Ailow), decisão registrada em docs/pedro/DECISOES.md D-E04.
+      ["uso", "Em uso", "Usamos"],
+      ["testando", "Em teste", "Estamos testando"],
+      ["construindo", "Construindo", "Estamos construindo"],
       ["proximo", "Próximo passo", "O próximo passo é"],
     ]);
   });

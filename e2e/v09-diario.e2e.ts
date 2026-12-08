@@ -94,7 +94,7 @@ test.describe("os 3 que eu mostraria numa visita", () => {
     page,
   }) => {
     await abrir(page);
-    await expect(page.getByRole("heading", { name: "Os 3 que eu mostraria numa visita" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Os 3 que mostramos numa visita" })).toBeVisible();
     const itens = page.locator(".visita-item");
     await expect(itens).toHaveCount(3);
     await expect(page.locator(".visita article.pr")).toHaveCount(0);
