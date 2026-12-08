@@ -1,0 +1,17 @@
+[
+  { "nome": "TypeScript e Node.js (Fastify)", "nivel": "producao", "evidencia": "cloud-api-fastify-rls-ci-seguranca" },
+  { "nome": "React e Ant Design", "nivel": "producao", "evidencia": "sgi-modulos-v2-antd" },
+  { "nome": "Postgres com RLS", "nivel": "producao", "evidencia": "pulse-v1-0-0" },
+  { "nome": "Supabase e Edge Functions (Deno)", "nivel": "producao", "evidencia": "sgi-nfe-brasil-nfe" },
+  { "nome": "MQTT (Mosquitto)", "nivel": "producao", "evidencia": "pulse-v1-0-0" },
+  { "nome": "ESP32 e FreeRTOS (firmware)", "nivel": "com-apoio", "evidencia": "pulse-subcontagem-firmware-v1-9" },
+  { "nome": "Docker, Docker Swarm e Traefik", "nivel": "producao", "evidencia": "cloud-v1-0-0-producao" },
+  { "nome": "GitHub Actions e CI de segurança (gitleaks, Semgrep, Trivy)", "nivel": "producao", "evidencia": "cloud-api-fastify-rls-ci-seguranca" },
+  { "nome": "Playwright e k6 (E2E e carga)", "nivel": "producao", "evidencia": "cloud-testes-k6-e2e-slo" },
+  { "nome": "OpenAPI, Spectral e Schemathesis", "nivel": "producao", "evidencia": "cloud-testes-k6-e2e-slo" },
+  { "nome": "n8n (agentes e automações)", "nivel": "producao", "evidencia": "agente-producao-telegram" },
+  { "nome": "APIs de LLM com consulta tipada (OpenAI)", "nivel": "com-apoio", "evidencia": "agente-sgi-consulta-com-fonte" },
+  { "nome": "RAG", "nivel": "com-apoio", "evidencia": "agente-lina-whatsapp-rag" },
+  { "nome": "Python", "nivel": "com-apoio", "evidencia": "pulse-coletor-mqtt-postgres" },
+  { "nome": "Claude Code e Cursor (desenvolvimento com subagentes)", "nivel": "producao", "evidencia": "agentes-orquestracao-subagentes" }
+]

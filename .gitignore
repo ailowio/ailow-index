@@ -46,3 +46,5 @@ Thumbs.db
 # SPEC pedro.ailow.com.br: canal de coordenacao entre sessoes e material bruto sensivel (regra 8)
 docs/pedro/.state/
 .private/
+# SPEC pedro: brief interno com dados pessoais e categorias confidenciais; fica local (DECISOES D-E05)
+docs/pedro/SPEC.md
