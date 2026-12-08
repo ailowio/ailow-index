@@ -1,0 +1,46 @@
+---
+import { carregarFeed } from "../../../src/changelog/carregar";
+import { rotuloNumero } from "../../../src/changelog/labels";
+import { lerTitulo } from "../../../src/changelog/regras";
+import { alternativasDe } from "../../config/rotas";
+import type { Idioma } from "../../config/site";
+import { ROTULOS_B } from "../../conteudo/rotulos-midia";
+import Base from "../../layouts/Base.astro";
+import { rotuloCompleto } from "../../lib/data-rotulo";
+
+// Diário na visão "pedro" (D-P03, P11): o mesmo feed do ailow.com.br, filtrado por `visibilidade: pedro`;
+// só `confirmado` chega aqui (publicaveis). Mais recente no topo.
+// T08 (D-R41): a versão EN usa rótulos em inglês e o MESMO feed; o texto das entradas fica em português (traduzir
+// seria inventar fatos), com um aviso curto em EN e `lang="pt-BR"` nas entradas.
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const r = ROTULOS_B[idioma];
+const { prs, conteudos } = await carregarFeed("pedro");
+const entradas = [...prs].sort((a, b) => b.numero - a.numero);
+---
+
+<Base titulo={r.diario} descricao={r.descDiario} idioma={idioma} alternativas={alternativasDe("diario")}>
+  <section aria-labelledby="titulo-diario">
+    <h1 id="titulo-diario">{r.diario}</h1>
+    {r.diarioAviso && <p class="nota">{r.diarioAviso}</p>}
+    {entradas.length === 0 && <p>{r.diarioVazio}</p>}
+    <ol class="diario-lista">
+      {entradas.map((pr) => {
+        const titulo = lerTitulo(pr.titulo);
+        const Conteudo = conteudos.get(pr.id);
+        return (
+          <li class="card" id={`pr-${String(pr.numero).padStart(3, "0")}`} lang={idioma === "en" ? "pt-BR" : undefined}>
+            <p class="entrada-topo">
+              <span class="pr-numero">{rotuloNumero(pr.numero)}</span>
+              <time class="pr-data" datetime={pr.data}>{idioma === "en" ? rotuloCompleto(pr.data, "en") : pr.data}</time>
+            </p>
+            <h2>{titulo ? titulo.descricao : pr.titulo}</h2>
+            {Conteudo && <Conteudo />}
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</Base>

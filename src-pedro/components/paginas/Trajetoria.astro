@@ -1,0 +1,52 @@
+---
+import Corpo from "../Corpo.astro";
+import LinkProva from "../LinkProva.astro";
+import { alternativasDe } from "../../config/rotas";
+import type { Idioma } from "../../config/site";
+import { ROTULOS } from "../../conteudo/rotulos";
+import { ROTULOS_B } from "../../conteudo/rotulos-midia";
+import Base from "../../layouts/Base.astro";
+import { entradasVisiveis, lerTrajetoria } from "../../lib/colecoes";
+import { anoDe, rotuloSemAno } from "../../lib/data-rotulo";
+import "../../styles/trajetoria.css";
+
+// P07: linha do tempo vertical lida de `marcos[]` (content/pedro/trajetoria.<idioma>.md; R1). Um item por marco:
+// ano em destaque, título, linha e a prova. Sem JavaScript: o movimento é CSS (scroll-driven, só sem
+// prefers-reduced-motion). O MBA mostra o período do LinkedIn (fev/2024–abr/2025) no lugar do mês de término.
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const r = ROTULOS[idioma];
+const rb = ROTULOS_B[idioma];
+const { dados, Content } = await lerTrajetoria(idioma);
+const visiveis = await entradasVisiveis();
+const marcos = dados.marcos.map((m) => ({
+  ...m,
+  ano: anoDe(m.data),
+  mes: m.evidencia === "formacao-fgv-mba" ? r.mbaAno : rotuloSemAno(m.data, idioma),
+}));
+---
+
+<Base titulo={dados.titulo} descricao={rb.descTrajetoria} idioma={idioma} alternativas={alternativasDe("trajetoria")}>
+  <section aria-labelledby="titulo-trajetoria">
+    <h1 id="titulo-trajetoria">{dados.titulo}</h1>
+    <Corpo><Content /></Corpo>
+  </section>
+  <section class="secao-marcos" aria-labelledby="titulo-marcos">
+    <h2 id="titulo-marcos">{r.trajetoriaMarcos}</h2>
+    <ol class="marcos linha-tempo">
+      {marcos.map((m) => (
+        <li class="card marco">
+          <p class="marco-cab">
+            <time class="marco-ano" datetime={m.data}>{m.ano}</time>
+            {m.mes && <span class="marco-mes">{m.mes}</span>}
+          </p>
+          <h3>{m.titulo}</h3>
+          <p class="marco-texto">{m.texto}</p>
+          <p class="ev-prova">{r.prova}: <LinkProva prova={m.prova} idioma={idioma} visiveis={visiveis} /></p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>

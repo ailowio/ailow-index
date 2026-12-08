@@ -37,6 +37,9 @@ const ROTAS = [
   "/en/para/fde/",
   "/en/para/iiot/",
   "/en/cv/",
+  "/en/trajetoria/",
+  "/en/midia/",
+  "/en/diario/",
 ];
 
 /** Rotas de todas as páginas HTML do dist-pedro (fonte independente da lista acima). */

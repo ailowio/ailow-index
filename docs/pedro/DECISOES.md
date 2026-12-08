@@ -128,3 +128,21 @@ Registro dos testes antigos que mudaram de expectativa, cada um por uma regra eq
 - **Fundo (A08):** só `background-image` do `body` (brilho radial na cor de acento e grade de 32/128 px a 4–6 %); referências em `rodada-2/referencias-fundo.md`.
 - **Exceção D-R04:** o quadro de vídeo placeholder está documentado no próprio `QuadroVideo.astro` (revisão 2026-12-15).
 - **Teste antigo alterado (regra equivalente nova):** `e2e/pedro/pedro.e2e.ts`, teste "W8: link de download do PDF": na home PT/EN o botão principal do contato passou de "Baixar PDF (N KB)" para "Baixar CV (PDF) · N KB" (EN: "Download CV (PDF) · N KB"), pelo pedido T01 ("Baixar CV (PDF)"). A rota `/cv` mantém "Baixar PDF (N KB)". Nenhuma regra foi afrouxada: o href, o `download`, o content-type e o magic `%PDF-` seguem conferidos.
+
+### D-R40 — Quadro de vídeo, trajetória e mídia (sessão R3b, 2026-12-08)
+
+- **Quadro 16:9 (A02/A07/A09):** `quadro-video.css` (novo; o bloco antigo saiu do `pedro.css`). Largura total da coluna até 48 rem, `aspect-ratio: 16 / 9`, foto como pôster com `object-fit: cover` e foco no rosto (`object-position: 50% 22%`), selo de play `aria-hidden`, rótulo como tarja amarela sobre o quadro. A API (`src`, `poster`, `track`) e a exceção D-R04 seguem como estavam. Limitação: a foto publicada tem 480 px; em 768 px ela é ampliada (aceito para o placeholder).
+- **Trajetória (P07):** `marcos[]` do conteúdo (não mais `src/data/trajetoria.ts`); linha do tempo em CSS puro, zero JS; em >= 64 rem os marcos alternam os lados; só o marcador anima (scroll-driven, fora de `prefers-reduced-motion`), o texto nunca muda de opacidade. O MBA mostra o período do LinkedIn (`mbaAno`), o que mantém o teste antigo.
+- **Mídia (P08/P10):** escada UFC, Record, Verdes Mares (degraus) e a palestra; vídeos locais `preload="none"` + pôster + `<track>` (legenda `.vtt` em PT também na página EN, com aviso). "Mais vídeos" com os 3 da bancada. A página diz "Na TV, palestras e vídeos". Sem YouTube: a fachada e `src/data/na-tv.ts` deixam de ser usadas no pedro.
+
+### D-R41 — Rotas EN de trajetória, mídia e diário (T08) e teste antigo alterado
+
+- `/en/trajetoria/`, `/en/midia/`, `/en/diario/`. O diário EN usa o mesmo feed e rótulos em inglês; o texto das entradas fica em português (`lang="pt-BR"`) com aviso curto em EN: traduzir seria inventar fato (ADR 006). As provas "Diário #N" ainda apontam para `/diario#pr-N` (PT), pois `provaDe` é compartilhado com as páginas da R3a.
+- **Regra substituída (equivalente nova):** `test/pedro/build-pedro.test.ts` listava `ROTAS_EN` sem essas 3 rotas e o teste "não gera rota fora do esqueleto" contava as páginas; a lista passou a incluí-las (as asserções de ausência de `en/para/produto` e `en/stack` ficaram como estavam). `e2e/pedro/pedro.e2e.ts`: as 3 rotas entraram em `ROTAS` (o teste "lista cobre todas as páginas" exige). Nenhuma expectativa foi afrouxada.
+
+### D-R42 — Como a mídia chega ao dist-pedro (D-R05) e orçamento de peso
+
+- **Escolha:** integração Astro `scripts/integracao-midia-pedro.mjs`, ligada em `astro.pedro.config.mjs`. Motivo: roda em qualquer forma de build (npm, Docker, `build-pedro-teste.mjs`, Playwright) sem passo extra no `package.json`, usa o `dir` real de saída e lê do conteúdo só o que é citado (5 slugs de vídeo e os pôsteres das entrevistas; o `site.json` do pacote não vai). Alternativa descartada: passo em `scripts/` no `build:pedro` (não cobre o `build-pedro-teste.mjs`). O build falha se o conteúdo citar arquivo ausente em `public/`.
+- **Dev:** o mesmo módulo serve as URLs no `astro dev` (middleware, com Range).
+- **CSP/nginx:** nada tocado (`media-src 'self'` já existia). `servir-estatico.mjs` ganhou os tipos `.mp4` e `.vtt` (só servidor de teste).
+- **Peso:** `peso.mjs` já ignora `.mp4`/`.vtt` e conta pôster como imagem (regra do apex). `/midia` e `/en/midia` com orçamento próprio de 240 KiB (medido 219,5); JS segue em 2 KiB (0,42 medido).

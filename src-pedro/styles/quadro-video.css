@@ -1,0 +1,78 @@
+/*
+ * Quadro de vídeo da home (A02/A07/A09, exceção D-R04, ver QuadroVideo.astro): 16:9 de verdade, largura total da
+ * coluna (até 48 rem). Sem vídeo, a foto é o pôster (cobre o quadro, foco no rosto), com um selo de play decorativo e
+ * o rótulo sobre o quadro. `aspect-ratio` no CSS: o quadro reserva a altura antes da foto chegar (sem CLS).
+ */
+
+.quadro-video {
+  position: relative;
+  margin: 0;
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-block-end: var(--traco-borda) solid var(--acento);
+}
+
+.quadro-video img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* O rosto fica no terço de cima da foto quadrada: o corte 16:9 mantém essa faixa. */
+  object-position: 50% 22%;
+}
+
+/* Selo de play: só decorativo (não há vídeo ainda), por isso aria-hidden e sem evento. */
+.quadro-play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  transform: translate(-50%, -50%);
+  background: rgb(17 18 20 / 0.72);
+  border: var(--traco-borda) solid var(--acento);
+  color: var(--acento);
+  pointer-events: none;
+}
+
+.quadro-play svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  fill: currentColor;
+}
+
+/* Rótulo como a tarja de TV do site: chapéu amarelo com texto `sobre-acento` (contraste fixo, qualquer foto). */
+.quadro-video figcaption {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  max-inline-size: 100%;
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(0.9375rem, 4.4vw, var(--texto-subtitulo));
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  /* Nunca parte a palavra ao meio (o body usa overflow-wrap: anywhere). */
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+/* Quando o vídeo chegar: o player ocupa o quadro inteiro. */
+.quadro-video video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: #000;
+}
