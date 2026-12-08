@@ -972,6 +972,15 @@ a {
   font-size: var(--texto-pequeno);
 }
 
+/* A06: o número da prova, em destaque, logo abaixo da linha "o que é". */
+.prova-numero {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
 @media (min-width: 64rem) {
   .provas {
     grid-template-columns: repeat(3, minmax(0, 1fr));

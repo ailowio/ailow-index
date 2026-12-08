@@ -24,37 +24,15 @@ const r = ROTULOS[idioma];
 const { dados, Content } = await lerHome(idioma);
 const visiveis = await entradasVisiveis();
 
-// TODO(R1-merge): a sessão R1 acrescenta ao conteúdo de cada prova os campos `icone` (cloud|pulse|sgi) e a linha
-// "o que é". Enquanto o esquema não os tem, este mapa local (evidência -> ícone e linha) preenche; depois do merge,
-// apagar o mapa e ler só do conteúdo (o nome do campo da linha é `o_que_e` ou `oque`: conferir no esquema da R1).
-const PROVA_LOCAL: Record<string, { icone: IconeProva; linha: Record<Idioma, string> }> = {
-  "cloud-v1-0-0-producao": {
-    icone: "cloud",
-    linha: { pt: "SaaS multiempresa para lojistas, em produção com cliente real.", en: "Multi-tenant SaaS for retailers, live with a real customer." },
-  },
-  "pulse-read-model-p95": {
-    icone: "pulse",
-    linha: { pt: "Telemetria de produção: sensores e firmware que contam os teares.", en: "Production telemetry: sensors and firmware counting the looms." },
-  },
-  "sgi-nfe-brasil-nfe": {
-    icone: "sgi",
-    linha: { pt: "ERP próprio da fábrica, com financeiro e NF-e.", en: "In-house ERP for the factory, with finance and NF-e invoicing." },
-  },
-};
-
+// A06: cada prova traz do conteúdo (esquema da R1) o nome do produto, a linha "o que é", o número e o ícone.
 const provas = dados.provas.map((p) => {
   const e = evidenciaPorId.get(p.evidencia);
   if (!e) throw new Error(`evidência inexistente: ${p.evidencia}`);
-  const extra = p as typeof p & { icone?: IconeProva; o_que_e?: string; oque?: string };
-  const local = PROVA_LOCAL[p.evidencia];
-  const icone = extra.icone ?? local?.icone;
-  const linha = extra.o_que_e ?? extra.oque ?? local?.linha[idioma];
-  if (!icone || !linha) throw new Error(`prova sem ícone ou linha "o que é": ${p.evidencia}`);
-  return { ...p, prova: e.prova, glifo: GLIFOS_PROVA[icone], linha };
+  return { ...p, prova: e.prova, glifo: GLIFOS_PROVA[p.icone as IconeProva] };
 });
 ---
 
-<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa revisaoPendente={idioma === "en"} semContato semFaixa>
+<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa semContato semFaixa>
   <!-- A02/A07: o quadro de vídeo é o primeiro bloco (exceção D-R04, ver QuadroVideo). -->
   <QuadroVideo idioma={idioma} />
 
@@ -75,8 +53,9 @@ const provas = dados.provas.map((p) => {
       {provas.map((p) => (
         <li class="card card-prova">
           <GlifoSvg glifo={p.glifo} class="glifo-prova" />
-          <h3><a class="card-link" href={p.rota}><Texto texto={p.titulo} /></a></h3>
-          <p class="prova-oque">{p.linha}</p>
+          <h3><a class="card-link" href={p.rota}>{p.nome}</a></h3>
+          <p class="prova-oque">{p.o_que_e}</p>
+          <p class="prova-numero"><Texto texto={p.numero} /></p>
           <p class="ev-prova">{r.prova}: <LinkProva prova={p.prova} idioma={idioma} visiveis={visiveis} /></p>
         </li>
       ))}
