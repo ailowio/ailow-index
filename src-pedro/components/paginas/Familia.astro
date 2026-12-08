@@ -1,0 +1,34 @@
+---
+import Texto from "../Texto.astro";
+import { alternativasDe } from "../../config/rotas";
+import { FAMILIAS_EN, type Idioma } from "../../config/site";
+import { FAMILIA, type Familia } from "../../conteudo/provisorio";
+import Base from "../../layouts/Base.astro";
+
+interface Props {
+  idioma: Idioma;
+  familia: Familia;
+}
+const { idioma, familia } = Astro.props;
+const dados = FAMILIA[familia];
+// D-P09: a EN cobre só fde e iiot; as outras famílias não têm botão de idioma nem hreflang.
+const temEn = (FAMILIAS_EN as readonly string[]).includes(familia);
+---
+
+<Base titulo={dados.titulo} idioma={idioma} alternativas={temEn ? alternativasDe(`para/${familia}`) : undefined} revisaoPendente={idioma === "en"}>
+  <article>
+    <h1><Texto texto={dados.titulo} /></h1>
+    <section>
+      <h2>{idioma === "en" ? "Why me" : "Por que eu"}</h2>
+      <p><Texto texto={dados.porQueEu} /></p>
+    </section>
+    <section>
+      <h2>{idioma === "en" ? "Requirements and evidence" : "Requisitos e evidências"}</h2>
+      <p><Texto texto={`{{PREENCHER: matriz requisito x evidência da família ${familia}}}`} /></p>
+    </section>
+    <section>
+      <h2>{idioma === "en" ? "What is still missing, and the plan" : "O que ainda falta e o plano"}</h2>
+      <p><Texto texto={`{{PREENCHER: lacunas e plano 30/60/90 da família ${familia}}}`} /></p>
+    </section>
+  </article>
+</Base>

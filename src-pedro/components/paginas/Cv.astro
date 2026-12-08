@@ -1,0 +1,31 @@
+---
+import Texto from "../Texto.astro";
+import { alternativasDe } from "../../config/rotas";
+import type { Idioma } from "../../config/site";
+import { CV } from "../../conteudo/provisorio";
+import Base from "../../layouts/Base.astro";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const en = idioma === "en";
+---
+
+<Base titulo="CV" idioma={idioma} alternativas={alternativasDe("cv")} revisaoPendente={en}>
+  <article>
+    <h1>CV</h1>
+    <section>
+      <h2>{en ? "Summary" : "Resumo"}</h2>
+      <p><Texto texto={CV.resumo} /></p>
+    </section>
+    <section>
+      <h2>{en ? "Experience" : "Experiência"}</h2>
+      <p><Texto texto={CV.experiencia} /></p>
+    </section>
+    <section>
+      <h2>{en ? "Education and languages" : "Formação e idiomas"}</h2>
+      <p><Texto texto={CV.formacao} /></p>
+    </section>
+  </article>
+</Base>

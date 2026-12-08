@@ -1,0 +1,42 @@
+---
+import Texto from "../Texto.astro";
+import { alternativasDe, caminho } from "../../config/rotas";
+import { FAMILIAS, FAMILIAS_EN, type Idioma } from "../../config/site";
+import { HOME } from "../../conteudo/provisorio";
+import { UI } from "../../conteudo/ui";
+import Base from "../../layouts/Base.astro";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = UI[idioma];
+const familias = idioma === "en" ? FAMILIAS_EN : FAMILIAS;
+---
+
+<Base idioma={idioma} alternativas={alternativasDe("")} pessoa revisaoPendente={idioma === "en"}>
+  <section aria-labelledby="titulo-home">
+    <h1 id="titulo-home"><Texto texto={HOME.headline} /></h1>
+    <p><Texto texto={HOME.subheadline} /></p>
+  </section>
+
+  <section aria-labelledby="titulo-provas">
+    <h2 id="titulo-provas">{t.secaoProvas}</h2>
+    <ul class="lista-cards">
+      {HOME.provas.map((p) => (
+        <li class="card">
+          <h3><Texto texto={p.titulo} /></h3>
+          <p><Texto texto={p.evidencia} /></p>
+        </li>
+      ))}
+    </ul>
+    <a href={caminho(idioma, "cases")}>{t.verTodos}</a>
+  </section>
+
+  <section aria-labelledby="titulo-familias">
+    <h2 id="titulo-familias">{t.secaoFamilias}</h2>
+    <ul class="lista-simples">
+      {familias.map((f) => <li><a href={caminho(idioma, `para/${f}`)}>{f}</a></li>)}
+    </ul>
+  </section>
+</Base>

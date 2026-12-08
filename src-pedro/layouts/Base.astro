@@ -1,0 +1,112 @@
+---
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "../../src/styles/tokens.css";
+import "../styles/pedro.css";
+import BotaoTema from "../../src/components/BotaoTema.astro";
+import Contato from "../components/Contato.astro";
+import { metaRobots, PEDRO_PUBLIC_LAUNCH } from "../config/lancamento";
+import { jsonLdPessoa } from "../config/seo";
+import { type Idioma, OG_PEDRO, SITE_PEDRO } from "../config/site";
+import { UI } from "../conteudo/ui";
+import { textoPlano } from "../lib/preencher";
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  idioma?: Idioma;
+  /** Caminhos equivalentes em cada idioma (hreflang e botão de idioma). */
+  alternativas?: { pt?: string; en?: string };
+  /** JSON-LD Person (só na home). */
+  pessoa?: boolean;
+  /** Selo "revisão do Pedro pendente" (toda página EN, D-P09). */
+  revisaoPendente?: boolean;
+}
+
+const { titulo, descricao, idioma = "pt", alternativas, pessoa = false, revisaoPendente = false } = Astro.props;
+const t = UI[idioma];
+const robots = metaRobots(PEDRO_PUBLIC_LAUNCH);
+const tituloPagina = titulo ? `${textoPlano(titulo)} | ${SITE_PEDRO.nome}` : SITE_PEDRO.nome;
+const descricaoPlana = textoPlano(
+  descricao ?? (idioma === "en" ? "Pedro Fernandes, Fortaleza, Brazil. Founder of Ailow." : "Pedro Fernandes, de Fortaleza-CE. Fundador da Ailow."),
+);
+const urlPagina = `${SITE_PEDRO.url}${Astro.url.pathname}`;
+const imagem = `${SITE_PEDRO.url}${OG_PEDRO.caminho}`;
+const base = idioma === "en" ? "/en" : "";
+const hreflang = { pt: "pt-BR", en: "en" } as const;
+const outro = idioma === "en" ? "pt" : "en";
+const caminhoOutro = alternativas?.[outro];
+
+// Tema sem flash e botão de tema: os mesmos do site (a escolha fica no localStorage deste host).
+const scriptTema = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ailow-tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"}d.setAttribute("data-tema",t)})()`;
+const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(!b)return;var d=document.documentElement;function s(){b.setAttribute("aria-pressed",d.getAttribute("data-tema")==="claro"?"true":"false")}s();b.addEventListener("click",function(){var t=d.getAttribute("data-tema")==="claro"?"escuro":"claro";d.setAttribute("data-tema",t);try{localStorage.setItem("ailow-tema",t)}catch(e){}s()})})()`;
+---
+
+<!doctype html>
+<html lang={idioma === "en" ? "en" : SITE_PEDRO.idioma} data-tema="escuro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {robots && <meta name="robots" content={robots} />}
+    <meta name="description" content={descricaoPlana} />
+    <title>{tituloPagina}</title>
+    <link rel="canonical" href={urlPagina} />
+    {alternativas?.pt && <link rel="alternate" hreflang={hreflang.pt} href={`${SITE_PEDRO.url}${alternativas.pt}`} />}
+    {alternativas?.en && <link rel="alternate" hreflang={hreflang.en} href={`${SITE_PEDRO.url}${alternativas.en}`} />}
+    {alternativas?.pt && <link rel="alternate" hreflang="x-default" href={`${SITE_PEDRO.url}${alternativas.pt}`} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_PEDRO.nome} />
+    <meta property="og:locale" content={idioma === "en" ? "en_US" : "pt_BR"} />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={descricaoPlana} />
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content={String(OG_PEDRO.largura)} />
+    <meta property="og:image:height" content={String(OG_PEDRO.altura)} />
+    <meta property="og:image:alt" content={OG_PEDRO.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {pessoa && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdPessoa())} />}
+    <script is:inline set:html={scriptTema} />
+  </head>
+  <body>
+    <div class="tela">
+      <a class="pular" href="#conteudo">{t.irParaConteudo}</a>
+      <header class="cabecalho">
+        <a class="assinatura" href={`${base}/` || "/"} aria-label={`${SITE_PEDRO.nome}, ${t.inicio}`}>{SITE_PEDRO.nome}</a>
+        <div class="cabecalho-acoes">
+          {caminhoOutro && <a class="idioma" href={caminhoOutro} hreflang={hreflang[outro]} lang={outro === "en" ? "en" : "pt-BR"}>{t.outroIdioma}</a>}
+          <BotaoTema />
+        </div>
+      </header>
+      <nav class="nav" aria-label={t.navegacao}>
+        <ul>
+          <li><a href={`${base}/cases`}>{t.cases}</a></li>
+          <li><a href={`${base}/cv`}>{t.cv}</a></li>
+          {idioma === "pt" && (
+            <>
+              <li><a href="/stack">{t.stack}</a></li>
+              <li><a href="/diario">{t.diario}</a></li>
+              <li><a href="/trajetoria">{t.trajetoria}</a></li>
+              <li><a href="/midia">{t.midia}</a></li>
+            </>
+          )}
+        </ul>
+      </nav>
+      <main class="conteudo" id="conteudo">
+        {revisaoPendente && <p class="selo-revisao" role="note">{t.revisaoPendente}</p>}
+        <slot />
+        <Contato idioma={idioma} />
+      </main>
+      <footer class="rodape-pedro">
+        <p>
+          {t.fundador} →{" "}
+          <a href={SITE_PEDRO.apexUrl}>ailow.com.br</a>
+        </p>
+      </footer>
+    </div>
+    <script is:inline set:html={scriptBotao} />
+  </body>
+</html>

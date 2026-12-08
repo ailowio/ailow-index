@@ -1,0 +1,13 @@
+---
+import Texto from "../../components/Texto.astro";
+import { STACK_NUCLEO } from "../../conteudo/provisorio";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Stack">
+  <section aria-labelledby="titulo-stack">
+    <h1 id="titulo-stack">Stack</h1>
+    <p><Texto texto={STACK_NUCLEO} /></p>
+    <a href="/stack/todas">Lista completa de ferramentas</a>
+  </section>
+</Base>

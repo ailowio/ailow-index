@@ -1,0 +1,27 @@
+---
+import Texto from "../Texto.astro";
+import { alternativasDe } from "../../config/rotas";
+import type { Idioma } from "../../config/site";
+import { CASES, SECOES_CASE, type SlugCase } from "../../conteudo/provisorio";
+import Base from "../../layouts/Base.astro";
+
+interface Props {
+  idioma: Idioma;
+  slug: SlugCase;
+}
+const { idioma, slug } = Astro.props;
+const caso = CASES[slug];
+---
+
+<Base titulo={caso.titulo} idioma={idioma} alternativas={alternativasDe(`cases/${slug}`)} revisaoPendente={idioma === "en"}>
+  <article>
+    <h1><Texto texto={caso.titulo} /></h1>
+    <p><Texto texto={caso.resumo} /></p>
+    {SECOES_CASE.map((secao) => (
+      <section>
+        <h2>{secao}</h2>
+        <p><Texto texto={`{{PREENCHER: ${secao} do case ${slug}}}`} /></p>
+      </section>
+    ))}
+  </article>
+</Base>

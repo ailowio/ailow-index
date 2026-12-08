@@ -1,0 +1,12 @@
+---
+import Texto from "../components/Texto.astro";
+import { TRAJETORIA } from "../conteudo/provisorio";
+import Base from "../layouts/Base.astro";
+---
+
+<Base titulo="Trajetória">
+  <section aria-labelledby="titulo-trajetoria">
+    <h1 id="titulo-trajetoria">Trajetória</h1>
+    <p><Texto texto={TRAJETORIA} /></p>
+  </section>
+</Base>

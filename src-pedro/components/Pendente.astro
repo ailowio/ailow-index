@@ -1,0 +1,9 @@
+---
+// D-P07: selo discreto no lugar de `{{PREENCHER: ...}}`. A descrição fica no title (tooltip) e no texto lido.
+interface Props {
+  descricao: string;
+}
+const { descricao } = Astro.props;
+---
+
+<span class="pendente" title={descricao}>pendente</span>

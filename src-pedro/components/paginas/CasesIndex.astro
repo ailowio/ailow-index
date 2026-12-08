@@ -1,0 +1,28 @@
+---
+import Texto from "../Texto.astro";
+import { alternativasDe, caminho } from "../../config/rotas";
+import { type Idioma, SLUGS_CASES } from "../../config/site";
+import { CASES } from "../../conteudo/provisorio";
+import { UI } from "../../conteudo/ui";
+import Base from "../../layouts/Base.astro";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = UI[idioma];
+---
+
+<Base titulo={t.cases} idioma={idioma} alternativas={alternativasDe("cases")} revisaoPendente={idioma === "en"}>
+  <section aria-labelledby="titulo-cases">
+    <h1 id="titulo-cases">{t.cases}</h1>
+    <ul class="lista-cards">
+      {SLUGS_CASES.map((slug) => (
+        <li class="card">
+          <h2><a href={caminho(idioma, `cases/${slug}`)}><Texto texto={CASES[slug].titulo} /></a></h2>
+          <p><Texto texto={CASES[slug].resumo} /></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
