@@ -1,49 +1,147 @@
 ---
-import { SECOES_CV } from "../conteudo/esquemas";
-import { dividirPorH2 } from "../lib/corpo";
+import type { SECOES_CV } from "../conteudo/esquemas";
+import { ROTULOS_CV_STACK } from "../conteudo/rotulos-cv-stack";
+import type { Idioma } from "../config/site";
+import type { Cargo, GrupoCompetencias } from "../lib/cv-estrutura";
+import { destacarNumero } from "../lib/cv-estrutura";
 import Texto from "./Texto.astro";
 
-// Corpo do CV (o slot recebe `<Content />` do cv.<idioma>.md). Divide o HTML nas 4 seções H2, na ordem do arquivo
-// (resumo, competências, experiência, formação) e as emite na ordem da variante (`ordem_secoes`). Na variante, o
-// resumo é o da variante e entra a linha "Cases em destaque": as demais seções (os fatos) saem iguais (P03).
-interface Variante {
-  ordem_secoes: readonly (typeof SECOES_CV)[number][];
-  resumo: string;
-  destaques: { href: string; titulo: string }[];
+// Corpo do CV (P01, P04, P02, T10): seções na ordem da variante. Experiência = linha do tempo curta por cargo, cada item
+// em 3 passos (problema → o que fiz → resultado, com o número em destaque); competências em grupos de chips; certificados
+// em cartões. Em tela é desenho; no PDF (W8) o CSS de impressão achata tudo em coluna única, sem foto nem tabela.
+interface Cartao {
+  nome: string;
+  emissor: string;
+  mesAno: string;
 }
 interface Props {
-  variante?: Variante;
+  idioma: Idioma;
+  ordem: readonly (typeof SECOES_CV)[number][];
+  resumo: string[];
+  /** Só nas variantes: os cases em destaque, na linha abaixo do resumo. */
+  destaques?: { href: string; titulo: string }[];
   rotuloDestaques: string;
+  competencias: GrupoCompetencias[];
+  experiencia: Cargo[];
+  certificados: Cartao[];
+  provaCertificados: string;
+  formacao: string[];
+  midia: string[];
+  idiomas: string[];
+  titulos: { resumo: string; competencias: string; experiencia: string; formacao: string };
 }
-const { variante, rotuloDestaques } = Astro.props;
-const html = await Astro.slots.render("default");
-const { intro, secoes } = dividirPorH2(html);
-if (secoes.length !== SECOES_CV.length) throw new Error(`o CV precisa de ${SECOES_CV.length} seções H2; veio ${secoes.length}`);
-const porChave = Object.fromEntries(SECOES_CV.map((k, i) => [k, secoes[i]]));
-const ordem = variante?.ordem_secoes ?? SECOES_CV;
+const { idioma, ordem, resumo, destaques, rotuloDestaques, competencias, experiencia, certificados, provaCertificados, formacao, midia, idiomas, titulos } = Astro.props;
+const r = ROTULOS_CV_STACK[idioma];
+const passos = [
+  { chave: "problema", rotulo: r.problema },
+  { chave: "fiz", rotulo: r.fiz },
+  { chave: "resultado", rotulo: r.resultado },
+] as const;
 ---
 
-{intro.trim() !== "" && <div class="corpo" set:html={intro} />}
 {ordem.map((chave) => {
-  const s = porChave[chave];
-  if (!s) throw new Error(`seção ausente: ${chave}`);
-  return chave === "resumo" && variante ? (
-    <section class="cv-secao" data-secao={chave}>
-      <Fragment set:html={s.titulo} />
-      <div class="corpo">
-        {variante.resumo.split("\n").map((l) => <p><Texto texto={l} /></p>)}
-        <p class="cv-destaques">
-          <strong>{rotuloDestaques}:</strong>{" "}
-          {variante.destaques.map((d, i) => (
-            <>{i > 0 && " · "}<a href={d.href}>{d.titulo}</a></>
+  if (chave === "resumo")
+    return (
+      <section class="cv-secao" data-secao="resumo" aria-labelledby="cv-h-resumo">
+        <h2 id="cv-h-resumo">{titulos.resumo}</h2>
+        <div class="corpo">
+          {resumo.flatMap((p) => p.split("\n")).map((l) => <p><Texto texto={l} /></p>)}
+          {destaques && destaques.length > 0 && (
+            <p class="cv-destaques">
+              <strong>{rotuloDestaques}:</strong>{" "}
+              {destaques.map((d, i) => (
+                <>{i > 0 && " · "}<a href={d.href}>{d.titulo}</a></>
+              ))}
+            </p>
+          )}
+        </div>
+      </section>
+    );
+  if (chave === "competencias")
+    return (
+      <section class="cv-secao" data-secao="competencias" aria-labelledby="cv-h-competencias">
+        <h2 id="cv-h-competencias">{titulos.competencias}</h2>
+        <div class="cv-grupos">
+          {competencias.map((g) => (
+            <div class="cv-grupo">
+              <h3>{g.titulo}</h3>
+              <ul class="cv-chips">
+                {g.itens.map((i) => <li>{i}</li>)}
+              </ul>
+            </div>
           ))}
-        </p>
+        </div>
+      </section>
+    );
+  if (chave === "experiencia")
+    return (
+      <section class="cv-secao" data-secao="experiencia" aria-labelledby="cv-h-experiencia">
+        <h2 id="cv-h-experiencia">{titulos.experiencia}</h2>
+        {experiencia.map((c) => (
+          <div class="cv-cargo">
+            <h3>{c.titulo}</h3>
+            <ol class="cv-linha">
+              {c.itens.map((it) => {
+                const num = destacarNumero(it.resultado);
+                return (
+                  <li class="cv-item">
+                    {passos.map((p) => (
+                      <div class={`cv-passo cv-passo-${p.chave}`}>
+                        <p class="cv-rotulo">{p.rotulo}</p>
+                        <p>
+                          {p.chave === "resultado" && num ? (
+                            <>{num.antes}<strong class="cv-numero">{num.numero}</strong>{num.depois}</>
+                          ) : (
+                            it[p.chave]
+                          )}
+                        </p>
+                      </div>
+                    ))}
+                    {it.caso && <p class="cv-case"><a href={it.caso.href}>{r.verCase}</a></p>}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        ))}
+      </section>
+    );
+  return (
+    <section class="cv-secao" data-secao="formacao" aria-labelledby="cv-h-formacao">
+      <h2 id="cv-h-formacao">{titulos.formacao}</h2>
+      <div class="cv-bloco">
+        <h3>{r.certificados}</h3>
+        <ul class="cv-certificados">
+          {certificados.map((c) => (
+            <li class="cv-certificado">
+              <p class="cv-cert-nome">{c.nome}</p>
+              <p class="cv-cert-emissor">{c.emissor}</p>
+              <p class="cv-cert-data">{c.mesAno}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="cv-prova"><a href={provaCertificados} rel="noopener">{r.verCertificados}</a></p>
       </div>
-    </section>
-  ) : (
-    <section class="cv-secao" data-secao={chave}>
-      <Fragment set:html={s.titulo} />
-      <div class="corpo" set:html={s.corpo} />
+      <div class="cv-bloco">
+        <h3>{r.formacao}</h3>
+        <ul class="cv-lista">
+          {formacao.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+      {midia.length > 0 && (
+        <div class="cv-bloco">
+          <h3>{r.midia}</h3>
+          <ul class="cv-lista">
+            {midia.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      )}
+      <div class="cv-bloco">
+        <h3>{r.idiomas}</h3>
+        <ul class="cv-lista">
+          {idiomas.map((i) => <li>{i}</li>)}
+        </ul>
+      </div>
     </section>
   );
 })}

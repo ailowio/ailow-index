@@ -34,6 +34,13 @@ export const lerHome = (idioma: Idioma) => ler("home", `home.${idioma}`, esquema
 export const lerCase = (slug: string, idioma: Idioma) => ler("cases", `cases/${slug}.${idioma}`, esquemaCase);
 export const lerPara = (familia: string, idioma: Idioma) => ler("para", `para/${familia}.${idioma}`, esquemaPara);
 export const lerCv = (idioma: Idioma) => ler("cv", `cv.${idioma}`, esquemaCv);
+/** Markdown cru do CV (sem o frontmatter): a UI lê a estrutura dele em `lib/cv-estrutura.ts`. */
+export async function lerCvMarkdown(idioma: Idioma): Promise<string> {
+  const entrada = await colecoes.getEntry("cv", `cv.${idioma}`);
+  const corpo = (entrada as { body?: string } | undefined)?.body;
+  if (!corpo) throw new Error(`corpo do CV ausente: cv.${idioma}`);
+  return corpo;
+}
 export const lerTrajetoria = (idioma: Idioma = "pt") => ler("trajetoria", `trajetoria.${idioma}`, esquemaTrajetoria);
 export const lerMidia = (idioma: Idioma = "pt") => ler("midia", `midia.${idioma}`, esquemaMidia);
 

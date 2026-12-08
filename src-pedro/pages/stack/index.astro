@@ -1,35 +1,5 @@
 ---
-import LinkProva from "../../components/LinkProva.astro";
-import { evidenciaPorId, stackNucleo } from "../../conteudo/dados";
-import { ROTULOS } from "../../conteudo/rotulos";
-import Base from "../../layouts/Base.astro";
-import { entradasVisiveis } from "../../lib/colecoes";
-
-// P07: de 10 a 15 tecnologias, cada uma com nível (produção / com apoio / estudou) e o link da prova.
-// A lista completa fica na página secundária.
-const r = ROTULOS.pt;
-const visiveis = await entradasVisiveis();
-const itens = stackNucleo.map((s) => {
-  const e = evidenciaPorId.get(s.evidencia);
-  if (!e) throw new Error(`evidência inexistente: ${s.evidencia}`);
-  return { ...s, prova: e.prova };
-});
+import StackIndex from "../../components/paginas/StackIndex.astro";
 ---
 
-<Base titulo="Stack" descricao="O núcleo da stack do Pedro, com o nível de uso e a prova de cada item.">
-  <section aria-labelledby="titulo-stack">
-    <h1 id="titulo-stack">Stack</h1>
-    <p>{r.stackIntro}</p>
-    <ul class="stack-lista">
-      {itens.map((s) => (
-        <li class="card">
-          <p class="stack-nome">{s.nome}</p>
-          <p class="stack-detalhe">
-            <span class={`nivel nivel-${s.nivel}`}>{r.niveis[s.nivel]}</span> · {r.prova}: <LinkProva prova={s.prova} idioma="pt" visiveis={visiveis} />
-          </p>
-        </li>
-      ))}
-    </ul>
-    <a href="/stack/todas">{r.stackTodas}</a>
-  </section>
-</Base>
+<StackIndex idioma="pt" />

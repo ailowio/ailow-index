@@ -34,9 +34,11 @@ const ROTAS = [
   "/en/",
   "/en/cases/",
   ...SLUGS.map((s) => `/en/cases/${s}/`),
-  "/en/para/fde/",
-  "/en/para/iiot/",
+  ...FAMILIAS_PT.map((f) => `/en/para/${f}/`),
   "/en/cv/",
+  ...FAMILIAS_PT.map((f) => `/en/cv/${f}/`),
+  "/en/stack/",
+  "/en/stack/todas/",
 ];
 
 /** Rotas de todas as páginas HTML do dist-pedro (fonte independente da lista acima). */
@@ -233,22 +235,21 @@ test("mídia: sem requisição a terceiros e sem iframe antes do toque (ADR 005)
   if (await page.locator(".fachada-youtube").count()) expect(html).not.toContain("youtube-nocookie.com/embed");
 });
 
-test("cv: coluna única na ordem do P04, sem foto nem imagem, e variantes mudam só resumo e destaques", async ({ page }) => {
+test("cv: coluna única na ordem do P04, foto só na tela (some no papel), e variantes recortam ao foco (D-R13)", async ({ page }) => {
   await page.goto("/cv/");
   const ordem = ["resumo", "competencias", "experiencia", "formacao"];
   expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
-  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação e idiomas"]);
-  await expect(page.locator("article.cv img, article.cv table")).toHaveCount(0);
-  const secao = (nome: string) => page.locator(`article.cv .cv-secao[data-secao="${nome}"]`).textContent();
-  const base = { experiencia: await secao("experiencia"), competencias: await secao("competencias"), formacao: await secao("formacao"), resumo: await secao("resumo") };
+  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação, certificados e idiomas"]);
+  await expect(page.locator("article.cv table")).toHaveCount(0);
+  await expect(page.locator("article.cv img")).toHaveCount(1);
+  const itens = await page.locator("article.cv .cv-item").count();
+  const certs = await page.locator("article.cv .cv-certificado").count();
   await page.goto("/cv/iiot/");
   expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
   await expect(page.locator("article.cv .cv-destaques a")).toHaveCount(3);
-  // Mesmos fatos: experiência, competências e formação são idênticas; muda o resumo (com os destaques).
-  expect(await secao("experiencia")).toBe(base.experiencia);
-  expect(await secao("competencias")).toBe(base.competencias);
-  expect(await secao("formacao")).toBe(base.formacao);
-  expect(await secao("resumo")).not.toBe(base.resumo);
+  // Variante: mesmos fatos, recortados ao foco da família (menos experiências, competências e certificados).
+  expect(await page.locator("article.cv .cv-item").count()).toBeLessThan(itens);
+  expect(await page.locator("article.cv .cv-certificado").count()).toBeLessThan(certs);
 });
 
 test("print do CV: navegação, contato e rodapé somem; o corpo permanece", async ({ page }) => {

@@ -25,7 +25,11 @@ function extrairTexto(pdf: Buffer): string {
       objetos.set(Number(m[1]), { dic: corpo });
       continue;
     }
-    let dados = Buffer.from(s[2] ?? "", "latin1");
+    // O /Length do dicionário manda: o fim "\r?\nendstream" come um 0x0D que seja o último byte do próprio stream
+    // (aconteceu num subconjunto de fonte das variantes de 2 páginas, D-R32).
+    const comprimento = /\/Length (\d+)/.exec(s[1] ?? "")?.[1];
+    const inicio = (s[1] ?? "").length + "stream".length + (corpo[(s[1] ?? "").length + "stream".length] === "\r" ? 2 : 1);
+    let dados = Buffer.from(comprimento ? corpo.slice(inicio, inicio + Number(comprimento)) : (s[2] ?? ""), "latin1");
     if (/FlateDecode/.test(s[1] ?? "")) dados = inflateSync(dados);
     objetos.set(Number(m[1]), { dic: s[1] ?? "", stream: dados.toString("latin1") });
   }
@@ -78,14 +82,16 @@ describe("PDFs do CV (D-P06)", () => {
 
   for (const p of pdfs) {
     describe(p.arquivo, () => {
-      it("existe e é PDF, com no máximo 3 páginas (base completo da Rodada 2, D-R13; variantes voltam a 2 quando a UI cortar)", () => {
+      // D-R13: o base (PT e EN) traz tudo e pode ter 3 páginas; as 4 variantes recortam ao foco e cabem em 2.
+      const limite = p.id === "pt" || p.id === "en" ? 3 : 2;
+      it(`existe e é PDF, com no máximo ${limite} páginas`, () => {
         const arquivo = join(raiz, p.arquivo);
         expect(existsSync(arquivo), `falta ${p.arquivo} (npm run build:pedro && npm run cv:pdf)`).toBe(true);
         const bytes = readFileSync(arquivo);
         expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
         const paginas = contarPaginas(bytes);
         expect(paginas).toBeGreaterThanOrEqual(1);
-        expect(paginas).toBeLessThanOrEqual(3);
+        expect(paginas).toBeLessThanOrEqual(limite);
         expect(manifesto()[p.arquivo.split("/").pop() ?? ""]?.paginas).toBe(paginas);
       });
 

@@ -54,7 +54,18 @@ const ROTAS_PT = [
   "diario",
   "midia",
 ];
-const ROTAS_EN = ["en", "en/cases", ...SLUGS.map((s) => `en/cases/${s}`), "en/para/fde", "en/para/iiot", "en/cv"];
+// T08 (Rodada 2, R3a): a EN tem as 4 famílias de vaga, as 4 variantes do CV e a Stack. Trajetória, Mídia e Diário EN
+// entram com a R3b (a paridade completa é conferida em rodada2-paginas-a.test.ts).
+const ROTAS_EN = [
+  "en",
+  "en/cases",
+  ...SLUGS.map((s) => `en/cases/${s}`),
+  ...FAMILIAS.map((f) => `en/para/${f}`),
+  "en/cv",
+  ...FAMILIAS.map((f) => `en/cv/${f}`),
+  "en/stack",
+  "en/stack/todas",
+];
 
 describe("build do subdomínio pedro", () => {
   it("termina com sucesso", () => {
@@ -66,9 +77,7 @@ describe("build do subdomínio pedro", () => {
     for (const p of [...ROTAS_PT, ...ROTAS_EN]) expect(existsSync(rota(p)), p).toBe(true);
   });
 
-  it("não gera rota fora do esqueleto (EN só de home, cases, fde, iiot e cv)", () => {
-    expect(existsSync(rota("en/para/produto"))).toBe(false);
-    expect(existsSync(rota("en/stack"))).toBe(false);
+  it("não gera rota fora do esqueleto (a lista de rotas é exata)", () => {
     expect(htmls(outDir)).toHaveLength(ROTAS_PT.length + ROTAS_EN.length);
   });
 

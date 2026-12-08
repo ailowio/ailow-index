@@ -1,65 +1,95 @@
 ---
 import CvCorpo from "../CvCorpo.astro";
 import Texto from "../Texto.astro";
-import { alternativasDe } from "../../config/rotas";
+import "../../styles/cv.css";
+import { alternativasDe, caminho } from "../../config/rotas";
 import { FAMILIAS, type Idioma } from "../../config/site";
-import { variantesCv } from "../../conteudo/dados";
+import { certificados, variantesCv } from "../../conteudo/dados";
 import { ROTULOS } from "../../conteudo/rotulos";
-import Base from "../../layouts/Base.astro";
-import { lerCase, lerCv } from "../../lib/colecoes";
-import { pdfDoCv } from "../../lib/cv-pdf";
+import { ROTULOS_CV_STACK } from "../../conteudo/rotulos-cv-stack";
 import { UI } from "../../conteudo/ui";
+import Base from "../../layouts/Base.astro";
+import { lerCase, lerCv, lerCvMarkdown } from "../../lib/colecoes";
+import { formatarMesAno, lerCvEstrutura, recortarParaVariante } from "../../lib/cv-estrutura";
+import { pdfDoCv } from "../../lib/cv-pdf";
 
-// HTML do CV (P04): coluna única, sem foto nem tabela, seções na ordem contato + headline → resumo → competências →
-// experiência → formação. `familia` escolhe a variante (/cv/[familia]): mesma base de fatos, outro resumo e destaques.
-// A W8 gera o PDF desta rota (`article.cv`, CSS de impressão em pedro.css).
+// HTML do CV (P01, P04): cabeçalho com foto, contato e PDF; resumo; competências em grupos; experiência em problema → o que
+// fiz → resultado; certificados; formação e idiomas. `familia` escolhe a variante (/cv/[familia]): mesmos fatos, recortados
+// ao foco da família (D-R13: o PDF da variante cabe em 2 páginas). A W8 gera o PDF desta rota (`article.cv`; no papel a foto,
+// os chips e os cartões viram texto corrido em coluna única, sem imagem nem tabela).
 interface Props {
   idioma: Idioma;
   familia?: (typeof FAMILIAS)[number];
 }
 const { idioma, familia } = Astro.props;
 const r = ROTULOS[idioma];
-const { dados, Content } = await lerCv(idioma);
+const rc = ROTULOS_CV_STACK[idioma];
+const { dados } = await lerCv(idioma);
+const base = lerCvEstrutura(await lerCvMarkdown(idioma), idioma);
 const bruta = familia ? Object.values(variantesCv).find((v) => v.familia === familia) : undefined;
 if (familia && !bruta) throw new Error(`sem variante de CV para a família ${familia}`);
-const variante = bruta
-  ? {
-      ordem_secoes: bruta.ordem_secoes,
-      resumo: bruta.resumo,
-      destaques: await Promise.all(
-        bruta.cases_destaque.map(async (slug) => ({ href: `/cases/${slug}`, titulo: (await lerCase(slug, idioma)).dados.titulo })),
-      ),
-    }
+const estrutura = bruta ? recortarParaVariante(base, bruta) : base;
+const destaques = bruta
+  ? await Promise.all(bruta.cases_destaque.map(async (slug) => ({ href: caminho(idioma, `cases/${slug}`), titulo: (await lerCase(slug, idioma)).dados.titulo })))
   : undefined;
+const resumo = bruta ? [idioma === "en" ? bruta.resumo_en : bruta.resumo] : base.resumo;
+const ids = bruta ? new Set(bruta.certificados) : undefined;
+const cartoes = certificados.itens
+  .filter((c) => !ids || ids.has(c.id))
+  .sort((a, b) => b.emissao.localeCompare(a.emissao) || a.id.localeCompare(b.id))
+  .map((c) => ({ nome: c.nome[idioma], emissor: c.emissor, mesAno: formatarMesAno(c.emissao, idioma) }));
 const pdf = pdfDoCv(idioma, familia);
 const titulo = familia ? `CV: ${r.familia[familia]}` : "CV";
-const versoes = [{ rotulo: r.cvBase, href: "/cv" }, ...FAMILIAS.map((f) => ({ rotulo: r.familia[f], href: `/cv/${f}` }))];
+const rotaCv = familia ? `cv/${familia}` : "cv";
+const versoes = [{ rotulo: r.cvBase, href: caminho(idioma, "cv") }, ...FAMILIAS.map((f) => ({ rotulo: r.familia[f], href: caminho(idioma, `cv/${f}`) }))];
+const aqui = caminho(idioma, rotaCv);
+const ordem = bruta ? bruta.ordem_secoes : (["resumo", "competencias", "experiencia", "formacao"] as const);
+const titulos = { resumo: rc.resumo, competencias: rc.competencias, experiencia: rc.experiencia, formacao: rc.secaoFinal };
 ---
 
-<Base titulo={titulo} descricao={dados.headline} idioma={idioma} alternativas={familia ? undefined : alternativasDe("cv")} revisaoPendente={idioma === "en"}>
-  {idioma === "pt" && (
-    <nav class="cv-versoes" aria-label={r.versoesCv}>
-      <p>{r.versoesCv}:</p>
-      <ul>
-        {versoes.map((v) => (
-          <li><a href={v.href} aria-current={v.href === (familia ? `/cv/${familia}` : "/cv") ? "page" : undefined}>{v.rotulo}</a></li>
-        ))}
-      </ul>
-    </nav>
-  )}
-  {pdf && (
-    <p class="cv-download">
-      <a class="botao-acao" href={pdf.href} download data-cv-pdf>{UI[idioma].baixarPdf} ({pdf.kb} KB)</a>
-    </p>
-  )}
+<Base titulo={titulo} descricao={dados.headline} idioma={idioma} alternativas={alternativasDe(rotaCv)}>
+  <nav class="cv-versoes" aria-label={r.versoesCv}>
+    <p>{r.versoesCv}:</p>
+    <ul>
+      {versoes.map((v) => (
+        <li><a href={v.href} aria-current={v.href === aqui ? "page" : undefined}>{v.rotulo}</a></li>
+      ))}
+    </ul>
+  </nav>
   <article class="cv" data-cv={familia ?? "base"}>
     <header class="cv-topo">
-      <h1>{dados.nome}</h1>
-      <p class="cv-headline"><Texto texto={dados.headline} /></p>
-      <p class="cv-contato">
-        {dados.localizacao} · <a href={dados.linkedin} rel="me noopener">LinkedIn</a> · <Texto texto={dados.email} /> · <a href={dados.site}>{dados.site.replace("https://", "")}</a>
-      </p>
+      <img class="cv-foto" src="/pedro-foto/pedro-480.webp" width="480" height="480" alt={rc.fotoAlt} decoding="async" />
+      <div class="cv-identidade">
+        <h1>{dados.nome}</h1>
+        <p class="cv-headline"><Texto texto={dados.headline} /></p>
+        <p class="cv-local">{dados.localizacao}</p>
+      </div>
+      <ul class="cv-contato" aria-label={rc.contato}>
+        {pdf && (
+          <li class="cv-contato-pdf">
+            <a class="botao-acao" href={pdf.href} download data-cv-pdf>{UI[idioma].baixarPdf} ({pdf.kb} KB)</a>
+          </li>
+        )}
+        <li><a class="botao-sec" href={dados.linkedin} rel="me noopener">LinkedIn</a></li>
+        <li><a class="botao-sec" href={`mailto:${dados.email}`}><Texto texto={dados.email} /></a></li>
+        <li class="cv-contato-site"><a href={dados.site}>{dados.site.replace("https://", "")}</a></li>
+      </ul>
     </header>
-    <CvCorpo variante={variante} rotuloDestaques={r.cvDestaques}><Content /></CvCorpo>
+    {bruta && <p class="cv-aviso">{rc.variantesAviso}</p>}
+    <CvCorpo
+      idioma={idioma}
+      ordem={ordem}
+      resumo={resumo}
+      destaques={destaques}
+      rotuloDestaques={r.cvDestaques}
+      competencias={estrutura.competencias}
+      experiencia={estrutura.experiencia}
+      certificados={cartoes}
+      provaCertificados={certificados.prova}
+      formacao={estrutura.formacao}
+      midia={estrutura.midia}
+      idiomas={estrutura.idiomas}
+      titulos={titulos}
+    />
   </article>
 </Base>

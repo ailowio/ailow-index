@@ -196,6 +196,11 @@ export const esquemaVariantes = z.record(
       .length(SECOES_CV.length)
       .refine((o) => new Set(o).size === SECOES_CV.length, "ordem_secoes deve ser uma permutação das 4 seções"),
     cases_destaque: z.array(slugCase).min(1),
+    /** Posições (0 a 4) dos grupos de competências do foco da família, na ordem de exibição (D-R13). */
+    grupos_competencias: z.array(z.number().int().min(0).max(4)).min(1),
+    /** Ids de `certificados.json` que ficam na variante (os mais relevantes à família). */
+    certificados: z.array(idEvidencia).min(1),
     resumo: z.string().min(1),
+    resumo_en: z.string().min(1),
   }),
 );
