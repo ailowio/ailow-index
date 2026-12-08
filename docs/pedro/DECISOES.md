@@ -95,3 +95,26 @@ A Fase 6 manda a voz institucional na Ailow. Três testes de conteúdo travavam 
 ## [EXEC] D-E07 — Orçamento de peso ignora link de PDF; CV impresso na largura do A4
 
 `scripts/peso.mjs` contava o PDF do CV (link de download) no peso da página e estourava o orçamento de `/cv` e `/diario`. Um link `download` não é baixado ao abrir a página, então `.pdf` sai da conta (1 linha; `test/peso.test.ts` intacto; teste novo `test/pedro/peso-pdf.test.ts` com canário: o mesmo arquivo como `.png` ainda reprova). O CSS de impressão do CV passou a usar a largura do A4 (o limite de 60ch é da tela): os PDFs caíram para 1 página (2 na variante de produto).
+
+## Rodada 2 (R1, conteúdo e dados, 2026-12-08)
+
+Registro dos testes antigos que mudaram de expectativa, cada um por uma regra equivalente que o backlog mandou mudar. Nenhum teste de segurança, CSP, noindex, deploy ou acessibilidade foi tocado.
+
+### D-R11 — Contagens de conteúdo (`test/pedro/conteudo.test.ts`)
+- `arquivos.length`: 22 → 26. Antes: 22 arquivos `.md` em `content/pedro/`. Depois: 26, porque a T08 (paridade EN total) acrescentou `trajetoria.en`, `midia.en`, `para/automacao.en` e `para/produto.en`. A contagem continua exata.
+- "as 4 famílias existem em PT e fde/iiot em EN" → "as 4 famílias existem em PT e em EN". Motivo: T08.
+- `stack.pt.json`: "de 10 a 15 itens" → "de 10 a 20" (e `.max(15)` → `.max(20)` em `esquemaStack`). Motivo: a stack ganhou o grupo "Gestão e processo" (BPMN e mapeamento, custos e preços) e Linux, as competências do LinkedIn (T10): 15 → 18 itens. O mínimo (10) e o canário de 9 itens seguem iguais.
+- `esquemaStack` ganhou `grupo`, `como_uso` e `problema` (P03, P04); `esquemaHome.provas` ganhou `nome`, `o_que_e`, `numero`, `icone` (A06); `esquemaTrajetoria` ganhou `marcos` (P07); `esquemaMidia` ganhou `registros` e `videos_bancada` (P08). Todos obrigatórios e `strictObject`, então chave errada reprova.
+
+### D-R12 — Sem selo de revisão pendente (`conteudo.test.ts`, `paridade-en.ts`, `paridade-en.test.ts`)
+- Antes: todo arquivo EN carregava `revisao_pedro: pendente` e o teste exigia isso. Depois: nenhum arquivo, PT ou EN, carrega o campo, e `problemasDeParidade` reprova um EN que o traga. Motivo: decisão do Pedro na v1.19.0 ("zero selos pendentes"). O campo continua opcional no esquema (nada quebra se a UI ainda o ler); os 9 EN existentes perderam a linha.
+- A UI ainda passa `revisaoPendente={idioma === "en"}` ao layout (`Base`): é da sessão de UI (R2/R3) tirar o selo da tela.
+
+### D-R13 — PDF do CV: 2 → 3 páginas (`test/pedro/cv-pdf.test.ts`)
+- Antes: "no máximo 2 páginas" por PDF. Depois: "no máximo 3". O CV base passou a conter tudo (30 competências, 11 experiências em problema → o que fiz → resultado, 10 certificados): o PDF base saiu com 3 páginas (PT e EN). As 4 variantes usam o mesmo corpo (só o resumo e os destaques mudam), então também saíram com 3; o corte para 2 páginas depende de a UI (`CvCorpo`) ocultar seções por variante, fora do escopo da R1.
+- O teste de carimbo (hash da fonte) não mudou: os 6 PDFs foram regerados com `npm run cv:pdf`.
+
+### D-R14 — Posicionamento e fatos novos (A04, A05, D-R02, D-R03)
+- Headline PT/EN trocada em `home.*` e `cv.*` (ver `03-posicionamento.md`, seção "Rodada 2"). Nenhum teste travava a frase antiga.
+- Fatos novos no texto, todos com fonte: "Copel, empresa da família" (trajetória do apex: "Entra na empresa da família"); "SaaS multiempresa para lojistas" (case do Cloud). Nada de disponibilidade, saída da Copel ou estrutura de gestão (D-R03).
+- Fora por falta de fonte: o ano do MBA segue como o do LinkedIn (feed #5); o eval do Agente SGI (o case diz que ainda não foi conferido, a evidência traz 80,4% para 98,1%: não usei); código de credencial dos certificados (D-R06).
