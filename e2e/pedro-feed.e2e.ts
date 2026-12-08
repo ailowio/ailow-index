@@ -28,6 +28,16 @@ function verificacoesDoDisco() {
   return mapa;
 }
 
+/** D-P03: entradas com `visibilidade: [pedro]` (não aparecem no ailow.com.br), lidas do disco. */
+function soDoPedroNoDisco() {
+  const numeros = new Set<number>();
+  for (const nome of readdirSync(pastaPRs).filter((n) => n.endsWith(".md"))) {
+    const texto = readFileSync(join(pastaPRs, nome), "utf8");
+    if (/^visibilidade:\s*\[\s*pedro\s*\]/m.test(texto)) numeros.add(Number(/^numero:\s*(\d+)/m.exec(texto)?.[1]));
+  }
+  return numeros;
+}
+
 async function lerFeed(page: Page): Promise<PRFeed[]> {
   const res = await page.request.get("/pedro/feed.json");
   return (await res.json()).prs as PRFeed[];
@@ -97,7 +107,12 @@ test.describe("/pedro: conteúdo do feed", () => {
     await page.goto("/pedro");
     const feed = await lerFeed(page);
     const disco = verificacoesDoDisco();
-    const confirmadasNoDisco = [...disco].filter(([, v]) => v === "confirmado").map(([n]) => n);
+    // D-P03 (DECISOES D-E06): o apex mostra as confirmadas visíveis na Ailow; `visibilidade: [pedro]` fica só no subdomínio.
+    const soDoPedro = soDoPedroNoDisco();
+    const confirmadasNoDisco = [...disco]
+      .filter(([n, v]) => v === "confirmado" && !soDoPedro.has(n))
+      .map(([n]) => n);
+    expect(soDoPedro.size).toBeGreaterThan(0);
     expect(feed.length).toBe(confirmadasNoDisco.length);
 
     const nos = await numerosNaPagina(page);

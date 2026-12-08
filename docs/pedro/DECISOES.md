@@ -87,3 +87,7 @@ A D-P13 previa versionar `docs/pedro/SPEC.md`. A SPEC é um brief interno: lista
 ## [EXEC] D-E04 — Testes de conteúdo da separação (worktree `wip/ailow-separacao`)
 
 A Fase 6 manda a voz institucional na Ailow. Três testes de conteúdo travavam o texto antigo em primeira pessoa: `test/v12-vem-ai.test.ts` (verbos "Uso / Estou testando / Estou construindo" → "Usamos / Estamos testando / Estamos construindo"; o mecanismo que exige a frase começar pelo verbo continua), `e2e/f0-trilha-rapida.e2e.ts` (h1) e `e2e/v09-diario.e2e.ts` (título da visita). As expectativas foram trocadas pelo texto novo, sem afrouxar nenhuma regra; nenhum teste de segurança, indexação, CSP, deploy ou acessibilidade foi tocado. O PR fica sem merge (revisão do Pedro).
+
+## [EXEC] D-E06 — E2E do feed do apex com a regra de visibilidade
+
+`e2e/pedro-feed.e2e.ts` e `e2e/v09-diario.e2e.ts` esperavam que **toda** entrada confirmada aparecesse no feed do ailow.com.br. Com a D-P03, o invariante passou a ser "confirmada **e** visível na Ailow"; as entradas 097 e 105 são só `[pedro]`. O esperado agora é calculado do disco aplicando a mesma regra (lendo `visibilidade` do frontmatter), com uma asserção de que o conjunto só-pedro não está vazio. A contagem continua exata. Suíte E2E completa: 1512 passaram, 0 falharam.

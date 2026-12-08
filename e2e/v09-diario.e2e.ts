@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
@@ -6,6 +6,17 @@ import { type Page, expect, test } from "@playwright/test";
 const principal: { publicadas: number[] } = JSON.parse(
   readFileSync(join(import.meta.dirname, "..", "test", "fixtures", "v09-feed-main.json"), "utf8"),
 );
+// D-P03 (docs/pedro/DECISOES.md D-E06): o feed do ailow.com.br mostra as publicadas visíveis na Ailow. Entrada com
+// `visibilidade: [pedro]` aparece só no subdomínio; lida do disco, fonte independente do build.
+const pastaPRs = join(import.meta.dirname, "..", "src", "content", "prs");
+const soDoPedro = new Set(
+  readdirSync(pastaPRs)
+    .filter((n) => n.endsWith(".md"))
+    .map((n) => readFileSync(join(pastaPRs, n), "utf8"))
+    .filter((t) => /^visibilidade:\s*\[\s*pedro\s*\]/m.test(t))
+    .map((t) => Number(/^numero:\s*(\d+)/m.exec(t)?.[1])),
+);
+const publicadasAilow = principal.publicadas.filter((n) => !soDoPedro.has(n));
 
 /**
  * V09 (2026-11-20; ADR 007 itens 3 e 4): o /pedro vira "Diário de obra", com a lente "Para empresários / Para
@@ -71,10 +82,10 @@ test.describe("a contagem do feed não muda", () => {
     const nos = await page
       .locator("article.pr")
       .evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-pr"))));
-    expect(nos).toEqual([...principal.publicadas].reverse());
-    await expect(page.locator("[data-total-feed]")).toHaveText(String(principal.publicadas.length));
+    expect(nos).toEqual([...publicadasAilow].reverse());
+    await expect(page.locator("[data-total-feed]")).toHaveText(String(publicadasAilow.length));
     const json = await (await page.request.get("/pedro/feed.json")).json();
-    expect(json.prs.map((p: { numero: number }) => p.numero)).toEqual(principal.publicadas);
+    expect(json.prs.map((p: { numero: number }) => p.numero)).toEqual(publicadasAilow);
   });
 });
 
@@ -177,7 +188,7 @@ test.describe("lente com JS", () => {
     await expect(page.locator(".visita-dono").first()).toBeVisible();
     await expect(page.locator(".visita-tecnico").first()).toBeHidden();
     // A contagem não depende da lente.
-    await expect(page.locator("article.pr")).toHaveCount(principal.publicadas.length);
+    await expect(page.locator("article.pr")).toHaveCount(publicadasAilow.length);
 
     await botao(page, "Para técnicos").click();
     await expect(botao(page, "Para técnicos")).toHaveAttribute("aria-pressed", "true");
@@ -255,7 +266,7 @@ test.describe("lente sem JS", () => {
     await expect(vitrine.locator(".pr-dono-rotulo")).toHaveText("Para empresários:");
     await expect(page.locator(`article.pr${ancora(SEM_RESUMO)} .pr-corpo`)).toBeVisible();
     await expect(page.locator(".visita-dono").first()).toBeVisible();
-    await expect(page.locator("article.pr")).toHaveCount(principal.publicadas.length);
+    await expect(page.locator("article.pr")).toHaveCount(publicadasAilow.length);
   });
 });
 
