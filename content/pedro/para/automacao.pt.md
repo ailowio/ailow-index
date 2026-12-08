@@ -33,6 +33,6 @@ Os requisitos acima vêm da descrição de uma vaga de Automations Developer que
 
 | Lacuna | O que faço | Evidência que vai para este site | Prazo |
 |---|---|---|---|
-| Volume de uso dos agentes | Levantar consultas por semana do Agente de Produção e quem lê o resumo diário | Atualização dos números do case "Agentes de IA em operação" | {{PREENCHER: data do levantamento de uso dos agentes}} |
-| Testes e documentação de workflows | Documentar e testar os fluxos existentes e publicar o método | Entrada no diário | {{PREENCHER: data da documentação dos workflows em n8n}} |
+| Volume de uso dos agentes | Levantar consultas por semana do Agente de Produção e quem lê o resumo diário | Atualização dos números do case "Agentes de IA em operação" | Próximos 60 dias |
+| Testes e documentação de workflows | Documentar e testar os fluxos existentes e publicar o método | Entrada no diário | Próximos 60 dias |
 | Eval do Agente SGI | Conferir o eval e publicar os números | Atualização do case e da entrada do diário | 07/01/2027 |

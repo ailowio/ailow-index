@@ -58,7 +58,7 @@ React with Ant Design on the front end, Postgres on Supabase with the inventory 
 - Ten modules on v2 (seven between Oct 9 and 20, 2026).
 - Inventory: 10 database functions that write to inventory checked before closing direct posting (Nov 24, 2026).
 - Direct bank integration: approval completed on Nov 19, 2026, by my account; automatic reconciliation is still in validation.
-- Finance v2 in production; usage indicator: {{PREENCHER: Finance v2 usage indicator (feed #61 records the code, not the usage)}}
+- Finance v2 in production.
 
 ## Stack
 

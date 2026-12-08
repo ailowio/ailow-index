@@ -2,9 +2,8 @@
 import { CONTATO, type Idioma } from "../config/site";
 import { UI } from "../conteudo/ui";
 import { pdfDoCv } from "../lib/cv-pdf";
-import Texto from "./Texto.astro";
 
-// P17: contato visível em toda página, sem formulário. LinkedIn, CV e e-mail (pendente até o Pedro confirmar).
+// P17: contato visível em toda página, sem formulário. LinkedIn, CV e e-mail (confirmado pelo Pedro em 2026-12-08).
 // A home passa os `ctas` do próprio frontmatter e se encarrega de mostrá-los acima da dobra (Base `semContato`).
 interface Props {
   idioma: Idioma;
@@ -25,6 +24,6 @@ const pdf = pdfDoCv(idioma);
       {pdf && <a class="contato-link" href={pdf.href} download data-cv-pdf>{t.baixarPdf} ({pdf.kb} KB)</a>}
     </li>
     <li><a class="contato-link" href={linkedin} rel="me noopener">{t.linkedin}</a></li>
-    <li class="contato-email"><span class="contato-rotulo">{t.email}:</span> <Texto texto={email} /></li>
+    <li class="contato-email"><span class="contato-rotulo">{t.email}:</span> <a class="contato-link" href={`mailto:${email}`}>{email}</a></li>
   </ul>
 </section>

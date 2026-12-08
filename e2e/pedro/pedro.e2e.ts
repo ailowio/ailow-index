@@ -262,11 +262,11 @@ test("print do CV: navegação, contato e rodapé somem; o corpo permanece", asy
   await expect(page.locator("article.cv")).toBeVisible();
 });
 
-test("EN: lang, hreflang cruzado, selo de revisão pendente e links para o CV em inglês", async ({ page }) => {
+test("EN: lang, hreflang cruzado, sem selo de revisão (aprovada em 2026-12-08) e links para o CV em inglês", async ({ page }) => {
   for (const rota of ["/en/", "/en/cases/", "/en/cases/pulse-iot-industrial/", "/en/para/fde/", "/en/para/iiot/", "/en/cv/"]) {
     await page.goto(rota);
     await expect(page.locator("html"), rota).toHaveAttribute("lang", "en");
-    await expect(page.locator(".selo-revisao"), rota).toHaveCount(1);
+    await expect(page.locator(".selo-revisao"), rota).toHaveCount(0);
     await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]'), rota).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]'), rota).toHaveCount(1);
   }

@@ -1,5 +1,5 @@
 ---
-headline: "Builder who takes systems from the factory floor to production: Forward Deployed Engineer in Industrial IoT, software and AI"
+headline: "Builder who takes systems from the factory floor to production: software, Industrial IoT and applied AI"
 subheadline: "Managing Partner, Copel, 2015–present · Founder, Ailow, Oct 2025–present · Fortaleza-CE"
 revisao_pedro: pendente
 provas:
@@ -15,10 +15,10 @@ provas:
 ctas:
   cv: "/en/cv"
   linkedin: "https://www.linkedin.com/in/pedro-fernand/"
-  email: "{{PREENCHER: confirmed contact email}}"
+  email: "pedrovictorfer@gmail.com"
 ---
 
-Since 2015 I have worked inside a printing and textile factory, today as managing partner of Copel. Since 2025 I have used what I learned there to build the systems the factory needed and could not find ready-made: an in-house ERP (SGI), sensors and firmware that count loom production (Pulse), a multi-company SaaS with one real customer (Ailow Cloud), and AI agents that answer with data from the database.
+Since 2015 I have worked inside a printing and textile factory, today as managing partner of Copel. Since 2025 I have used what I learned there to build the systems the factory needed and could not find ready-made: an in-house ERP (SGI), sensors and firmware that count loom production (Pulse), a multi-company SaaS with one real customer (Ailow Cloud), and AI agents that answer with data from the database. On the management side, I decided the acquisition of a competitor in Nov 2024 with a feasibility study built on what I learned in the FGV MBA, and redid the factory layout with Sebrae and SENAI in 2025.
 
 My work is the stretch between operations and deploy: go to the customer, understand the process, design, write, measure, ship to production and come back when something breaks. The failures are in the cases, with what broke and what I changed: firmware undercounting and boot loops, a latency requirement that failed three rounds, an eight-loom MVP taken apart.
 

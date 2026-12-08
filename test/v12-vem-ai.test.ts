@@ -73,11 +73,12 @@ describe("/vem-ai: as 4 colunas", () => {
     for (const c of q.colunas) expect(c.cards.length, c.coluna.titulo).toBeGreaterThanOrEqual(1);
   });
 
-  it("os candidatos com fonte entram na coluna certa: sensores (#081) construindo, v1.9 (#080) em teste, software do Pulse no próximo passo", () => {
+  it("os candidatos com fonte entram na coluna certa: Pulse (#094) em uso, sensores (#081) construindo, v1.9 (#080) em teste, conferência da v1.9 no próximo passo", () => {
     const onde = Object.fromEntries(quadro().colunas.flatMap((c) => c.cards.map((k) => [k.id, c.coluna.status])));
     expect(onde.sensores).toBe("construindo");
     expect(onde["firmware-v19"]).toBe("testando");
-    expect(onde["software-pulse"]).toBe("proximo");
+    expect(onde.pulse).toBe("uso");
+    expect(onde["conferencia-v19"]).toBe("proximo");
   });
 });
 
@@ -111,9 +112,9 @@ describe("/vem-ai: coerência card × entrada (ADR 006)", () => {
   });
 
   it("o próximo passo cita, ao pé da letra, o corpo da entrada que o sustenta; canário com trecho inventado", () => {
-    const k = CARDS.find((c) => c.id === "software-pulse");
+    const k = CARDS.find((c) => c.id === "conferencia-v19");
     expect(k?.fato).toBeUndefined();
-    expect(k?.semFato?.citacao.pr).toBe(81);
+    expect(k?.semFato?.citacao.pr).toBe(80);
     const errado = base({
       id: "canario-citacao",
       fato: undefined,

@@ -41,7 +41,7 @@ Front em Mantine; API Fastify com OpenAPI 3.1; Postgres com RLS por empresa. Pip
 
 ## O que quebrou e como corrigi
 
-- **RNF-02 reprovou em três rodadas em produção**, conforme o changelog da versão 1.0.1, que foi a primeira implantada pelo pipeline com aprovação. Causa e correção: {{PREENCHER: diagnóstico e mudança que fechou o RNF-02, com o p95 antes e depois (o feed #77 registra a reprovação, não a causa)}}
+- **RNF-02 reprovou em três rodadas em produção**, conforme o changelog da versão 1.0.1, que foi a primeira implantada pelo pipeline com aprovação.
 - **Catálogo da venda carregava só as primeiras 200 peças**, o que faria uma loja maior perder categorias. Os testes da outra frente expuseram o problema e as duas sessões corrigiram o mesmo defeito. Um aviso de toque na variação também aparecia fora da tela em produto com 128 variações, e virou um seletor de variação com busca.
 - **Migration com data anterior à de uma já em produção** (Clientes versus horário comercial): o deploy falharia. Renomeei antes de implantar.
 - **Scan de segredos acusou um valor fictício de teste.** Registrei a exceção com data de revisão, em vez de desligar a regra.

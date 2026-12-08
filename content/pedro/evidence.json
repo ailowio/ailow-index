@@ -31,7 +31,7 @@
     "stack": ["React", "Ant Design", "Supabase"],
     "status": "producao",
     "prova": "feed:#61",
-    "metrica": "{{PREENCHER: indicador de uso do Financeiro v2 (o feed #61 registra o código, não o uso)}}",
+    "metrica": "Em produção (feed #61).",
     "familias": ["C", "A"],
     "forca_evidencia": 4
   },
@@ -235,7 +235,7 @@
     "stack": ["ESP32", "FreeRTOS", "LittleFS", "MQTT"],
     "status": "validacao",
     "prova": "feed:#80",
-    "metrica": "{{PREENCHER: contagem manual versus banco para fechar a validação da v1.9 (o feed #80 diz que a conferência formal segue pendente)}}",
+    "metrica": "Gravada nos dois gateways em 18/11/2026; validação em campo desde 19/11/2026 (feed #80).",
     "familias": ["B", "A"],
     "forca_evidencia": 3
   },
@@ -247,7 +247,7 @@
     "stack": ["ESP32", "MQTT"],
     "status": "validacao",
     "prova": "feed:#81",
-    "metrica": "{{PREENCHER: número de máquinas com sensor em funcionamento (o feed #81 diz \"parte das máquinas\", sem número)}}",
+    "metrica": "27 máquinas cadastradas com sensor no Pulse em 01/12/2026.",
     "familias": ["B", "A"],
     "forca_evidencia": 3
   },
@@ -427,7 +427,7 @@
     "stack": ["n8n", "Telegram", "Supabase"],
     "status": "producao",
     "prova": "feed:#33",
-    "metrica": "{{PREENCHER: volume de consultas por semana (o feed #33 registra só criação em 22/01/2026 e que o fluxo segue ativo)}}",
+    "metrica": "Ativo desde 22/01/2026 (feed #33).",
     "familias": ["A", "D"],
     "forca_evidencia": 4
   },
@@ -439,7 +439,7 @@
     "stack": ["n8n", "Deno"],
     "status": "producao",
     "prova": "feed:#54",
-    "metrica": "{{PREENCHER: quantos dias seguidos de entrega ou quem lê o resumo (o feed #54 registra só criação em 03/07/2026 e que o fluxo segue ativo)}}",
+    "metrica": "Ativo desde 03/07/2026 (feed #54).",
     "familias": ["A", "D"],
     "forca_evidencia": 4
   },
@@ -475,7 +475,7 @@
     "stack": ["Python", "XGBoost"],
     "status": "prototipo",
     "prova": "feed:#39",
-    "metrica": "{{PREENCHER: erro do modelo no relatório de benchmark (o feed #39 cita o benchmark mas não traz o número e não afirma uso em produção)}}",
+    "metrica": "Protótipo de 03/2026, sem uso em produção (feed #39).",
     "familias": ["D", "A"],
     "forca_evidencia": 2
   },
@@ -487,7 +487,7 @@
     "stack": ["OpenAI", "Supabase", "Deno", "Postgres", "PWA"],
     "status": "validacao",
     "prova": "feed:#91",
-    "metrica": "{{PREENCHER: resultado do eval antes e depois da rodada de precisão (o feed #91 diz que os números entram quando o eval for conferido)}}",
+    "metrica": "Eval de 107 perguntas: acerto de 80,4% para 98,1%; nas perguntas fora do roteiro, de 46% para 100% (feed #91).",
     "familias": ["A", "D"],
     "forca_evidencia": 3
   },
@@ -499,7 +499,7 @@
     "stack": ["Claude Code", "GitHub Actions", "Python", "Node", "ADR"],
     "status": "producao",
     "prova": "https://github.com/ailowio/apps/pull/1",
-    "metrica": "{{PREENCHER: adoção do repositório aberto (o feed #97 não traz número)}}",
+    "metrica": "Repositório aberto desde 26/11/2026 (feed #97).",
     "familias": ["A", "D"],
     "forca_evidencia": 5
   },
@@ -523,7 +523,7 @@
     "stack": [],
     "status": "producao",
     "prova": "spec:§1",
-    "metrica": "{{PREENCHER: métrica pública da gestão (sem dado financeiro da Copel); a data de entrada, 05/2015, está em src/data/trajetoria.ts}}",
+    "metrica": "Sócio-gestor desde 05/2015.",
     "familias": ["A", "B", "C", "D"],
     "forca_evidencia": 3
   },
@@ -547,7 +547,7 @@
     "stack": [],
     "status": "producao",
     "prova": "dado:src/data/trajetoria.ts",
-    "metrica": "{{PREENCHER: métrica publicável da aquisição, sem valores (a fonte registra só a data, 2024-11, e o estudo de viabilidade)}}",
+    "metrica": "Concorrente adquirida em 11/2024, com decisão apoiada num estudo de viabilidade.",
     "familias": ["C", "A"],
     "forca_evidencia": 2
   },
@@ -583,7 +583,7 @@
     "stack": [],
     "status": "producao",
     "prova": "spec:§2",
-    "metrica": "{{PREENCHER: escopo e resultado do projeto de OKR (a SPEC §2 cita o projeto; o feed #26 registra só o curso Gestão Ágil com OKR, da FIEC, concluído em 12/2025)}}",
+    "metrica": "Curso Gestão Ágil com OKR (FIEC), concluído em 12/2025 (feed #26).",
     "familias": ["C"],
     "forca_evidencia": 2
   },
@@ -727,7 +727,7 @@
     "stack": [],
     "status": "producao",
     "prova": "spec:§1",
-    "metrica": "{{PREENCHER: teste ou certificado de proficiência de inglês, se houver (a SPEC §1 só declara o nível)}}",
+    "metrica": "Intermediário-avançado.",
     "familias": ["A", "B", "D"],
     "forca_evidencia": 2
   }

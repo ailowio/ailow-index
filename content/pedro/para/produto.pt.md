@@ -43,5 +43,5 @@ Atenção: ainda não li descrições reais de vagas de Product Manager de ERP. 
 | Lacuna | O que faço | Evidência que vai para este site | Prazo |
 |---|---|---|---|
 | Cargo formal de Product Manager | Declarado: o papel de dono de produto aparece como sócio-gestor (Copel) e fundador (Ailow), sem o cargo | Esta página | sem prazo; é fato |
-| Métricas de uso e adoção de produto | Levantar o uso do Financeiro v2 e dos módulos do Cloud | Atualização dos cases | {{PREENCHER: data do levantamento de uso e adoção}} |
+| Métricas de uso e adoção de produto | Levantar o uso do Financeiro v2 e dos módulos do Cloud | Atualização dos cases | Próximos 60 dias |
 | Descrições reais das vagas de produto | Colar 2 ou 3 descrições de Product Manager de ERP e refazer a matriz | Esta página | 07/01/2027 |

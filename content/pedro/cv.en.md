@@ -1,9 +1,9 @@
 ---
 nome: "Pedro Fernandes"
-headline: "Builder who takes systems from the factory floor to production: Forward Deployed Engineer in Industrial IoT, software and AI"
+headline: "Builder who takes systems from the factory floor to production: software, Industrial IoT and applied AI"
 localizacao: "Fortaleza-CE"
 linkedin: "https://www.linkedin.com/in/pedro-fernand/"
-email: "{{PREENCHER: confirmed contact email}}"
+email: "pedrovictorfer@gmail.com"
 site: "https://pedro.ailow.com.br"
 revisao_pedro: pendente
 ---
@@ -14,14 +14,14 @@ Managing partner of a printing and textile factory since 2015 and founder of Ail
 
 ## Skills
 
-Forward Deployed Engineer · AI Solutions · Industrial IoT · MQTT · ESP32 and FreeRTOS · TypeScript, Node.js and React · Postgres with RLS · Supabase and Edge Functions · n8n and AI agents · LLM and RAG · CI/CD with GitHub Actions · OpenAPI, load testing and E2E · Docker Swarm · ERP, NF-e and bank reconciliation
+Customer-facing deployment · AI solutions · Industrial IoT · MQTT · ESP32 and FreeRTOS · TypeScript, Node.js and React · Postgres with RLS · Supabase and Edge Functions · n8n and AI agents · LLM and RAG · CI/CD with GitHub Actions · OpenAPI, load testing and E2E · Docker Swarm · ERP, NF-e and bank reconciliation
 
 ## Experience
 
 ### Founder, Ailow, Oct 2025–present
 
 - Ailow Cloud (multi-company SaaS): discovery with the pilot store on Oct 26–29, 2026 and v1.0.0 in production on Nov 13, 2026; five releases (v1.9.0 to v1.13.0) in nine days, with 138 E2E scenarios green in CI.
-- Ailow Pulse (industrial IoT): v1.0.0 about 15 hours after the first commit; card p95 from 400–480 ms to 155–222 ms; firmware v1.9 in field validation.
+- Ailow Pulse (industrial IoT): v1.0.0 about 15 hours after the first commit and v1.2.2 in production, with a live floor plan and machine screen (Dec 1, 2026); card p95 from 400–480 ms to 155–222 ms; firmware v1.9 in field validation.
 - AI agents: Production Agent on Telegram active since Jan 22, 2026; SGI Agent, read-only queries, every number with a source; engineering harness in an open repository (Nov 26, 2026).
 
 Technologies: TypeScript, Node.js (Fastify), React, Postgres with RLS, MQTT, ESP32, n8n, OpenAI, Docker Swarm, GitHub Actions, Playwright, k6.
@@ -37,7 +37,7 @@ Technologies: React, Ant Design, Supabase, Deno, NF-e (Brasil NFe), Asaas, n8n.
 ## Education and languages
 
 - Business Administration, UFC, 2021.
-- MBA in Business Management, FGV, {{PREENCHER: MBA completion year (the site's career page says 2023; LinkedIn says Feb 2024–Apr 2025)}}.
+- MBA in Business Management, FGV, Feb 2024–Apr 2025.
 - Applied Artificial Intelligence for Business (FGV), May 2025; FullCycle 4.0, final project delivered on Nov 16, 2026.
 - Talk at Sindigráfica-CE (Apr 29, 2026); TV Record report (Oct 3, 2025); TV Verdes Mares interview (Feb 12, 2026).
 - English: upper-intermediate.
