@@ -8,6 +8,7 @@
 !src
 !public
 !astro.pedro.config.mjs
+!scripts/integracao-midia-pedro.mjs
 !src-pedro
 !public-pedro
 !content
