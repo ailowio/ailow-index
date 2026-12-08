@@ -7,6 +7,8 @@ import { variantesCv } from "../../conteudo/dados";
 import { ROTULOS } from "../../conteudo/rotulos";
 import Base from "../../layouts/Base.astro";
 import { lerCase, lerCv } from "../../lib/colecoes";
+import { pdfDoCv } from "../../lib/cv-pdf";
+import { UI } from "../../conteudo/ui";
 
 // HTML do CV (P04): coluna única, sem foto nem tabela, seções na ordem contato + headline → resumo → competências →
 // experiência → formação. `familia` escolhe a variante (/cv/[familia]): mesma base de fatos, outro resumo e destaques.
@@ -29,6 +31,7 @@ const variante = bruta
       ),
     }
   : undefined;
+const pdf = pdfDoCv(idioma, familia);
 const titulo = familia ? `CV: ${r.familia[familia]}` : "CV";
 const versoes = [{ rotulo: r.cvBase, href: "/cv" }, ...FAMILIAS.map((f) => ({ rotulo: r.familia[f], href: `/cv/${f}` }))];
 ---
@@ -43,6 +46,11 @@ const versoes = [{ rotulo: r.cvBase, href: "/cv" }, ...FAMILIAS.map((f) => ({ ro
         ))}
       </ul>
     </nav>
+  )}
+  {pdf && (
+    <p class="cv-download">
+      <a class="botao-acao" href={pdf.href} download data-cv-pdf>{UI[idioma].baixarPdf} ({pdf.kb} KB)</a>
+    </p>
   )}
   <article class="cv" data-cv={familia ?? "base"}>
     <header class="cv-topo">

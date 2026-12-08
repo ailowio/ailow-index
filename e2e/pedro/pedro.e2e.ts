@@ -277,6 +277,46 @@ test("EN: lang, hreflang cruzado, selo de revisão pendente e links para o CV em
   await expect(page.locator(".contato-lista a[href='/en/cv']")).toHaveCount(1);
 });
 
+test("W8: link de download do PDF (home e /cv; PT e EN) com `download`, KB no texto e arquivo application/pdf", async ({ page, request }) => {
+  const casos = [
+    { rota: "/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
+    { rota: "/cv/", pdf: "/cv/pedro-fernandes-cv-pt.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
+    { rota: "/cv/iiot/", pdf: "/cv/pedro-fernandes-cv-pt-iiot.pdf", rotulo: /^Baixar PDF \(\d+ KB\)$/ },
+    { rota: "/en/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download PDF \(\d+ KB\)$/ },
+    { rota: "/en/cv/", pdf: "/cv/pedro-fernandes-cv-en.pdf", rotulo: /^Download PDF \(\d+ KB\)$/ },
+  ];
+  for (const c of casos) {
+    await page.goto(c.rota);
+    const link = page.locator("a[data-cv-pdf]").first();
+    await expect(link, c.rota).toHaveAttribute("href", c.pdf);
+    await expect(link, c.rota).toHaveAttribute("download", "");
+    await expect(link, c.rota).toHaveText(c.rotulo);
+    const r = await request.get(c.pdf);
+    expect(r.status(), c.pdf).toBe(200);
+    expect(r.headers()["content-type"], c.pdf).toContain("application/pdf");
+    expect((await r.body()).subarray(0, 5).toString("latin1"), c.pdf).toBe("%PDF-");
+  }
+});
+
+test("W8: o selo 'pendente' do MBA e a pontuação seguinte ficam na mesma linha", async ({ page }) => {
+  await page.goto("/cv/");
+  const medidas = await page.evaluate(() => {
+    const li = [...document.querySelectorAll("article.cv li")].find((l) => l.textContent?.includes("MBA em Gestão Empresarial"));
+    const selo = li?.querySelector(".pendente");
+    const depois = selo?.nextSibling;
+    if (!selo || !depois || depois.nodeType !== Node.TEXT_NODE) return null;
+    const r = document.createRange();
+    r.setStart(depois, 0);
+    r.setEnd(depois, 1);
+    const ponto = r.getBoundingClientRect();
+    return { primeiro: depois.textContent?.[0], seloFundo: selo.getBoundingClientRect().bottom, pontoTopo: ponto.top };
+  });
+  expect(medidas, "selo do MBA seguido de texto").not.toBeNull();
+  expect(medidas?.primeiro).toBe(".");
+  // o ponto começa acima do fundo do selo = mesma linha (se quebrasse, o topo do ponto ficaria abaixo do fundo)
+  expect(medidas?.pontoTopo ?? Number.POSITIVE_INFINITY).toBeLessThan(medidas?.seloFundo ?? 0);
+});
+
 test("robots.txt proíbe tudo e não há sitemap", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.status()).toBe(200);

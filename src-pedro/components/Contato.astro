@@ -1,6 +1,7 @@
 ---
 import { CONTATO, type Idioma } from "../config/site";
 import { UI } from "../conteudo/ui";
+import { pdfDoCv } from "../lib/cv-pdf";
 import Texto from "./Texto.astro";
 
 // P17: contato visível em toda página, sem formulário. LinkedIn, CV e e-mail (pendente até o Pedro confirmar).
@@ -14,11 +15,15 @@ const t = UI[idioma];
 const cv = ctas?.cv ?? (idioma === "en" ? "/en/cv" : "/cv");
 const linkedin = ctas?.linkedin ?? CONTATO.linkedin;
 const email = ctas?.email ?? CONTATO.email;
+const pdf = pdfDoCv(idioma);
 ---
 
 <section class="contato" aria-label={t.contato}>
   <ul class="contato-lista">
-    <li><a class="botao-acao" href={cv}>{t.baixarCv}</a></li>
+    <li class="contato-cv">
+      <a class="botao-acao" href={cv}>{t.baixarCv}</a>
+      {pdf && <a class="contato-link" href={pdf.href} download data-cv-pdf>{t.baixarPdf} ({pdf.kb} KB)</a>}
+    </li>
     <li><a class="contato-link" href={linkedin} rel="me noopener">{t.linkedin}</a></li>
     <li class="contato-email"><span class="contato-rotulo">{t.email}:</span> <Texto texto={email} /></li>
   </ul>

@@ -257,8 +257,10 @@ a {
 }
 
 /* Selo do marcador `{{PREENCHER}}` (D-P07): discreto, mas legível. */
+/* `inline` + `nowrap` (e não inline-block): o ponto ou a vírgula logo depois do selo não quebram sozinhos para a linha seguinte. */
 .pendente {
-  display: inline-block;
+  display: inline;
+  white-space: nowrap;
   padding: 0 0.375rem;
   border: var(--traco-fino) dashed var(--borda-ui);
   border-radius: var(--raio-selo);
@@ -291,6 +293,14 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* CV: o botão da página e, ao lado, o link de download do PDF (W8). */
+.contato-cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1) var(--espaco-2);
 }
 
 .contato-link {
@@ -650,6 +660,7 @@ a {
   .conteudo .contato,
   .rodape-pedro,
   .cv-versoes,
+  .cv-download,
   .selo-revisao,
   .botao-tema {
     display: none;
@@ -670,6 +681,14 @@ a {
   .cv {
     max-inline-size: none;
     gap: 3mm;
+  }
+
+  /* No papel o CV usa a largura do A4: o limite de leitura de 60ch é da tela. */
+  .cv p,
+  .cv ul,
+  .cv ol {
+    max-width: none;
+    max-inline-size: none;
   }
 
   .cv h1 {

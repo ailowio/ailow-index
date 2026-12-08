@@ -91,3 +91,7 @@ A Fase 6 manda a voz institucional na Ailow. Três testes de conteúdo travavam 
 ## [EXEC] D-E06 — E2E do feed do apex com a regra de visibilidade
 
 `e2e/pedro-feed.e2e.ts` e `e2e/v09-diario.e2e.ts` esperavam que **toda** entrada confirmada aparecesse no feed do ailow.com.br. Com a D-P03, o invariante passou a ser "confirmada **e** visível na Ailow"; as entradas 097 e 105 são só `[pedro]`. O esperado agora é calculado do disco aplicando a mesma regra (lendo `visibilidade` do frontmatter), com uma asserção de que o conjunto só-pedro não está vazio. A contagem continua exata. Suíte E2E completa: 1512 passaram, 0 falharam.
+
+## [EXEC] D-E07 — Orçamento de peso ignora link de PDF; CV impresso na largura do A4
+
+`scripts/peso.mjs` contava o PDF do CV (link de download) no peso da página e estourava o orçamento de `/cv` e `/diario`. Um link `download` não é baixado ao abrir a página, então `.pdf` sai da conta (1 linha; `test/peso.test.ts` intacto; teste novo `test/pedro/peso-pdf.test.ts` com canário: o mesmo arquivo como `.png` ainda reprova). O CSS de impressão do CV passou a usar a largura do A4 (o limite de 60ch é da tela): os PDFs caíram para 1 página (2 na variante de produto).

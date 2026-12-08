@@ -22,7 +22,9 @@
     "conferir-fatos": "node --experimental-strip-types scripts/conferir-fatos.ts",
     "e2e": "playwright test",
     "e2e:pedro": "playwright test --project=pedro-390 --project=pedro-1440",
+    "cv:pdf": "node scripts/pedro-cv-pdf.mjs",
     "lighthouse": "lhci autorun",
+    "lighthouse:pedro": "lhci autorun --config=lighthouserc.pedro.cjs",
     "verify": "npm run lint && npm run check && npm run test && npm run build && npm run peso"
   },
   "devDependencies": {
