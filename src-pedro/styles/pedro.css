@@ -233,6 +233,15 @@ a {
   justify-items: start;
 }
 
+/* Respiro entre as seções de uma página na tela (títulos não colam no bloco anterior; QA W9). A impressão do CV
+   tem o próprio espaçamento, por isso a regra é só de tela. */
+@media screen {
+  .conteudo article > section + *,
+  .conteudo article > * + section {
+    margin-block-start: var(--espaco-4);
+  }
+}
+
 .lista-cards {
   display: grid;
   gap: var(--espaco-2);
