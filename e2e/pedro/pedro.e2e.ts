@@ -154,20 +154,18 @@ test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da
   console.log(`[W6] fim dos CTAs da home em 390 px: ${Math.round(fim)} px (limite 844)`);
   expect(fim).toBeGreaterThan(0);
   expect(fim).toBeLessThanOrEqual(844);
-  // Os 3 CTAs (CV, LinkedIn, e-mail) existem e o e-mail é o selo pendente (D-P10).
+  // Os 3 CTAs (CV, LinkedIn, e-mail) existem; o e-mail foi confirmado pelo Pedro em 2026-12-08 e vira mailto.
   await expect(page.locator(".contato-lista > li")).toHaveCount(3);
-  await expect(page.locator(".contato-email .pendente")).toHaveCount(1);
+  await expect(page.locator(".contato-email a[href='mailto:pedrovictorfer@gmail.com']")).toHaveCount(1);
 });
 
-test("nenhum {{PREENCHER cru em nenhuma rota: o marcador vira o selo pendente", async ({ page }) => {
-  let selos = 0;
+test("nenhum {{PREENCHER cru nem selo pendente em nenhuma rota (respostas do Pedro, 2026-12-08)", async ({ page }) => {
   for (const rota of ROTAS) {
     await page.goto(rota);
     expect(await page.locator("body").textContent(), rota).not.toContain("{{PREENCHER");
     expect(await page.content(), rota).not.toContain("{{PREENCHER");
-    selos += await page.locator(".pendente").count();
+    await expect(page.locator(".pendente"), rota).toHaveCount(0);
   }
-  expect(selos).toBeGreaterThan(10);
 });
 
 test('"autodidata" / "self-taught": no máximo 1 ocorrência no dist-pedro inteiro (regra 9)', () => {
@@ -217,10 +215,10 @@ test("stack: 15 itens com nível e prova; lista completa tem todas as ferramenta
   await expect(page.locator("main ul.lista-simples > li")).toHaveCount(total);
 });
 
-test("trajetória: marcos do repositório e o ano do MBA como selo pendente (D-E03)", async ({ page }) => {
+test("trajetória: marcos do repositório e o MBA com as datas do LinkedIn (fev/2024–abr/2025)", async ({ page }) => {
   await page.goto("/trajetoria/");
   expect(await page.locator("ol.marcos > li").count()).toBeGreaterThanOrEqual(8);
-  await expect(page.locator("ol.marcos > li", { hasText: "MBA em Gestão Empresarial" }).locator(".pendente")).toHaveCount(1);
+  await expect(page.locator("ol.marcos > li", { hasText: "MBA em Gestão Empresarial" })).toContainText("fev/2024–abr/2025");
 });
 
 test("mídia: sem requisição a terceiros e sem iframe antes do toque (ADR 005)", async ({ page, baseURL }) => {
@@ -298,23 +296,11 @@ test("W8: link de download do PDF (home e /cv; PT e EN) com `download`, KB no te
   }
 });
 
-test("W8: o selo 'pendente' do MBA e a pontuação seguinte ficam na mesma linha", async ({ page }) => {
+test("CV: o MBA traz as datas do LinkedIn, sem selo pendente", async ({ page }) => {
   await page.goto("/cv/");
-  const medidas = await page.evaluate(() => {
-    const li = [...document.querySelectorAll("article.cv li")].find((l) => l.textContent?.includes("MBA em Gestão Empresarial"));
-    const selo = li?.querySelector(".pendente");
-    const depois = selo?.nextSibling;
-    if (!selo || !depois || depois.nodeType !== Node.TEXT_NODE) return null;
-    const r = document.createRange();
-    r.setStart(depois, 0);
-    r.setEnd(depois, 1);
-    const ponto = r.getBoundingClientRect();
-    return { primeiro: depois.textContent?.[0], seloFundo: selo.getBoundingClientRect().bottom, pontoTopo: ponto.top };
-  });
-  expect(medidas, "selo do MBA seguido de texto").not.toBeNull();
-  expect(medidas?.primeiro).toBe(".");
-  // o ponto começa acima do fundo do selo = mesma linha (se quebrasse, o topo do ponto ficaria abaixo do fundo)
-  expect(medidas?.pontoTopo ?? Number.POSITIVE_INFINITY).toBeLessThan(medidas?.seloFundo ?? 0);
+  const mba = page.locator("article.cv li", { hasText: "MBA em Gestão Empresarial" });
+  await expect(mba).toContainText("FGV, fev/2024–abr/2025.");
+  await expect(mba.locator(".pendente")).toHaveCount(0);
 });
 
 test("robots.txt proíbe tudo e não há sitemap", async ({ request }) => {
