@@ -56,7 +56,7 @@ Versionar: `SPEC.md`, `00-recon.md`, `PLANO.md`, `DECISOES.md`, `01-principios-f
 
 Revisão Opus das 25 propostas do `pedro-ingestor` (feitas só sobre digests mascarados; nada bruto lido por subagente). O repositório é público, então as regras 4, 5 e 8 valem também para entradas `pendente` (o arquivo é público mesmo sem renderizar).
 
-- **Ficam fora do repositório** (listadas só em `00-ingestao-index.md`): ex-087 Meta App Review (processo, não entrega); ex-094 reparo do financeiro após conciliação fora do app (descreve um incidente nos dados financeiros da Copel: regra 5); ex-106 endurecimento da VPS (expõe a postura de firewall e o provedor: risco de segurança, mesmo pendente); ex-109 extração de packs de curso comprado (material de terceiros).
+- **Ficam fora do repositório** (o detalhe fica em `.private/`): ex-087 (processo, não entrega); ex-094 (confidencialidade); ex-106 (segurança da infraestrutura, mesmo pendente); ex-109 (material de terceiros).
 - **091 (Agente SGI):** sai o parágrafo do eval (80,4% → 98,1% etc.). O git prova o módulo, não a medida, que veio do relatório da própria sessão: vira pendência do Pedro (PD03). Regra 4.
 - **088 (Lighthouse, V16):** reescrita só com fatos do diário V16 e do ADR 009; a proposta dizia "4 rotas com nota 1" e "/pedro entre 0,90 e 1", que o diário não sustenta (diz 0,89–0,99). Prova pública: PR #45, merged 2026-11-24T04:45Z.
 - **Numeração cronológica, não a reserva de D-P04:** com a 087 fora e a 088 sem publicação anterior, renumerei para que `data` (que não pode decrescer) fique honesta: novembro em 088–099, dezembro em 100–106 (a coexistência do WhatsApp, fato de 01/12, vira 106). Nenhum número publicado muda (ADR 002): 085–106 nunca foram publicados. A 087 fica como lacuna permitida.

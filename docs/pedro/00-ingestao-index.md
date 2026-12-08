@@ -19,7 +19,7 @@ As seções 1 a 7 usam a numeração das **propostas** (085–109). Depois da re
 | 100, 101, 102 | 102, 103, 104 | 2026-12 | confirmado |
 | 103 | 105 | 2026-12 | confirmado |
 | 088 (coexistência WhatsApp) | 106 | 2026-12 | pendente |
-| 087, 094, 106, 109 | **fora do repositório** | — | processo; financeiro da Copel (regra 5); postura de segurança da VPS; material de curso de terceiros |
+| 087, 094, 106, 109 | **fora do repositório** | — | fora pelas regras de conteúdo público (processo, confidencialidade, segurança, material de terceiros) |
 
 A lacuna em 087 é permitida pelo ADR 002 (números nunca publicados).
 
@@ -54,7 +54,7 @@ Mascaramento: os digests já chegaram mascarados (telefone, e-mail, segredo e id
 | 091 | Agente SGI, chat de consulta com número sempre com fonte | 25 e 26/11 | SGI | OpenAI, Edge, Postgres, PWA | commit do módulo e versão da rodada de precisão | publicar (números do eval são do relatório da sessão; ver D3) |
 | 092 | Produção Têxtil 2.0 com paridade do PCP | 25 e 26/11 | SGI | Ant Design, React | commits de paridade e correção do Voltar | publicar |
 | 093 | Etiqueta de expedição e O.S. com mais informação | 27/11 | SGI | React, NF-e | 3 commits de 27/11 | publicar |
-| 094 | Estorno de parcela e auditoria de exclusão no financeiro | 01/12 | SGI | Postgres | migration aplicada em produção, sem commit no log | pendente |
+| 094 | (fora do repositório: confidencialidade) | 01/12 | SGI | — | sem commit no log | fora |
 | 095 | Ailow Pulse v1.0.0 em produção | 25 e 26/11 | Pulse | Postgres RLS, MQTT, Swarm, k6 | primeiro commit, PRs S01 a S20, tags v0.1.0 a v1.0.0 | publicar |
 | 096 | Read model dos cartões, p95 de 400 a 480 para 155 a 222 ms | 26/11 | Pulse | Postgres, k6 | PRs S12b e S12c com p95 no título | publicar |
 | 097 | Rodadas v1.1 a v1.2.2 | 26/11 a 01/12 | Pulse | Postgres, Playwright, nginx | tags v1.1.0 a v1.2.2 | publicar |
@@ -66,7 +66,7 @@ Mascaramento: os digests já chegaram mascarados (telefone, e-mail, segredo e id
 | 103 | Orquestração de subagentes em ondas e worktrees | 24/11 a 02/12 | Cloud | Claude Code | PRs e tags v1.9.0 a v1.13.0 | publicar só no site do Pedro |
 | 104 | Harness aberto e onboarding /comecar | 26/11 a 01/12 | `apps` | Claude Code | PR público mergeado, CI | publicar só no site do Pedro |
 | 105 | Lighthouse no CI e página Como este site é feito | V16, anterior à janela de commits | site | Astro, Playwright, Trivy | PR do site fora do log | pendente (basta conferir o log do site) |
-| 106 | Endurecimento da VPS com firewall | 26/11 | VPS | Hostinger, Docker | sem commit | pendente |
+| 106 | (fora do repositório: segurança da infraestrutura) | 26/11 | infraestrutura | — | sem commit | fora |
 | 107 | Bancada conectada ao Instagram (Metricool e Graph API) | 17 a 24/11 | bancada de vídeo | Metricool, MCP | sem commit | pendente |
 | 108 | Clone de voz no ElevenLabs por API | 20 a 24/11 | bancada de vídeo | ElevenLabs | sem commit | pendente |
 | 109 | Packs de metodologia (palestra e curso de edição) | 24/11 e 01/12 | harness local | yt-dlp, ffmpeg | sem commit | pendente |
@@ -82,10 +82,7 @@ Visibilidade: 085 a 102, 105 a 106, `[ailow, pedro]` com `canonical: ailow`; 103
 
 | Assunto | Motivo |
 |---|---|
-| Relatório semanal de cobrança, conciliações de extrato por cliente, pendências de pagamento de cliente | financeiro da empresa e cliente nominal |
-| Diagnóstico de equipamento pessoal e limpeza de disco | pessoal, sem valor de portfólio |
-| Login de funcionário, e-mail de usuário, convite de admin | pessoa nominal e acesso |
-| Reels para marca de terceiro | cliente/prospect sem ok |
+| Assuntos operacionais, financeiros, de pessoas e de terceiros | regras de conteúdo público (confidencialidade); a lista detalhada fica em `.private/` |
 | SMTP para e-mail da marca | só decisão aberta, nada entregue |
 | Mapeamentos somente de leitura do Cursor, conversas sem alteração | sem feito |
 | Desligamento dos agendamentos do módulo de teares no SGI (25/11) | migration não commitada; só vale como atualização da #062 (ver §4), não como entrada nova |
@@ -114,7 +111,7 @@ Visibilidade: 085 a 102, 105 a 106, `[ailow, pedro]` com `canonical: ailow`; 103
 - **D2 (087 `fora`):** mantida no arquivo só para preservar a numeração. Pode virar lacuna e não ser copiada.
 - **D3 (números do Agente SGI, #091):** 80,4% para 98,1% e 46% para 100% vêm do relatório da própria sessão, de um eval feito pelo Pedro, e não do git. O commit sustenta o módulo, não a medida. Se preferir, o Pedro confirma ou a frase do eval sai.
 - **D4 (#103, pergunta de método):** é o único texto que descreve o método de trabalho com IA em primeira pessoa; o Pedro deve ler antes de publicar.
-- **D5 (provas privadas de 094, 105, 106):** viram `confirmado` se o Pedro conferir o `git log` do SGI (commit da migration de 01/12), do site (PR da V16) e o inventário de auditoria da VPS.
+- **D5:** superada pela seção 0 (a proposta 105 virou a #088 com o PR #45 público como prova; as demais ficaram fora do repositório).
 - **D6 (#104 URL pública):** supus que o repositório de apps é público, como diz a sessão; confirmar antes de publicar a `prova.publica`.
 - **D7 (tags do Cloud como prova pública):** usei o formato `releases/tag/vX` da #078; não verifiquei se cada tag tem página de release.
 
