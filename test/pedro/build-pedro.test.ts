@@ -46,6 +46,8 @@ const ROTAS_PT = [
   ...SLUGS.map((s) => `cases/${s}`),
   ...FAMILIAS.map((f) => `para/${f}`),
   "cv",
+  // W6: uma variante do CV por família (/cv/[familia]), só em PT.
+  ...FAMILIAS.map((f) => `cv/${f}`),
   "stack",
   "stack/todas",
   "trajetoria",
@@ -107,7 +109,8 @@ describe("build do subdomínio pedro", () => {
       const html = readFileSync(f, "utf8");
       expect(html, f).toContain("https://www.linkedin.com/in/pedro-fernand/");
       expect(html, f).toMatch(/href="\/(?:en\/)?cv\/?"/);
-      expect(html, f).toContain("e-mail de contato confirmado");
+      // W6: o selo do e-mail vem do frontmatter da home de cada idioma (PT e EN), não de uma constante única.
+      expect(html, f).toMatch(/e-mail de contato confirmado|confirmed contact email/);
     }
   });
 

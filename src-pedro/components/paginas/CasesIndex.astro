@@ -2,25 +2,29 @@
 import Texto from "../Texto.astro";
 import { alternativasDe, caminho } from "../../config/rotas";
 import { type Idioma, SLUGS_CASES } from "../../config/site";
-import { CASES } from "../../conteudo/provisorio";
+import { ROTULOS } from "../../conteudo/rotulos";
 import { UI } from "../../conteudo/ui";
 import Base from "../../layouts/Base.astro";
+import { lerCase } from "../../lib/colecoes";
 
 interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
 const t = UI[idioma];
+const r = ROTULOS[idioma];
+const cases = await Promise.all(SLUGS_CASES.map(async (slug) => ({ slug, dados: (await lerCase(slug, idioma)).dados })));
 ---
 
 <Base titulo={t.cases} idioma={idioma} alternativas={alternativasDe("cases")} revisaoPendente={idioma === "en"}>
   <section aria-labelledby="titulo-cases">
     <h1 id="titulo-cases">{t.cases}</h1>
     <ul class="lista-cards">
-      {SLUGS_CASES.map((slug) => (
+      {cases.map(({ slug, dados }) => (
         <li class="card">
-          <h2><a href={caminho(idioma, `cases/${slug}`)}><Texto texto={CASES[slug].titulo} /></a></h2>
-          <p><Texto texto={CASES[slug].resumo} /></p>
+          <h2><a href={caminho(idioma, `cases/${slug}`)}><Texto texto={dados.titulo} /></a></h2>
+          <p class="nota">{dados.cliente} · {dados.periodo} · {r.status_[dados.status]}</p>
+          <p><Texto texto={dados.resumo} /></p>
         </li>
       ))}
     </ul>

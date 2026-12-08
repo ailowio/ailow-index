@@ -1,12 +1,43 @@
 ---
-import Texto from "../components/Texto.astro";
-import { MIDIA } from "../conteudo/provisorio";
+import Corpo from "../components/Corpo.astro";
+import Evidencias from "../components/Evidencias.astro";
+import LinkProva from "../components/LinkProva.astro";
+import { ROTULOS } from "../conteudo/rotulos";
 import Base from "../layouts/Base.astro";
+import { entradasVisiveis, lerMidia } from "../lib/colecoes";
+import FachadaYoutube from "../../src/components/FachadaYoutube.astro";
+import { DEGRAUS } from "../../src/data/na-tv";
+import { entrevistas } from "../../src/data/entrevistas";
+
+// Fatos das entrevistas: `src/data/entrevistas.ts` (fonte única, ADR 006). Introdução e lista de provas: midia.pt.md.
+// Vídeo: só a fachada do YouTube (ADR 005), e só quando um degrau da Na TV tiver `youtubeId`; hoje nenhum tem, então a
+// página não carrega nada de terceiros. O player nasce no toque; o `test/pedro/lib-conteudo.test.ts` trava a CSP.
+const r = ROTULOS.pt;
+const { dados, Content } = await lerMidia();
+const visiveis = await entradasVisiveis();
+const registros = entrevistas.map((e) => ({ ...e, youtubeId: DEGRAUS.find((d) => d.feed === e.feed)?.youtubeId ?? null }));
 ---
 
-<Base titulo="Mídia">
+<Base titulo={dados.titulo} descricao="Entrevistas, reportagens e palestras do Pedro, com a prova de cada registro.">
   <section aria-labelledby="titulo-midia">
-    <h1 id="titulo-midia">Mídia</h1>
-    <p><Texto texto={MIDIA} /></p>
+    <h1 id="titulo-midia">{dados.titulo}</h1>
+    <Corpo><Content /></Corpo>
   </section>
+
+  <section aria-labelledby="titulo-na-tv">
+    <h2 id="titulo-na-tv">{r.midiaTv}</h2>
+    <ul class="lista-cards">
+      {registros.map((e) => (
+        <li class="card registro">
+          <h3>{e.veiculo}</h3>
+          <p class="entrada-topo"><time class="pr-data" datetime={e.data}>{e.dataTexto}</time></p>
+          <p>{e.texto}</p>
+          {e.youtubeId && <FachadaYoutube youtubeId={e.youtubeId} titulo={e.veiculo} />}
+          <p class="ev-prova">{r.prova}: <LinkProva prova={`feed:#${e.feed}`} idioma="pt" visiveis={visiveis} /></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Evidencias ids={dados.evidencias} idioma="pt" visiveis={visiveis} />
 </Base>

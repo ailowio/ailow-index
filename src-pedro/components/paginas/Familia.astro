@@ -1,34 +1,78 @@
 ---
+import Corpo from "../Corpo.astro";
+import LinkProva from "../LinkProva.astro";
 import Texto from "../Texto.astro";
-import { alternativasDe } from "../../config/rotas";
+import { alternativasDe, caminho } from "../../config/rotas";
 import { FAMILIAS_EN, type Idioma } from "../../config/site";
-import { FAMILIA, type Familia } from "../../conteudo/provisorio";
+import { evidenciaPorId } from "../../conteudo/dados";
+import { ROTULOS } from "../../conteudo/rotulos";
 import Base from "../../layouts/Base.astro";
+import { entradasVisiveis, lerCase, lerPara } from "../../lib/colecoes";
 
 interface Props {
   idioma: Idioma;
-  familia: Familia;
+  familia: string;
 }
 const { idioma, familia } = Astro.props;
-const dados = FAMILIA[familia];
+const r = ROTULOS[idioma];
+const { dados, Content } = await lerPara(familia, idioma);
+const visiveis = await entradasVisiveis();
 // D-P09: a EN cobre só fde e iiot; as outras famílias não têm botão de idioma nem hreflang.
 const temEn = (FAMILIAS_EN as readonly string[]).includes(familia);
+const requisitos = dados.requisitos.map((q) => ({
+  ...q,
+  provas: q.evidencias.map((id) => {
+    const e = evidenciaPorId.get(id);
+    if (!e) throw new Error(`evidência inexistente: ${id}`);
+    return { id, titulo: e.titulo, prova: e.prova };
+  }),
+}));
+const cases = await Promise.all(dados.cases.map(async (slug) => ({ slug, dados: (await lerCase(slug, idioma)).dados })));
 ---
 
 <Base titulo={dados.titulo} idioma={idioma} alternativas={temEn ? alternativasDe(`para/${familia}`) : undefined} revisaoPendente={idioma === "en"}>
   <article>
     <h1><Texto texto={dados.titulo} /></h1>
-    <section>
-      <h2>{idioma === "en" ? "Why me" : "Por que eu"}</h2>
-      <p><Texto texto={dados.porQueEu} /></p>
+
+    <section aria-labelledby="titulo-por-que-eu">
+      <h2 id="titulo-por-que-eu">{r.porQueEu}</h2>
+      <ul class="por-que-eu">
+        {dados.por_que_eu.map((b) => <li><Texto texto={b} /></li>)}
+      </ul>
     </section>
-    <section>
-      <h2>{idioma === "en" ? "Requirements and evidence" : "Requisitos e evidências"}</h2>
-      <p><Texto texto={`{{PREENCHER: matriz requisito x evidência da família ${familia}}}`} /></p>
+
+    <section aria-labelledby="titulo-requisitos">
+      <h2 id="titulo-requisitos">{r.requisitos}</h2>
+      <ul class="requisitos">
+        {requisitos.map((q) => (
+          <li class={`requisito requisito-${q.cobertura}`}>
+            <p class="requisito-texto"><Texto texto={q.requisito} /></p>
+            <p class="cobertura" data-cobertura={q.cobertura}>{r.cobertura[q.cobertura]}</p>
+            {q.provas.length > 0 && (
+              <ul class="provas-requisito" lang={idioma === "en" ? "pt-BR" : undefined}>
+                {q.provas.map((p) => (
+                  <li>
+                    <Texto texto={p.titulo} /> (<LinkProva prova={p.prova} idioma={idioma} visiveis={visiveis} />)
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
-    <section>
-      <h2>{idioma === "en" ? "What is still missing, and the plan" : "O que ainda falta e o plano"}</h2>
-      <p><Texto texto={`{{PREENCHER: lacunas e plano 30/60/90 da família ${familia}}}`} /></p>
+
+    <Corpo parte="antes"><Content /></Corpo>
+
+    <section class="cases-da-familia" aria-labelledby="titulo-cases-familia">
+      <h2 id="titulo-cases-familia">{r.casesDaFamilia}</h2>
+      <ol class="lista-simples">
+        {cases.map((c) => (
+          <li><a href={caminho(idioma, `cases/${c.slug}`)}><Texto texto={c.dados.titulo} /></a></li>
+        ))}
+      </ol>
     </section>
+
+    <Corpo parte="depois"><Content /></Corpo>
   </article>
 </Base>

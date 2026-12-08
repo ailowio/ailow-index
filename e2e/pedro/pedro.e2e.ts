@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
@@ -25,6 +25,7 @@ const ROTAS = [
   ...SLUGS.map((s) => `/cases/${s}/`),
   ...FAMILIAS_PT.map((f) => `/para/${f}/`),
   "/cv/",
+  ...FAMILIAS_PT.map((f) => `/cv/${f}/`),
   "/stack/",
   "/stack/todas/",
   "/trajetoria/",
@@ -129,12 +130,151 @@ for (const rota of ROTAS) {
   }
 }
 
-test("sem rolagem horizontal na home e no CV (390 e 1440)", async ({ page }) => {
-  for (const rota of ["/", "/cv/", "/cases/"]) {
+test("sem rolagem horizontal em nenhuma rota (390 e 1440; tabelas do plano viram blocos)", async ({ page }) => {
+  for (const rota of ROTAS) {
     await page.goto(rota);
     const estouro = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(estouro, rota).toBeLessThanOrEqual(0);
   }
+});
+
+// ---------- W6: conteúdo ligado às páginas ----------
+
+test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da dobra em 390 x 844 (L-0015)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator("h1")).toContainText("Builder que leva sistemas do chão de fábrica à produção");
+  const provas = page.locator("#titulo-provas ~ ul > li a[href^='/cases/']");
+  await expect(provas).toHaveCount(3);
+  // Meça o fim dos CTAs (a última caixa do bloco de contato) contra a altura da janela de um celular comum.
+  const fim = await page.evaluate(() => {
+    const itens = [...document.querySelectorAll(".contato-lista > li")];
+    return Math.max(...itens.map((el) => el.getBoundingClientRect().bottom));
+  });
+  console.log(`[W6] fim dos CTAs da home em 390 px: ${Math.round(fim)} px (limite 844)`);
+  expect(fim).toBeGreaterThan(0);
+  expect(fim).toBeLessThanOrEqual(844);
+  // Os 3 CTAs (CV, LinkedIn, e-mail) existem e o e-mail é o selo pendente (D-P10).
+  await expect(page.locator(".contato-lista > li")).toHaveCount(3);
+  await expect(page.locator(".contato-email .pendente")).toHaveCount(1);
+});
+
+test("nenhum {{PREENCHER cru em nenhuma rota: o marcador vira o selo pendente", async ({ page }) => {
+  let selos = 0;
+  for (const rota of ROTAS) {
+    await page.goto(rota);
+    expect(await page.locator("body").textContent(), rota).not.toContain("{{PREENCHER");
+    expect(await page.content(), rota).not.toContain("{{PREENCHER");
+    selos += await page.locator(".pendente").count();
+  }
+  expect(selos).toBeGreaterThan(10);
+});
+
+test('"autodidata" / "self-taught": no máximo 1 ocorrência no dist-pedro inteiro (regra 9)', () => {
+  const dist = join(import.meta.dirname, "..", "..", "dist-pedro");
+  let total = 0;
+  const andar = (dir: string) => {
+    for (const nome of readdirSync(dir)) {
+      const p = join(dir, nome);
+      if (statSync(p).isDirectory()) andar(p);
+      else if (nome.endsWith(".html")) total += (readFileSync(p, "utf8").match(/autodidata|self-taught/gi) ?? []).length;
+    }
+  };
+  andar(dist);
+  expect(total).toBeLessThanOrEqual(1);
+});
+
+test("cases: 5 na lista, e cada case tem as 8 seções na ordem, o selo de status e as evidências com prova", async ({ page }) => {
+  await page.goto("/cases/");
+  await expect(page.locator("main li.card h2 a")).toHaveCount(5);
+  for (const slug of SLUGS) {
+    await page.goto(`/cases/${slug}/`);
+    const h2 = await page.locator("article .corpo h2").allInnerTexts();
+    expect(h2.map((t) => t.toLowerCase()), slug).toEqual(
+      ["Contexto", "Problema", "Restrições", "Decisões e trade-offs", "Arquitetura", "O que quebrou e como corrigi", "Resultado", "Stack"].map((t) => t.toLowerCase()),
+    );
+    await expect(page.locator(".meta-case dt")).toHaveCount(4);
+    expect(await page.locator("section.evidencias li").count(), slug).toBeGreaterThan(0);
+  }
+});
+
+test("para: cada família lista requisitos com cobertura, os cases e o plano do que falta", async ({ page }) => {
+  for (const f of FAMILIAS_PT) {
+    await page.goto(`/para/${f}/`);
+    expect(await page.locator("ul.requisitos > li").count(), f).toBeGreaterThan(3);
+    await expect(page.locator("ul.requisitos .cobertura").first()).toBeVisible();
+    expect(await page.locator("section.cases-da-familia li").count(), f).toBeGreaterThan(0);
+    await expect(page.locator("main h2", { hasText: "O que ainda falta e o plano" })).toHaveCount(1);
+  }
+});
+
+test("stack: 15 itens com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
+  await page.goto("/stack/");
+  await expect(page.locator("ul.stack-lista > li")).toHaveCount(15);
+  await expect(page.locator("ul.stack-lista > li a[href^='/diario#pr-']").first()).toBeVisible();
+  await page.goto("/stack/todas/");
+  const total = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "src", "data", "ferramentas.json"), "utf8")) as unknown[]).length;
+  await expect(page.locator("main ul.lista-simples > li")).toHaveCount(total);
+});
+
+test("trajetória: marcos do repositório e o ano do MBA como selo pendente (D-E03)", async ({ page }) => {
+  await page.goto("/trajetoria/");
+  expect(await page.locator("ol.marcos > li").count()).toBeGreaterThanOrEqual(8);
+  await expect(page.locator("ol.marcos > li", { hasText: "MBA em Gestão Empresarial" }).locator(".pendente")).toHaveCount(1);
+});
+
+test("mídia: sem requisição a terceiros e sem iframe antes do toque (ADR 005)", async ({ page, baseURL }) => {
+  const { erros, terceiros } = observar(page, baseURL as string);
+  await page.goto("/midia/", { waitUntil: "networkidle" });
+  expect(await page.locator("main li.registro").count()).toBeGreaterThanOrEqual(3);
+  await expect(page.locator("iframe")).toHaveCount(0);
+  expect(terceiros).toEqual([]);
+  expect(erros).toEqual([]);
+  // Se houver fachada, nada do YouTube existe até o toque.
+  const html = await page.content();
+  if (await page.locator(".fachada-youtube").count()) expect(html).not.toContain("youtube-nocookie.com/embed");
+});
+
+test("cv: coluna única na ordem do P04, sem foto nem imagem, e variantes mudam só resumo e destaques", async ({ page }) => {
+  await page.goto("/cv/");
+  const ordem = ["resumo", "competencias", "experiencia", "formacao"];
+  expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
+  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação e idiomas"]);
+  await expect(page.locator("article.cv img, article.cv table")).toHaveCount(0);
+  const secao = (nome: string) => page.locator(`article.cv .cv-secao[data-secao="${nome}"]`).textContent();
+  const base = { experiencia: await secao("experiencia"), competencias: await secao("competencias"), formacao: await secao("formacao"), resumo: await secao("resumo") };
+  await page.goto("/cv/iiot/");
+  expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
+  await expect(page.locator("article.cv .cv-destaques a")).toHaveCount(3);
+  // Mesmos fatos: experiência, competências e formação são idênticas; muda o resumo (com os destaques).
+  expect(await secao("experiencia")).toBe(base.experiencia);
+  expect(await secao("competencias")).toBe(base.competencias);
+  expect(await secao("formacao")).toBe(base.formacao);
+  expect(await secao("resumo")).not.toBe(base.resumo);
+});
+
+test("print do CV: navegação, contato e rodapé somem; o corpo permanece", async ({ page }) => {
+  await page.goto("/cv/");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".nav")).toBeHidden();
+  await expect(page.locator(".contato")).toBeHidden();
+  await expect(page.locator(".rodape-pedro")).toBeHidden();
+  await expect(page.locator("article.cv")).toBeVisible();
+});
+
+test("EN: lang, hreflang cruzado, selo de revisão pendente e links para o CV em inglês", async ({ page }) => {
+  for (const rota of ["/en/", "/en/cases/", "/en/cases/pulse-iot-industrial/", "/en/para/fde/", "/en/para/iiot/", "/en/cv/"]) {
+    await page.goto(rota);
+    await expect(page.locator("html"), rota).toHaveAttribute("lang", "en");
+    await expect(page.locator(".selo-revisao"), rota).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]'), rota).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]'), rota).toHaveCount(1);
+  }
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", "https://pedro.ailow.com.br/en/");
+  await page.goto("/en/");
+  await expect(page.locator(".contato-lista a[href='/en/cv']")).toHaveCount(1);
 });
 
 test("robots.txt proíbe tudo e não há sitemap", async ({ request }) => {

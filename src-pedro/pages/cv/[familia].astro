@@ -1,0 +1,12 @@
+---
+import Cv from "../../components/paginas/Cv.astro";
+import { FAMILIAS } from "../../config/site";
+
+// Variantes do CV (W8 gera um PDF por variante): mesma base de fatos, resumo e destaques da família.
+export function getStaticPaths() {
+  return FAMILIAS.map((familia) => ({ params: { familia }, props: { familia } }));
+}
+const { familia } = Astro.props;
+---
+
+<Cv idioma="pt" familia={familia} />

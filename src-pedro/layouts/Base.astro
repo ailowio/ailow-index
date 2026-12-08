@@ -23,9 +23,11 @@ interface Props {
   pessoa?: boolean;
   /** Selo "revisão do Pedro pendente" (toda página EN, D-P09). */
   revisaoPendente?: boolean;
+  /** A página já mostra os CTAs de contato no corpo (home): não repete o bloco do rodapé. */
+  semContato?: boolean;
 }
 
-const { titulo, descricao, idioma = "pt", alternativas, pessoa = false, revisaoPendente = false } = Astro.props;
+const { titulo, descricao, idioma = "pt", alternativas, pessoa = false, revisaoPendente = false, semContato = false } = Astro.props;
 const t = UI[idioma];
 const robots = metaRobots(PEDRO_PUBLIC_LAUNCH);
 const tituloPagina = titulo ? `${textoPlano(titulo)} | ${SITE_PEDRO.nome}` : SITE_PEDRO.nome;
@@ -98,7 +100,7 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
       <main class="conteudo" id="conteudo">
         {revisaoPendente && <p class="selo-revisao" role="note">{t.revisaoPendente}</p>}
         <slot />
-        <Contato idioma={idioma} />
+        {!semContato && <Contato idioma={idioma} />}
       </main>
       <footer class="rodape-pedro">
         <p>

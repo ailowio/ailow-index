@@ -342,3 +342,354 @@ a {
   margin: 0;
   padding-inline-start: var(--espaco-3);
 }
+
+/* ---------- W6: páginas de conteúdo ---------- */
+
+.nota {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+.subheadline {
+  font-size: var(--texto-base);
+  color: var(--texto-2);
+}
+
+.ev-prova,
+.stack-detalhe {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+.ev-titulo {
+  font-weight: 600;
+}
+
+/* Corpo em Markdown: texto corrido, listas e tabelas legíveis em 390 px. */
+.corpo {
+  display: grid;
+  gap: var(--espaco-2);
+  inline-size: 100%;
+}
+
+.corpo > h2 {
+  margin-block-start: var(--espaco-2);
+}
+
+.corpo ul,
+.corpo ol {
+  margin: 0;
+  padding-inline-start: var(--espaco-3);
+  max-inline-size: 60ch;
+}
+
+.corpo li {
+  margin-block-end: 0.25rem;
+}
+
+/* Tabela do plano ("o que ainda falta"): em tela estreita cada linha vira um bloco rotulado (sem rolagem lateral). */
+.corpo table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-pequeno);
+}
+
+.corpo th,
+.corpo td {
+  padding: var(--espaco-1);
+  border: var(--traco-fino) solid var(--borda);
+  text-align: start;
+  vertical-align: top;
+}
+
+@media (max-width: 47.99rem) {
+  .corpo table,
+  .corpo tbody,
+  .corpo tr,
+  .corpo td {
+    display: block;
+  }
+
+  .corpo thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .corpo tr {
+    margin-block-end: var(--espaco-2);
+    border: var(--traco-fino) solid var(--borda);
+  }
+
+  .corpo td {
+    border: 0;
+  }
+
+  .corpo td::before {
+    display: block;
+    color: var(--texto-2);
+    font-family: var(--fonte-mono);
+    font-size: 0.8125rem;
+  }
+
+  .corpo td:nth-child(1)::before { content: "Lacuna"; }
+  .corpo td:nth-child(2)::before { content: "O que faço"; }
+  .corpo td:nth-child(3)::before { content: "Evidência que vai para este site"; }
+  .corpo td:nth-child(4)::before { content: "Prazo"; }
+  :lang(en) .corpo td:nth-child(1)::before { content: "Gap"; }
+  :lang(en) .corpo td:nth-child(2)::before { content: "What I do"; }
+  :lang(en) .corpo td:nth-child(3)::before { content: "Evidence that goes on this site"; }
+  :lang(en) .corpo td:nth-child(4)::before { content: "Deadline"; }
+}
+
+.meta-case {
+  display: grid;
+  gap: var(--espaco-1);
+  margin: 0;
+}
+
+.meta-case > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-1);
+}
+
+.meta-case dt {
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+}
+
+.meta-case dd {
+  margin: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0 0.5rem;
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-selo);
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+}
+
+.lista-evidencias,
+.requisitos,
+.stack-lista,
+.marcos,
+.por-que-eu {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  inline-size: 100%;
+}
+
+.por-que-eu {
+  padding-inline-start: var(--espaco-3);
+  list-style: disc;
+}
+
+.lista-evidencias > li,
+.requisito {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--espaco-2);
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-radius: var(--raio-card);
+}
+
+/* A cobertura é texto, nunca só cor: forte, parcial ou lacuna se leem sem o tema. */
+.cobertura {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+.requisito-lacuna {
+  border-style: dashed;
+}
+
+.provas-requisito {
+  margin: 0;
+  padding-inline-start: var(--espaco-3);
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+.nivel {
+  font-family: var(--fonte-mono);
+}
+
+.stack-nome {
+  font-weight: 600;
+}
+
+.marcos h3 {
+  font-size: var(--texto-subtitulo);
+}
+
+/* CV (P04): coluna única, sem tabela nem imagem; em tela é a mesma página, no PDF (W8) é o `article.cv`. */
+.cv-versoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espaco-2);
+}
+
+.cv-versoes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-versoes a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--alvo);
+}
+
+.cv-versoes a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.cv {
+  display: grid;
+  gap: var(--espaco-3);
+  max-inline-size: 46rem;
+}
+
+.cv h1 {
+  text-transform: none;
+}
+
+.cv h2 {
+  text-transform: none;
+  font-size: var(--texto-subtitulo);
+  padding-block-end: 0.25rem;
+  border-block-end: var(--traco-fino) solid var(--borda);
+}
+
+.cv h3 {
+  margin-block-start: var(--espaco-1);
+  font-size: var(--texto-base);
+  text-transform: none;
+}
+
+.cv-secao {
+  display: grid;
+  gap: var(--espaco-1);
+  justify-items: stretch;
+}
+
+.cv-headline {
+  font-weight: 600;
+}
+
+.cv-contato {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+/* Fachada do YouTube (ADR 005): só renderiza com `youtubeId`; estilo mínimo para o dia em que houver vídeo. */
+.fachada-youtube {
+  display: grid;
+  gap: var(--espaco-1);
+  inline-size: 100%;
+}
+
+.fachada-play {
+  min-block-size: var(--alvo);
+  padding-inline: var(--espaco-3);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.fachada-aviso {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+}
+
+/* Impressão (W8 gera o PDF a partir de `article.cv`): papel branco, tinta preta, sem cromo do site. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .pular,
+  .cabecalho,
+  .nav,
+  .conteudo .contato,
+  .rodape-pedro,
+  .cv-versoes,
+  .selo-revisao,
+  .botao-tema {
+    display: none;
+  }
+
+  .tela,
+  .conteudo {
+    display: block;
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .cv {
+    max-inline-size: none;
+    gap: 3mm;
+  }
+
+  .cv h1 {
+    font-size: 20pt;
+    border: 0;
+  }
+
+  .cv h2 {
+    font-size: 12pt;
+    color: #000;
+    break-after: avoid;
+  }
+
+  .cv-secao,
+  .cv li {
+    break-inside: avoid;
+  }
+
+  .pendente {
+    color: #000;
+    border-color: #000;
+  }
+}

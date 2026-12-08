@@ -1,0 +1,20 @@
+---
+import type { Idioma } from "../config/site";
+import { ROTULOS } from "../conteudo/rotulos";
+import { provaDe } from "../lib/evidencias";
+
+// Link para a prova de uma evidência: entrada do /diario do subdomínio, registro público externo, a página do dado,
+// ou, sem página própria, só o rótulo ("Informado pelo Pedro"). Nunca inventa destino.
+interface Props {
+  prova: string;
+  idioma: Idioma;
+  visiveis: ReadonlySet<number>;
+}
+const { prova, idioma, visiveis } = Astro.props;
+const r = ROTULOS[idioma];
+const p = provaDe(prova, visiveis);
+const rotulo =
+  p.tipo === "feed" ? `${r.provaFeed} #${String(p.numero).padStart(3, "0")}` : p.tipo === "publica" ? r.provaPublica : p.tipo === "dado" ? r.provaDado : r.provaPedro;
+---
+
+{p.href ? <a href={p.href} rel={p.tipo === "publica" ? "noopener" : undefined}>{rotulo}</a> : <span>{rotulo}</span>}

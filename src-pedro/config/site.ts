@@ -29,6 +29,8 @@ export const SLUGS_CASES = [
   "gestao-aquisicao-relayout",
 ] as const;
 
+export type SlugCase = (typeof SLUGS_CASES)[number];
+
 export const FAMILIAS = ["fde", "iiot", "produto", "automacao"] as const;
 /** D-P09: a EN cobre só estas famílias. */
 export const FAMILIAS_EN = ["fde", "iiot"] as const;

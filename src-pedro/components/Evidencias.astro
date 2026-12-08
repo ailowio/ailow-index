@@ -1,0 +1,39 @@
+---
+import type { Idioma } from "../config/site";
+import { evidenciaPorId } from "../conteudo/dados";
+import { ROTULOS } from "../conteudo/rotulos";
+import LinkProva from "./LinkProva.astro";
+import Texto from "./Texto.astro";
+
+// Lista de evidências de uma página (case ou mídia): título, data, a métrica EXATA do inventário e o link da prova.
+// O título vem do evidence.json (só em PT); nas páginas EN ele fica marcado lang="pt-BR".
+interface Props {
+  ids: readonly string[];
+  idioma: Idioma;
+  visiveis: ReadonlySet<number>;
+  titulo?: string;
+}
+const { ids, idioma, visiveis, titulo } = Astro.props;
+const r = ROTULOS[idioma];
+const itens = ids.map((id) => {
+  const e = evidenciaPorId.get(id);
+  if (!e) throw new Error(`evidência inexistente: ${id}`);
+  return e;
+});
+---
+
+<section class="evidencias" aria-labelledby="titulo-evidencias">
+  <h2 id="titulo-evidencias">{titulo ?? r.evidencias}</h2>
+  {idioma === "en" && <p class="nota">{r.evidenciasIntro}</p>}
+  <ul class="lista-evidencias">
+    {itens.map((e) => (
+      <li>
+        <p class="ev-titulo" lang={idioma === "en" ? "pt-BR" : undefined}><Texto texto={e.titulo} /></p>
+        <p class="ev-metrica" lang={idioma === "en" ? "pt-BR" : undefined}><Texto texto={e.metrica} /></p>
+        <p class="ev-prova">
+          <time datetime={e.data}>{e.data}</time> · {r.prova}: <LinkProva prova={e.prova} idioma={idioma} visiveis={visiveis} />
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
