@@ -6,14 +6,15 @@
 
 | Passo | Estado | Evidência |
 |---|---|---|
-| PR `feat/pedro-subdomain` | {{ESTADO_PR}} | https://github.com/ailowio/ailow-index/pull/49 |
-| Checks obrigatórios do PR (verify, e2e, imagem, seguranca-sca, -sast, -segredos) + lighthouse + deploy-test | 8/8 verdes | aba Checks do PR |
-| Revisão independente (sessão planejadora) | {{ESTADO_REVISAO}} | `docs/pedro/review/revisao-deploy.md` |
+| PR `feat/pedro-subdomain` | mergeado (squash) às 05:25 BRT de 2026-12-08 | https://github.com/ailowio/ailow-index/pull/49 |
+| Checks obrigatórios do PR (verify, e2e, imagem, seguranca-sca, -sast, -segredos) + lighthouse + deploy-test | 8/8 verdes no primeiro push (ver a última linha para o push final) | aba Checks do PR |
+| Revisão independente (sessão planejadora) | **não houve**: a planejadora encerrou a espera às 00:29 (memória baixa). Revisão substituta por um subagente novo, só leitura: aprovado com 4 ressalvas não bloqueantes (2 corrigidas antes do merge) | `docs/pedro/review/revisao-independente-executora.md` |
 | Tag de rollback | `pre-pedro-deploy-20261208-0451` em `b42e15c` (main antes do merge) | `git show pre-pedro-deploy-20261208-0451` |
 | Imagem em produção antes | `ghcr.io/ailowio/ailow-index-web:v1.17.0`, `sha256:37ac7bc487d72a033382df8df4ffb34ffb57541369928e7a362f00d9af9e1f05` (run 45328567167); deploy de 2026-11-24T04:46Z (run 45328665145) | log do workflow `Publicar imagem` |
-| Merge (squash) e tag `v1.18.0` | {{ESTADO_MERGE}} | |
-| `Publicar imagem` v1.18.0 | {{ESTADO_PUBLICAR}} | |
-| `Deploy` v1.18.0 | {{ESTADO_DEPLOY}} | |
+| Merge (squash) e tag `v1.18.0` | `30fadf0` na `main`; tag `v1.18.0` | `git show v1.18.0` |
+| `Publicar imagem` v1.18.0 | sucesso; `ghcr.io/ailowio/ailow-index-web:v1.18.0`, `sha256:5ae8b5935508edc17290249c7e4aaf90790aae9fa1516ec8943cc14146cf9e7f` | run 48019530226 |
+| `Deploy` v1.18.0 | **disparado; `validar a tag` ok; `implantar em producao` em `waiting` (aguardando o Approve do Pedro)** | https://github.com/ailowio/ailow-index/actions/runs/48019909584 |
+| Checks do PR #49 no último push | 7/8: os 6 obrigatórios + `deploy-test` verdes; `lighthouse` (informativo) reprovou só o `/cv` do subdomínio em desempenho (0,88 < 0,90; oscila: no push anterior passou). A home do subdomínio passou | aba Checks do PR |
 
 ## O que sobe
 
