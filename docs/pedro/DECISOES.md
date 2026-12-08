@@ -161,3 +161,10 @@ Registro dos testes antigos que mudaram de expectativa, cada um por uma regra eq
 - **CSP/nginx:** nada tocado (`media-src 'self'` já existia). `servir-estatico.mjs` ganhou os tipos `.mp4` e `.vtt` (só servidor de teste).
 - **Peso:** `peso.mjs` já ignora `.mp4`/`.vtt` e conta pôster como imagem (regra do apex). `/midia` e `/en/midia` com orçamento próprio de 240 KiB (medido 219,5); JS segue em 2 KiB (0,42 medido).
 - **Integração (orquestrador):** as listas de rotas EN da R3a e da R3b foram unidas em `build-pedro.test.ts` e `pedro.e2e.ts` (todas as rotas EN das duas sessões); `PENDENTES_R3B` de `rodada2-paginas-a.test.ts` esvaziada.
+
+### D-R50 — QA, revisão de contratante e fechamento (R4 + orquestrador, 2026-12-08)
+
+- **Testes antigos alterados (regra equivalente nova):** `e2e/pedro/pedro.e2e.ts`: (a) home: o h1 esperado passou de "Builder que leva sistemas do chão de fábrica à produção" para a headline da R1, e o teste ganhou a negação "não contém chão de fábrica" (critério 11; mais estrito); (b) stack: "15 itens em `ul.stack-lista > li`" virou "18 cartões `.stack-cartao`" (D-R11 e D-R33). Nenhuma regra foi afrouxada.
+- **Correções da revisão** (`rodada-2/revisao-contratante.md`): CTAs de volta acima da dobra em 390 x 844 (h1 do celular um passo menor); contraste do número do CV no tema claro; respiro no topo do case; `hyphenate-limit-chars` contra "rios" do justificado; `text-wrap: pretty` na subheadline; CSS morto `.selo-revisao` removido (D-R36).
+- **Ordem da home (decisão do orquestrador, autonomia delegada):** "Por onde começar" (as 4 funções) sobe para logo depois das provas; o texto corrido ganha o título "Como trabalho" / "How I work". Só reordena texto existente.
+- **Interrupção:** a R4 parou no limite de uso antes de terminar; o orquestrador fechou versão (1.20.0), CHANGELOG e a verificação final. Sem entrada nova no feed: a v1.19.0 (mudança do site) também não teve.

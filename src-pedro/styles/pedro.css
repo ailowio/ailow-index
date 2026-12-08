@@ -351,6 +351,12 @@ a {
     justify-items: center;
     text-align: center;
   }
+
+  /* R4: o h1 novo (4 linhas) empurrava o fim dos CTAs para 849 px em 844; título um passo menor devolve a folga. */
+  /* `.conteudo` na frente: a regra `.conteudo h1`, mais abaixo, tem a mesma especificidade e anulava esta. */
+  .conteudo .topo-home h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
 }
 
 .conteudo {
@@ -423,14 +429,6 @@ a {
   font-size: 0.8125rem;
   line-height: 1.4;
   cursor: help;
-}
-
-.selo-revisao {
-  padding: var(--espaco-1) var(--espaco-2);
-  border: var(--traco-fino) solid var(--borda-ui);
-  color: var(--texto-2);
-  font-family: var(--fonte-mono);
-  font-size: var(--texto-pequeno);
 }
 
 /* Contato em toda página (P17): sem formulário. */
@@ -578,6 +576,7 @@ a {
 }
 
 .subheadline {
+  text-wrap: pretty;
   font-size: var(--texto-base);
   color: var(--texto-2);
 }
@@ -601,6 +600,8 @@ a {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
+  /* R4: mais pontos de quebra por palavra reduzem os "rios" em coluna estreita (palavras de 6+ letras, 3 antes e 2 depois). */
+  hyphenate-limit-chars: 6 3 2;
 }
 
 /* Corpo em Markdown: texto corrido, listas e tabelas legíveis em 390 px. */
@@ -688,6 +689,15 @@ a {
   margin: 0;
 }
 
+/* R4: o resumo, a ficha (cliente, período, status), as tecnologias e o corpo do case colavam uns nos outros. */
+.resumo-case {
+  margin-block: var(--espaco-2);
+}
+
+article .meta-case {
+  margin-block-end: var(--espaco-2);
+}
+
 .meta-case > div {
   display: flex;
   flex-wrap: wrap;
@@ -711,6 +721,11 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* R4: respiro entre as tecnologias e o corpo do case (depois de `.chips`, para a margem não ser anulada). */
+article .meta-case + .chips {
+  margin-block-end: var(--espaco-2);
 }
 
 .chips li {
@@ -957,7 +972,6 @@ a {
   .rodape-pedro,
   .cv-versoes,
   .cv-download,
-  .selo-revisao,
   .botao-tema {
     display: none;
   }

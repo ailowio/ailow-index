@@ -148,7 +148,8 @@ test("sem rolagem horizontal em nenhuma rota (390 e 1440; tabelas do plano viram
 test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da dobra em 390 x 844 (L-0015)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Builder que leva sistemas do chão de fábrica à produção");
+  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo");
+  expect(((await page.locator("h1").textContent()) ?? "").toLowerCase()).not.toContain("chão de fábrica");
   const provas = page.locator("#titulo-provas ~ ul > li a[href^='/cases/']");
   await expect(provas).toHaveCount(3);
   // Meça o fim dos CTAs (a última caixa do bloco de contato) contra a altura da janela de um celular comum.
@@ -211,10 +212,10 @@ test("para: cada família lista requisitos com cobertura, os cases e o plano do 
   }
 });
 
-test("stack: 15 itens com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
+test("stack: 18 itens (D-R11) em cartões com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
   await page.goto("/stack/");
-  await expect(page.locator("ul.stack-lista > li")).toHaveCount(15);
-  await expect(page.locator("ul.stack-lista > li a[href^='/diario#pr-']").first()).toBeVisible();
+  await expect(page.locator(".stack-cartao")).toHaveCount(18);
+  await expect(page.locator(".stack-cartao a[href^='/diario#pr-']").first()).toBeVisible();
   await page.goto("/stack/todas/");
   const total = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "src", "data", "ferramentas.json"), "utf8")) as unknown[]).length;
   await expect(page.locator("main ul.lista-simples > li")).toHaveCount(total);

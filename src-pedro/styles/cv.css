@@ -188,7 +188,12 @@ article.cv .cv-passo-resultado p {
 }
 
 article.cv .cv-numero {
-  color: var(--acento);
+  /* Amarelo sobre fundo claro reprova no contraste (1,59:1): o texto usa a cor de leitura e o amarelo vira sublinhado. */
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.12em;
   font-family: var(--fonte-titulo);
   font-size: 1.25em;
   font-weight: 700;

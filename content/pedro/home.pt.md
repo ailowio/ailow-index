@@ -29,17 +29,19 @@ ctas:
   email: "pedrovictorfer@gmail.com"
 ---
 
-Levo produto de software e IA da ideia à produção: ouço o cliente, entendo o processo, desenho, escrevo, meço, coloco no ar e volto quando algo quebra. Já fiz isso no varejo, com o Ailow Cloud, um SaaS multiempresa para lojistas que roda com uma loja piloto de moda íntima, e na indústria, com o Ailow Pulse, que conta a produção das máquinas, e com o SGI, o ERP da fábrica.
-
-Desde 2015 estou na Copel, a fábrica gráfica e têxtil da minha família, hoje como sócio-gestor. Foi ali que aprendi operação e que construí os sistemas que a equipe usa: o SGI, os sensores e o firmware do Pulse e agentes de IA que respondem com dados do banco. Na gestão, decidi a compra de uma concorrente em nov/2024, com um estudo de viabilidade feito com o que aprendi no MBA da FGV, e refiz o layout da fábrica com o Sebrae e o SENAI em 2025.
-
-As falhas estão nos cases, com o que quebrou e o que mudei: subcontagem e reinício em loop do firmware, requisito de latência reprovado em três rodadas, um MVP de oito teares desmontado.
+## Por onde começar
 
 Procuro funções de Forward Deployed Engineer e AI Solutions, Industrial IoT, automação e IA aplicada e produto de ERP e back-office. O que ainda não tenho, está dito em cada página abaixo, com o plano.
-
-## Por onde começar
 
 - [Forward Deployed Engineer / AI Solutions](/para/fde)
 - [Industrial IoT](/para/iiot)
 - [Automação e IA aplicada](/para/automacao)
 - [Product Manager de ERP e back-office](/para/produto)
+
+## Como trabalho
+
+Levo produto de software e IA da ideia à produção: ouço o cliente, entendo o processo, desenho, escrevo, meço, coloco no ar e volto quando algo quebra. Já fiz isso no varejo, com o Ailow Cloud, um SaaS multiempresa para lojistas que roda com uma loja piloto de moda íntima, e na indústria, com o Ailow Pulse, que conta a produção das máquinas, e com o SGI, o ERP da fábrica.
+
+Desde 2015 estou na Copel, a fábrica gráfica e têxtil da minha família, hoje como sócio-gestor. Foi ali que aprendi operação e que construí os sistemas que a equipe usa: o SGI, os sensores e o firmware do Pulse e agentes de IA que respondem com dados do banco. Na gestão, decidi a compra de uma concorrente em nov/2024, com um estudo de viabilidade feito com o que aprendi no MBA da FGV, e refiz o layout da fábrica com o Sebrae e o SENAI em 2025.
+
+As falhas estão nos cases, com o que quebrou e o que mudei: subcontagem e reinício em loop do firmware, requisito de latência reprovado em três rodadas, um MVP de oito teares desmontado.
