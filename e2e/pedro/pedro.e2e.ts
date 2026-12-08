@@ -39,6 +39,9 @@ const ROTAS = [
   ...FAMILIAS_PT.map((f) => `/en/cv/${f}/`),
   "/en/stack/",
   "/en/stack/todas/",
+  "/en/trajetoria/",
+  "/en/midia/",
+  "/en/diario/",
 ];
 
 /** Rotas de todas as páginas HTML do dist-pedro (fonte independente da lista acima). */

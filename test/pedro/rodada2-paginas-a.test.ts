@@ -27,11 +27,8 @@ const conta = (texto: string, re: RegExp) => (texto.match(re) ?? []).length;
 /** Rotas ("/x/") do dist: toda `index.html`, sem o idioma. */
 const rotas = () => htmls(outDir).map((f) => `/${relative(outDir, f).split("\\").join("/").replace(/index\.html$/, "")}`);
 
-/**
- * Rotas PT cuja versão EN a R3b cria (Trajetória, Mídia, Diário). Só estas três; o orquestrador esvazia esta lista ao
- * integrar a R3b, e o teste passa a exigir paridade total (critério 1 do PLANO).
- */
-const PENDENTES_R3B = ["/trajetoria/", "/midia/", "/diario/"];
+/** Critério 1 do PLANO: paridade total. A R3b criou Trajetória, Mídia e Diário EN; nenhuma rota fica pendente. */
+const PENDENTES_R3B: string[] = [];
 
 describe("build da R3a", () => {
   it("termina com sucesso", () => {
@@ -44,14 +41,14 @@ describe("T08: paridade de rotas PT e EN", () => {
   const pt = todas.filter((x) => !x.startsWith("/en/"));
   const en = todas.filter((x) => x.startsWith("/en/")).map((x) => x.replace(/^\/en/, ""));
   // A home EN é "/en/" e vira "/" ao tirar o prefixo.
-  it("toda rota PT tem a EN, exceto as pendentes da R3b", () => {
-    expect(pt.filter((x) => !en.includes(x)).sort()).toEqual(PENDENTES_R3B.filter((x) => pt.includes(x)).sort());
+  it("toda rota PT tem a EN", () => {
+    expect(pt.filter((x) => !en.includes(x)).sort()).toEqual(PENDENTES_R3B);
   });
   it("toda rota EN tem a PT", () => {
     expect(en.filter((x) => !pt.includes(x))).toEqual([]);
   });
-  it("a lista de pendentes só tem as 3 rotas da R3b", () => {
-    expect(PENDENTES_R3B).toEqual(["/trajetoria/", "/midia/", "/diario/"]);
+  it("nenhuma rota fica pendente de EN", () => {
+    expect(PENDENTES_R3B).toEqual([]);
   });
   it("CANÁRIO: a comparação reprova quando falta uma rota EN", () => {
     const semStack = en.filter((x) => x !== "/stack/");

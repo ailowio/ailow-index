@@ -142,3 +142,22 @@ Registro dos testes antigos que mudaram de expectativa, cada um por uma regra eq
 - **D-R34 (T08): rotas EN.** Criadas `/en/stack/`, `/en/stack/todas/`, `/en/cv/<família>/` (4) e `/en/para/<família>/` para as 4 (`FAMILIAS_EN` = `FAMILIAS`; o conteúdo EN de produto e automação existe desde a R1). O PDF das variantes EN aponta para o PDF EN base (não há PDF EN por variante). Teste de paridade em `test/pedro/rodada2-paginas-a.test.ts`, com `PENDENTES_R3B` = trajetória, mídia e diário (o orquestrador esvazia ao integrar a R3b).
 - **D-R35: `/stack/todas/` fica.** É a lista completa de ferramentas do diário (`src/data/ferramentas.json`), papel diferente do núcleo com prova; custa uma página. Passa a existir também em EN (paridade).
 - **D-R36 (D-R12): fim do selo de revisão pendente na UI.** Removidos `revisaoPendente` de `Case`, `CasesIndex`, `Cv`, `Familia`, de `Base.astro` e as chaves em `ui.ts`. O CSS `.selo-revisao` em `pedro.css` ficou (código morto; limpar quando a rodada puder editar o arquivo).
+
+### D-R40 — Quadro de vídeo, trajetória e mídia (sessão R3b, 2026-12-08)
+
+- **Quadro 16:9 (A02/A07/A09):** `quadro-video.css` (novo; o bloco antigo saiu do `pedro.css`). Largura total da coluna até 48 rem, `aspect-ratio: 16 / 9`, foto como pôster com `object-fit: cover` e foco no rosto (`object-position: 50% 22%`), selo de play `aria-hidden`, rótulo como tarja amarela sobre o quadro. A API (`src`, `poster`, `track`) e a exceção D-R04 seguem como estavam. Limitação: a foto publicada tem 480 px; em 768 px ela é ampliada (aceito para o placeholder).
+- **Trajetória (P07):** `marcos[]` do conteúdo (não mais `src/data/trajetoria.ts`); linha do tempo em CSS puro, zero JS; em >= 64 rem os marcos alternam os lados; só o marcador anima (scroll-driven, fora de `prefers-reduced-motion`), o texto nunca muda de opacidade. O MBA mostra o período do LinkedIn (`mbaAno`), o que mantém o teste antigo.
+- **Mídia (P08/P10):** escada UFC, Record, Verdes Mares (degraus) e a palestra; vídeos locais `preload="none"` + pôster + `<track>` (legenda `.vtt` em PT também na página EN, com aviso). "Mais vídeos" com os 3 da bancada. A página diz "Na TV, palestras e vídeos". Sem YouTube: a fachada e `src/data/na-tv.ts` deixam de ser usadas no pedro.
+
+### D-R41 — Rotas EN de trajetória, mídia e diário (T08) e teste antigo alterado
+
+- `/en/trajetoria/`, `/en/midia/`, `/en/diario/`. O diário EN usa o mesmo feed e rótulos em inglês; o texto das entradas fica em português (`lang="pt-BR"`) com aviso curto em EN: traduzir seria inventar fato (ADR 006). As provas "Diário #N" ainda apontam para `/diario#pr-N` (PT), pois `provaDe` é compartilhado com as páginas da R3a.
+- **Regra substituída (equivalente nova):** `test/pedro/build-pedro.test.ts` listava `ROTAS_EN` sem essas 3 rotas e o teste "não gera rota fora do esqueleto" contava as páginas; a lista passou a incluí-las (as asserções de ausência de `en/para/produto` e `en/stack` ficaram como estavam). `e2e/pedro/pedro.e2e.ts`: as 3 rotas entraram em `ROTAS` (o teste "lista cobre todas as páginas" exige). Nenhuma expectativa foi afrouxada.
+
+### D-R42 — Como a mídia chega ao dist-pedro (D-R05) e orçamento de peso
+
+- **Escolha:** integração Astro `scripts/integracao-midia-pedro.mjs`, ligada em `astro.pedro.config.mjs`. Motivo: roda em qualquer forma de build (npm, Docker, `build-pedro-teste.mjs`, Playwright) sem passo extra no `package.json`, usa o `dir` real de saída e lê do conteúdo só o que é citado (5 slugs de vídeo e os pôsteres das entrevistas; o `site.json` do pacote não vai). Alternativa descartada: passo em `scripts/` no `build:pedro` (não cobre o `build-pedro-teste.mjs`). O build falha se o conteúdo citar arquivo ausente em `public/`.
+- **Dev:** o mesmo módulo serve as URLs no `astro dev` (middleware, com Range).
+- **CSP/nginx:** nada tocado (`media-src 'self'` já existia). `servir-estatico.mjs` ganhou os tipos `.mp4` e `.vtt` (só servidor de teste).
+- **Peso:** `peso.mjs` já ignora `.mp4`/`.vtt` e conta pôster como imagem (regra do apex). `/midia` e `/en/midia` com orçamento próprio de 240 KiB (medido 219,5); JS segue em 2 KiB (0,42 medido).
+- **Integração (orquestrador):** as listas de rotas EN da R3a e da R3b foram unidas em `build-pedro.test.ts` e `pedro.e2e.ts` (todas as rotas EN das duas sessões); `PENDENTES_R3B` de `rodada2-paginas-a.test.ts` esvaziada.

@@ -337,65 +337,12 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* A02/A07 (exceção D-R04, ver QuadroVideo.astro): quadro 16:9; sem vídeo, a foto à esquerda e o rótulo ao lado. */
-.quadro-video {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
-  /* A foto é um quadrado da altura do quadro (9/16 da largura); o rótulo ocupa o resto. */
-  padding-inline-start: calc(56.25% + var(--espaco-2));
-  overflow: hidden;
-  background: var(--superficie);
-  border: var(--traco-fino) solid var(--borda);
-  border-inline-start: var(--traco-borda) solid var(--acento);
-}
-
-.quadro-video img {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  display: block;
-  block-size: 100%;
-  inline-size: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-.quadro-video figcaption {
-  padding-inline-end: var(--espaco-2);
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: clamp(0.9375rem, 4.4vw, var(--texto-subtitulo));
-  letter-spacing: 0.04em;
-  line-height: 1.1;
-  text-transform: uppercase;
-  text-wrap: balance;
-  /* Nunca parte a palavra ao meio (o body usa overflow-wrap: anywhere). */
-  overflow-wrap: normal;
-  hyphens: none;
-}
+/* O quadro de vídeo 16:9 (A02/A07, exceção D-R04) mora em quadro-video.css, importado pelo QuadroVideo.astro. */
 
 @media (min-width: 48rem) {
-  .quadro-video {
-    max-inline-size: 40rem;
-  }
-
   .apps-grade ul {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-}
-
-.quadro-video:has(video) {
-  padding-inline-start: 0;
-}
-
-.quadro-video video {
-  inline-size: 100%;
-  block-size: 100%;
-  background: #000;
 }
 
 /* Topo da home: centralizado no celular (decisão R2, ver DECISOES), à esquerda no desktop. */

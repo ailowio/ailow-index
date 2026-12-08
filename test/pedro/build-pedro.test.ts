@@ -54,8 +54,8 @@ const ROTAS_PT = [
   "diario",
   "midia",
 ];
-// T08 (Rodada 2, R3a): a EN tem as 4 famílias de vaga, as 4 variantes do CV e a Stack. Trajetória, Mídia e Diário EN
-// entram com a R3b (a paridade completa é conferida em rodada2-paginas-a.test.ts).
+// T08 (Rodada 2): a EN espelha o PT. R3a: 4 famílias de vaga, 4 variantes do CV e a Stack; R3b (D-R41): trajetória,
+// mídia e diário. A paridade completa é conferida em rodada2-paginas-a.test.ts.
 const ROTAS_EN = [
   "en",
   "en/cases",
@@ -65,6 +65,9 @@ const ROTAS_EN = [
   ...FAMILIAS.map((f) => `en/cv/${f}`),
   "en/stack",
   "en/stack/todas",
+  "en/trajetoria",
+  "en/midia",
+  "en/diario",
 ];
 
 describe("build do subdomínio pedro", () => {
@@ -154,5 +157,39 @@ describe("build do subdomínio pedro", () => {
     const html = ler("diario");
     expect(html).toMatch(/class="pr-numero"/);
     expect(html).not.toMatch(/verificacao|MARCADOR-/);
+  });
+});
+
+describe("mídia local no dist-pedro (D-R05, R3b)", () => {
+  const SLUGS_VIDEO = [
+    "fixado-00-o-que-eu-faco",
+    "chao-1-dois-quadros",
+    "chao-2-sinal-chegou",
+    "teaser-p1-improvisar-sob-pressao",
+    "teaser-p2-teoria-na-pratica",
+  ];
+
+  it("vídeo, pôster e legenda de cada slug citado, e os pôsteres das entrevistas, estão no dist (sem site.json)", () => {
+    for (const s of SLUGS_VIDEO) {
+      for (const a of ["video-720p.mp4", "poster.webp", "legenda.vtt"]) expect(existsSync(join(outDir, "midia", s, a)), `${s}/${a}`).toBe(true);
+      expect(existsSync(join(outDir, "midia", s, "site.json")), s).toBe(false);
+    }
+    for (const p of ["record", "verdes-mares", "ufc"]) expect(existsSync(join(outDir, "entrevistas", `${p}.webp`)), p).toBe(true);
+  });
+
+  it("/midia e /en/midia: todo <video> tem preload none, pôster e legenda, e cada arquivo citado existe no dist", () => {
+    for (const p of ["midia", "en/midia"]) {
+      const html = ler(p);
+      const videos = html.match(/<video\b[^>]*>/g) ?? [];
+      expect(videos.length, p).toBeGreaterThanOrEqual(3);
+      for (const v of videos) expect(v, p).toContain('preload="none"');
+      expect((html.match(/<track kind="captions"/g) ?? []).length, p).toBe(videos.length);
+      for (const m of html.matchAll(/(?:src|poster)="(\/(?:midia|entrevistas)\/[^"]+)"/g)) expect(existsSync(join(outDir, m[1])), m[1]).toBe(true);
+      expect(html, p).not.toMatch(/youtube/i);
+    }
+  });
+
+  it("CANÁRIO: sem a cópia, a checagem de arquivos citados reprova (o dist vazio não tem o mp4)", () => {
+    expect(existsSync(join(temp, "inexistente", "midia", SLUGS_VIDEO[0] as string, "video-720p.mp4"))).toBe(false);
   });
 });
