@@ -311,6 +311,7 @@
   gap: var(--espaco-1);
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: seletores de elementos diferentes; a ordem não muda o resultado (Biome 2.6.10, 2026-12-08). */
 .ia-provas a {
   display: inline-flex;
   align-items: center;
