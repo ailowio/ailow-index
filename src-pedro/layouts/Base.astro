@@ -19,6 +19,9 @@ import { textoPlano } from "../lib/preencher";
 // mudam de largura e o /cv deslocava o conteúdo (CLS 0,236, Lighthouse 0,88 no CI). Mesmo arquivo que o CSS usa.
 import barlow400 from "@fontsource/barlow/files/barlow-latin-400-normal.woff2?url";
 import barlow600 from "@fontsource/barlow/files/barlow-latin-600-normal.woff2?url";
+// 2026-12-10: a JetBrains Mono (datas, chips, meta dos cases) também está na 1ª dobra; sem pré-carga, a troca dela
+// empurrava o corpo do case (CLS 0,278 no Lighthouse 13.8 em /cases/pulse-iot-industrial).
+import jetbrains500 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url";
 
 interface Props {
   titulo?: string;
@@ -67,6 +70,7 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
     <title>{tituloPagina}</title>
     <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={barlow600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jetbrains500} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={urlPagina} />
     {alternativas?.pt && <link rel="alternate" hreflang={hreflang.pt} href={`${SITE_PEDRO.url}${alternativas.pt}`} />}
     {alternativas?.en && <link rel="alternate" hreflang={hreflang.en} href={`${SITE_PEDRO.url}${alternativas.en}`} />}
