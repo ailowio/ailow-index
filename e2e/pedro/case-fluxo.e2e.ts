@@ -38,14 +38,16 @@ for (const rota of ROTAS) {
     await expect(page.locator(".lab-painel")).toHaveCount(5);
     expect(await visiveis()).toEqual(["fluxo-pcp-no-asana"]);
 
+    // S9 (D-R3-S9-09): a troca acontece no `hashchange`, depois do clique; `expect.poll` espera por ela (mesma
+    // expectação). Lido uma vez só, o teste reprovava ~1 em 5 rodadas com a máquina carregada.
     await page.locator('[data-aba][href="#fluxo-transcritor-de-audio"]').click();
-    expect(await visiveis()).toEqual(["fluxo-transcritor-de-audio"]);
+    await expect.poll(visiveis).toEqual(["fluxo-transcritor-de-audio"]);
     await expect(page.locator('[data-aba][href="#fluxo-transcritor-de-audio"]')).toHaveAttribute("aria-current", "true");
     await expect(page.locator('[data-aba][aria-current="true"]')).toHaveCount(1);
 
     // O link no capítulo da LINA abre a aba dela e rola até ela.
     await page.locator('.corpo-capitulos a[href="#fluxo-lina-atendimento-whatsapp"]').click();
-    expect(await visiveis()).toEqual(["fluxo-lina-atendimento-whatsapp"]);
+    await expect.poll(visiveis).toEqual(["fluxo-lina-atendimento-whatsapp"]);
     await expect(page.locator("#fluxo-lina-atendimento-whatsapp h3").first()).toBeInViewport();
 
     // Tocar num bloco do explorador aberto mostra o que ele faz; Esc fecha.
