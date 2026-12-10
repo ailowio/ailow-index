@@ -8,11 +8,14 @@ import { ROTULOS_B } from "../../conteudo/rotulos-midia";
 import Base from "../../layouts/Base.astro";
 import { entradasVisiveis, lerTrajetoria } from "../../lib/colecoes";
 import { anoDe, rotuloSemAno } from "../../lib/data-rotulo";
+import { trechosDoMarco } from "../../lib/numeros-marco";
 import "../../styles/trajetoria.css";
 
 // P07: linha do tempo vertical lida de `marcos[]` (content/pedro/trajetoria.<idioma>.md; R1). Um item por marco:
-// ano em destaque, título, linha e a prova. Sem JavaScript: o movimento é CSS (scroll-driven, só sem
-// prefers-reduced-motion). O MBA mostra o período do LinkedIn (fev/2024–abr/2025) no lugar do mês de término.
+// ano em destaque, título, linha e a prova. O MBA mostra o período do LinkedIn (fev/2024–abr/2025).
+// Rodada 3, S6 (Q26, D-R3-S6-01..05): a linha cheia se desenha com a rolagem (CSS scroll-driven), os marcos de fora
+// da tela entram com um IntersectionObserver mínimo (script inline abaixo), o marco de data mais recente tem selo e
+// halo, e as quantidades com prova têm realce. Sem JS ou com prefers-reduced-motion: tudo visível, nada se move.
 interface Props {
   idioma: Idioma;
 }
@@ -21,11 +24,20 @@ const r = ROTULOS[idioma];
 const rb = ROTULOS_B[idioma];
 const { dados, Content } = await lerTrajetoria(idioma);
 const visiveis = await entradasVisiveis();
+// As datas são ISO parciais ("2014", "2025-04", "2026-12-09"): a ordem de texto é a ordem de data.
+const dataRecente = dados.marcos.map((m) => m.data).sort().at(-1) ?? "";
 const marcos = dados.marcos.map((m) => ({
   ...m,
   ano: anoDe(m.data),
   mes: m.evidencia === "formacao-fgv-mba" ? r.mbaAno : rotuloSemAno(m.data, idioma),
+  recente: m.data === dataRecente,
+  tituloTrechos: trechosDoMarco(m.titulo),
+  textoTrechos: trechosDoMarco(m.texto),
 }));
+
+// Entrada dos marcos (D-R3-S6-02). Só roda com movimento permitido e com IntersectionObserver; o que já está na tela
+// no carregamento fica visível (nada pisca). A classe `anima` só existe com JS: sem ela, o CSS não esconde nada.
+const scriptEntrada = `(function(){var l=document.querySelector(".linha-tempo");if(!l||!window.IntersectionObserver||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=innerHeight,o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});l.querySelectorAll(".marco").forEach(function(m){m.getBoundingClientRect().top<h?m.classList.add("visto"):o.observe(m)});l.classList.add("anima")})()`;
 ---
 
 <Base titulo={dados.titulo} descricao={rb.descTrajetoria} idioma={idioma} alternativas={alternativasDe("trajetoria")}>
@@ -37,16 +49,18 @@ const marcos = dados.marcos.map((m) => ({
     <h2 id="titulo-marcos">{r.trajetoriaMarcos}</h2>
     <ol class="marcos linha-tempo">
       {marcos.map((m) => (
-        <li class="card marco">
+        <li class:list={["card", "marco", { "marco-recente": m.recente }]}>
           <p class="marco-cab">
             <time class="marco-ano" datetime={m.data}>{m.ano}</time>
             {m.mes && <span class="marco-mes">{m.mes}</span>}
+            {m.recente && <span class="marco-selo">{r.marcoRecente}</span>}
           </p>
-          <h3>{m.titulo}</h3>
-          <p class="marco-texto">{m.texto}</p>
+          <h3>{m.tituloTrechos.map((t) => (t.num ? <span class="marco-num">{t.texto}</span> : t.texto))}</h3>
+          <p class="marco-texto">{m.textoTrechos.map((t) => (t.num ? <span class="marco-num">{t.texto}</span> : t.texto))}</p>
           <p class="ev-prova">{r.prova}: <LinkProva prova={m.prova} idioma={idioma} visiveis={visiveis} /></p>
         </li>
       ))}
     </ol>
+    <script is:inline set:html={scriptEntrada} />
   </section>
 </Base>
