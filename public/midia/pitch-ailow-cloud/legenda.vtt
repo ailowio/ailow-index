@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00.622 --> 00:02.842
+Toda a venda dessa loja começava aqui.
+
+00:03.482 --> 00:06.142
+Talão, maquininha, sistema no computador.
+
+00:06.482 --> 00:09.042
+Três ferramentas por venda. Hoje ela sai
+
+00:09.542 --> 00:12.322
+do celular em cinco toques. Sete dias de
+
+00:12.822 --> 00:16.342
+código. 36 pull requests. No ar. Este é
+
+00:16.842 --> 00:19.742
+o Ailow Cloud. Eu sou o Pedro. Este é o meu
+
+00:20.242 --> 00:22.422
+projeto final do curso Full Cycle nível A.
+
+00:22.930 --> 00:26.010
+O caso real é a Marcant Moda Íntima, do
+
+00:26.510 --> 00:28.770
+Marcos, meu primeiro cliente. Unbox no
+
+00:29.270 --> 00:31.570
+Centro Fashion, em Fortaleza. Vender pelo
+
+00:32.070 --> 00:34.470
+celular, com estoque e caixa juntos, em
+
+00:34.970 --> 00:37.810
+até oito toques. Na venda, eu toco em
+
+00:38.310 --> 00:40.870
+vendas, escolho a peça e fecho. Digito o
+
+00:41.370 --> 00:43.050
+celular da cliente, escolho o Pix e
+
+00:43.550 --> 00:46.683
+finalizo. 5 toques, o limite é 8 e
+
+00:47.183 --> 00:49.063
+quem conta é o teste automatizado no
+
+00:49.563 --> 00:53.403
+navegador. O p95 da venda caiu de 1,8
+
+00:53.903 --> 00:56.303
+segundo para 300 milissegundos. Em
+
+00:56.803 --> 01:00.383
+produção com 50 usuários, 352 dentro
+
+01:00.883 --> 01:04.923
+da meta de 500. 16 de novembro, versão 1.1
+
+01:05.423 --> 01:08.343
+no ar, 153 commits, todos no padrão
+
+01:08.843 --> 01:11.309
+conventional commits. Um balcão pequeno
+
+01:11.809 --> 01:14.189
+merece software de verdade. O repositório
+
+01:14.689 --> 01:17.069
+é público, o app está no ar e o texto-guia
+
+01:17.569 --> 01:19.109
+mostra onde está cada critério.
