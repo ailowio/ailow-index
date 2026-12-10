@@ -257,11 +257,13 @@ test("mídia: sem requisição a terceiros e sem iframe antes do toque (ADR 005)
   if (await page.locator(".fachada-youtube").count()) expect(html).not.toContain("youtube-nocookie.com/embed");
 });
 
-test("cv: coluna única na ordem do P04, foto só na tela (some no papel), e variantes recortam ao foco (D-R13)", async ({ page }) => {
+// Rodada 3 (S2a, Q10/Q12): ordem do contratante (experiência antes de competências) e a foto também no papel
+// (D-R3-S2a-05 em docs/pedro/DECISOES.md).
+test("cv: coluna única na ordem do contratante, uma foto, e variantes recortam ao foco (D-R13)", async ({ page }) => {
   await page.goto("/cv/");
-  const ordem = ["resumo", "competencias", "experiencia", "formacao"];
+  const ordem = ["resumo", "experiencia", "competencias", "formacao"];
   expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
-  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação, certificados e idiomas"]);
+  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Experiência", "Competências", "Formação, capacitações e idiomas"]);
   await expect(page.locator("article.cv table")).toHaveCount(0);
   await expect(page.locator("article.cv img")).toHaveCount(1);
   const itens = await page.locator("article.cv .cv-item").count();

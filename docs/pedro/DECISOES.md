@@ -223,6 +223,41 @@ As legendas do pitch e do filme do Projeto Final citam em fala o primeiro nome d
 
 `e2e/pedro/pedro.e2e.ts` ("stack: 18 itens (D-R11)") reprovou no CI do PR #58 porque a S2b levou a stack a 20 itens (Q21). Regra equivalente nova: um cartão por item de `content/pedro/stack.pt.json`, com piso de 10; a faixa 10–20 continua no esquema e em `test/pedro/rodada3-stack.test.ts`. Nenhuma expectativa ficou mais fraca: o número saiu de uma constante para a fonte.
 
+## Rodada 3, sessão S2a: CV (2026-12-10)
+
+Relato completo: `docs/pedro/rodada-3/sessoes/S2a.md`. Testes: `test/pedro/rodada3-cv.test.ts` e `e2e/pedro/r3-cv.e2e.ts`.
+
+### D-R3-S2a-01 — Experiência em 3 cargos, a Ailow a partir da Copel (Q11)
+
+- **Três cargos, 11 itens** (o total da R2 ficou; o teste "11 itens" não mudou): Fundador, Ailow (5: SGI, dinheiro e estoque, Pulse, firmware, Cloud); Automação e IA aplicada, Copel e Ailow (3: Agente SGI, primeiro PCP no n8n, agentes da rotina e a LINA); Sócio-gestor, Copel (3: compra, layout/mudança/elétrica, processos e quadro NR). A gestão deixou de ser rodapé: é um cargo com 3 itens e números (VPL, 110,41 m → 34,18 m, 2,46 Ω).
+- **Contexto por cargo** (texto do H3 que não é item): o do fundador diz que a Ailow nasceu de uma necessidade da Copel (fala do Pedro de 10/12, 03:00) e liga a compra, a planta única e o n8n à fundação de 29/10/2025. "Problema tirado do papel" e "take a SaaS off paper" saíram (teste no conteúdo e no dist-pedro). O Cloud case ainda diz "Tirar um produto do papel" no capítulo Problema: está fora do escopo da S2a (cases), não é a frase do CV; fica para a S9 olhar.
+- **Provas por item:** `([case](/cases/x) · ev:id · ev:id)`; a página resolve cada id pela `prova` da evidência (link "Diário #NNN"), sem repetir o mesmo link. Id inexistente derruba o build. Referência por evidência (e não pelo número do diário) para sobreviver a uma renumeração da S5 (D-R3-04).
+- Ordem de exibição (Q10): resumo → experiência → competências → formação (`ORDEM_CV`). O Markdown mantém a ordem antiga das seções (os testes da R2 leem por posição); só a página muda.
+
+### D-R3-S2a-02 — Números do topo e capacitações (Q10, Q20)
+
+- `content/pedro/cv/destaques.json`: 6 números, cada um com a evidência cuja métrica contém o número (teste com canário). `content/pedro/cv/capacitacoes.json`: 5 cursos fora do LinkedIn — IA Generativa 4.0 (Geração Tech/IEL-CE, matriculado; guiou a rodada 80,4% → 98,1%, feed #91), Fundamentos de n8n e de Engenharia de Prompts (NoCode StartUp, feed #2 e #4), formações da Promovaweb e EDIT IA PRO (acesso de aluno, segundo `harness/metodologias`). Fora: a talk do Boris Cherny (vídeo público do YouTube, não é curso).
+- `certificados.json` continua com 10 itens; ganhou `uso` (uma frase, só quando o diário diz) e `prova` (feed). Onde o diário só registra o tema (custos, times comerciais), o texto diz "Tema:".
+- MBA FGV: concluído, fev/2024–abr/2025 (nada de "em andamento").
+
+### D-R3-S2a-03 — Foto nova (Q12)
+
+- Quadro do programa Experiências Inspiradoras, da UFC (acervo `V003`, `sd_V003_entrevista-tv_experiencias-inspiradoras-ufc-…_HD_1930s.mp4`, t = 1737,5 s ≈ 28:57,5), extraído com ffmpeg numa pasta temporária, recortado 560 x 560 a partir de (465, 8) e reduzido: `public-pedro/pedro-foto/pedro-cv-480.webp` (480 x 480, 22 KB) e `pedro-cv-240.jpg` (240 x 240, 12 KB, só no papel). Câmera profissional, luz natural, olhar para a câmera; sem rosto de terceiros (a entrevistadora ficou fora do recorte), sem tela nem marca legível (ao fundo, um borrão amarelo/azul ilegível).
+- Ressalva: o catálogo da bancada pede "checar autorização de uso (TV/UFC)" antes de postar; a entrevista da UFC já é registro público no site e o Pedro pediu as entrevistas na mídia (Q31). A foto antiga (`pedro-480.webp`) fica para a home e o cartão do apex.
+- **No PDF a foto entra** (pedido do Pedro), pequena no cabeçalho, por `<picture><source media="print">` com JPEG: o Chromium embute o JPEG como está (o WebP virava bitmap de ~400 KB e o PDF ia a 473 KB). Contraponto: a R1 (P04) tirou a foto do PDF por ATS; o texto continua em coluna única e extraível (teste do extrator verde).
+
+### D-R3-S2a-04 — PDF (Q09)
+
+- Fontes do carimbo do PDF ganharam `certificados.json`, `cv/capacitacoes.json` e `cv/destaques.json` (`scripts/pedro-cv-fontes.mjs`); o gerador espera o JPEG do papel carregar antes de imprimir.
+- Papel a 9,5 pt; nas variantes, os números do topo e as frases de uso de cursos e certificados ficam só na tela. Resultado: base PT 3 páginas (99,7 KB), EN 3 (99,0 KB), variantes 2 páginas (71 a 82 KB).
+
+### D-R3-S2a-05 — Testes antigos alterados (regra equivalente nova)
+
+- `test/pedro/rodada2-paginas-a.test.ts` ("cabeçalho com foto…"): o `src` esperado passou de `pedro-480.webp` para `pedro-cv-480.webp` (Q12); `width`/`height` 480 continuam exigidos. ("as 4 seções H2 do CV, na ordem"): a ordem passou a Resumo, Experiência, Competências e o título final a "Formação, capacitações e idiomas" / "Education, training and languages" (Q10, Q20). Continuam 4 H2, 10 certificados, 11 itens e os demais.
+- `e2e/pedro/pedro.e2e.ts` ("cv: coluna única…"): mesma troca de ordem e de título; o nome do teste deixou de dizer "foto só na tela". 1 imagem, sem tabela e o recorte das variantes continuam.
+- `e2e/pedro/rodada2-paginas-a.e2e.ts` ("CV: impressão sem foto e sem tabela" → "com a foto e sem tabela"): a foto passou a ser exigida no papel (D-R3-S2a-03); a ausência de tabela continua.
+- Regras novas que cobrem o que mudou: `test/pedro/rodada3-cv.test.ts` (provas que resolvem, origem na Copel, frase largada, contagens PT/EN, números da fonte, ordem, foto e JPEG nos 6 PDFs, com canários) e `e2e/pedro/r3-cv.e2e.ts` (dist-pedro sem a frase, links de prova 200 com âncora, contagens PT=EN, foto na tela e no papel, 0 rolagem a 360 px nas 10 rotas e 2 temas).
+
 ## Rodada 3, sessão S7: mídia (2026-12-10)
 
 Relato completo: `docs/pedro/rodada-3/sessoes/S7.md`. Testes: `test/pedro/r3-midia.test.ts` e `e2e/pedro/r3-midia.e2e.ts`.

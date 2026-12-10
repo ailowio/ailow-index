@@ -4,19 +4,21 @@ import Texto from "../Texto.astro";
 import "../../styles/cv.css";
 import { alternativasDe, caminho } from "../../config/rotas";
 import { FAMILIAS, type Idioma } from "../../config/site";
-import { certificados, variantesCv } from "../../conteudo/dados";
+import { capacitacoes, certificados, destaquesCv, evidenciaPorId, variantesCv } from "../../conteudo/dados";
+import { ORDEM_CV } from "../../conteudo/esquemas";
 import { ROTULOS } from "../../conteudo/rotulos";
 import { ROTULOS_CV_STACK } from "../../conteudo/rotulos-cv-stack";
 import { UI } from "../../conteudo/ui";
 import Base from "../../layouts/Base.astro";
-import { lerCase, lerCv, lerCvMarkdown } from "../../lib/colecoes";
+import { entradasVisiveis, lerCase, lerCv, lerCvMarkdown } from "../../lib/colecoes";
 import { formatarMesAno, lerCvEstrutura, recortarParaVariante } from "../../lib/cv-estrutura";
 import { pdfDoCv } from "../../lib/cv-pdf";
 
-// HTML do CV (P01, P04): cabeçalho com foto, contato e PDF; resumo; competências em grupos; experiência em problema → o que
-// fiz → resultado; certificados; formação e idiomas. `familia` escolhe a variante (/cv/[familia]): mesmos fatos, recortados
-// ao foco da família (D-R13: o PDF da variante cabe em 2 páginas). A W8 gera o PDF desta rota (`article.cv`; no papel a foto,
-// os chips e os cartões viram texto corrido em coluna única, sem imagem nem tabela).
+// HTML do CV (P01, P04; rodada 3: Q09 a Q12, Q20): cabeçalho com foto, contato e PDF; quem sou e o que procuro, com os
+// números em destaque; experiência em problema → o que fiz → resultado, com contexto por cargo e provas por item;
+// competências em grupos; formação, cursos, certificados, mídia e idiomas. `familia` escolhe a variante
+// (/cv/[familia]): mesmos fatos, recortados ao foco da família (D-R13: o PDF da variante cabe em 2 páginas).
+// A W8 gera o PDF desta rota (`article.cv`), em coluna única.
 interface Props {
   idioma: Idioma;
   familia?: (typeof FAMILIAS)[number];
@@ -25,6 +27,7 @@ const { idioma, familia } = Astro.props;
 const r = ROTULOS[idioma];
 const rc = ROTULOS_CV_STACK[idioma];
 const { dados } = await lerCv(idioma);
+const visiveis = await entradasVisiveis();
 const base = lerCvEstrutura(await lerCvMarkdown(idioma), idioma);
 const bruta = familia ? Object.values(variantesCv).find((v) => v.familia === familia) : undefined;
 if (familia && !bruta) throw new Error(`sem variante de CV para a família ${familia}`);
@@ -33,17 +36,40 @@ const destaques = bruta
   ? await Promise.all(bruta.cases_destaque.map(async (slug) => ({ href: caminho(idioma, `cases/${slug}`), titulo: (await lerCase(slug, idioma)).dados.titulo })))
   : undefined;
 const resumo = bruta ? [idioma === "en" ? bruta.resumo_en : bruta.resumo] : base.resumo;
+/** `prova` de uma evidência citada pelo conteúdo do CV; id que não existe derruba o build (nunca link inventado). */
+const provaDe = (id: string): string => {
+  const e = evidenciaPorId.get(id);
+  if (!e) throw new Error(`CV cita evidência inexistente: ${id}`);
+  return e.prova;
+};
+// Duas evidências podem ter a mesma prova (ex.: o layout e a elétrica estão na entrada #107): o link aparece uma vez.
+const experiencia = estrutura.experiencia.map((c) => ({ ...c, provas: c.itens.map((it) => [...new Set((it.provas ?? []).map(provaDe))]) }));
+const numeros = destaquesCv.itens.map((n) => ({ numero: n.numero[idioma], texto: n.texto[idioma], prova: provaDe(n.evidencia) }));
 const ids = bruta ? new Set(bruta.certificados) : undefined;
 const cartoes = certificados.itens
   .filter((c) => !ids || ids.has(c.id))
   .sort((a, b) => b.emissao.localeCompare(a.emissao) || a.id.localeCompare(b.id))
-  .map((c) => ({ nome: c.nome[idioma], emissor: c.emissor, mesAno: formatarMesAno(c.emissao, idioma) }));
+  .map((c) => ({
+    nome: c.nome[idioma],
+    emissor: c.emissor,
+    mesAno: formatarMesAno(c.emissao, idioma),
+    uso: c.uso?.[idioma],
+    prova: c.prova,
+  }));
+const cursos = capacitacoes.itens.map((c) => ({
+  nome: c.nome[idioma],
+  instituicao: c.instituicao,
+  quando: c.quando[idioma],
+  situacao: c.situacao[idioma],
+  uso: c.uso?.[idioma],
+  prova: c.prova,
+}));
 const pdf = pdfDoCv(idioma, familia);
 const titulo = familia ? `CV: ${r.familia[familia]}` : "CV";
 const rotaCv = familia ? `cv/${familia}` : "cv";
 const versoes = [{ rotulo: r.cvBase, href: caminho(idioma, "cv") }, ...FAMILIAS.map((f) => ({ rotulo: r.familia[f], href: caminho(idioma, `cv/${f}`) }))];
 const aqui = caminho(idioma, rotaCv);
-const ordem = bruta ? bruta.ordem_secoes : (["resumo", "competencias", "experiencia", "formacao"] as const);
+const ordem = bruta ? bruta.ordem_secoes : ORDEM_CV;
 const titulos = { resumo: rc.resumo, competencias: rc.competencias, experiencia: rc.experiencia, formacao: rc.secaoFinal };
 ---
 
@@ -58,7 +84,11 @@ const titulos = { resumo: rc.resumo, competencias: rc.competencias, experiencia:
   </nav>
   <article class="cv" data-cv={familia ?? "base"}>
     <header class="cv-topo">
-      <img class="cv-foto" src="/pedro-foto/pedro-480.webp" width="480" height="480" alt={rc.fotoAlt} decoding="async" />
+      <picture class="cv-foto-moldura">
+        {/* No papel (PDF), um JPEG de 240 px: o Chromium embute o JPEG como está; o WebP viraria bitmap de ~400 KB. */}
+        <source media="print" srcset="/pedro-foto/pedro-cv-240.jpg" type="image/jpeg" width="240" height="240" />
+        <img class="cv-foto" src="/pedro-foto/pedro-cv-480.webp" width="480" height="480" alt={rc.fotoAltCv} decoding="async" />
+      </picture>
       <div class="cv-identidade">
         <h1>{dados.nome}</h1>
         <p class="cv-headline"><Texto texto={dados.headline} /></p>
@@ -80,16 +110,19 @@ const titulos = { resumo: rc.resumo, competencias: rc.competencias, experiencia:
       idioma={idioma}
       ordem={ordem}
       resumo={resumo}
+      numeros={numeros}
       destaques={destaques}
       rotuloDestaques={r.cvDestaques}
       competencias={estrutura.competencias}
-      experiencia={estrutura.experiencia}
+      experiencia={experiencia}
       certificados={cartoes}
       provaCertificados={certificados.prova}
       formacao={estrutura.formacao}
+      capacitacoes={cursos}
       midia={estrutura.midia}
       idiomas={estrutura.idiomas}
       titulos={titulos}
+      visiveis={visiveis}
     />
   </article>
 </Base>

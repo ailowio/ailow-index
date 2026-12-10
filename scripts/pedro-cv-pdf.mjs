@@ -45,6 +45,8 @@ try {
     await pagina.goto(`${base}${p.rota}`, { waitUntil: "load" });
     await pagina.evaluate(() => document.fonts.ready);
     await pagina.emulateMedia({ media: "print" });
+    // Rodada 3 (Q12): a foto do papel é o JPEG do <source media="print">; espera ele carregar antes de imprimir.
+    await pagina.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0) && /\.jpg$/.test(document.querySelector("img.cv-foto")?.currentSrc ?? ""), null, { timeout: 10_000 });
     // preferCSSPageSize: o @page do pedro.css manda (A4, margem 14 mm).
     await pagina.pdf({ path: join(raiz, p.arquivo), format: "A4", printBackground: false, preferCSSPageSize: true });
     const bytes = readFileSync(join(raiz, p.arquivo));

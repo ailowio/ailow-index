@@ -34,10 +34,12 @@ test("CV: foto com width/height e sem deslocamento, 10 certificados visíveis co
   await expect(page.locator('.cv-prova a[href$="/details/certifications/"]')).toBeVisible();
 });
 
-test("CV: impressão sem foto e sem tabela", async ({ page }) => {
+// Rodada 3 (S2a, Q12): o Pedro pediu a foto no CV, página e PDF; no papel ela entra pequena, sem tabela
+// (D-R3-S2a-05 em docs/pedro/DECISOES.md).
+test("CV: impressão com a foto e sem tabela", async ({ page }) => {
   await page.goto("/cv/", { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator("img.cv-foto")).toBeHidden();
+  await expect(page.locator("img.cv-foto")).toBeVisible();
   await expect(page.locator("article.cv table")).toHaveCount(0);
 });
 

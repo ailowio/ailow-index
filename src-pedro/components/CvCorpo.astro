@@ -4,48 +4,100 @@ import { ROTULOS_CV_STACK } from "../conteudo/rotulos-cv-stack";
 import type { Idioma } from "../config/site";
 import type { Cargo, GrupoCompetencias } from "../lib/cv-estrutura";
 import { destacarNumero } from "../lib/cv-estrutura";
+import LinkProva from "./LinkProva.astro";
 import Texto from "./Texto.astro";
 
-// Corpo do CV (P01, P04, P02, T10): seções na ordem da variante. Experiência = linha do tempo curta por cargo, cada item
-// em 3 passos (problema → o que fiz → resultado, com o número em destaque); competências em grupos de chips; certificados
-// em cartões. Em tela é desenho; no PDF (W8) o CSS de impressão achata tudo em coluna única, sem foto nem tabela.
+// Corpo do CV (P01, P04, P02, T10; rodada 3: Q10, Q11, Q20). Ordem de leitura do contratante: quem sou e números →
+// experiência → competências → formação, capacitações, certificados e idiomas. Experiência = cargo com contexto e itens
+// em 3 passos (problema → o que fiz → resultado, número em destaque) e as provas de cada item. No PDF (W8) o CSS de
+// impressão achata tudo em coluna única, sem chip, cartão nem tabela.
 interface Cartao {
   nome: string;
   emissor: string;
   mesAno: string;
+  uso?: string;
+  /** `prova` da evidência que sustenta o `uso` (feed:#NNN, https://…). */
+  prova?: string;
 }
+interface Curso {
+  nome: string;
+  instituicao: string;
+  quando: string;
+  situacao: string;
+  uso?: string;
+  prova?: string;
+}
+interface Numero {
+  numero: string;
+  texto: string;
+  prova: string;
+}
+/** Cargo com as provas de cada item já resolvidas para a `prova` da evidência (mesma ordem dos itens). */
+type CargoComProvas = Cargo & { provas: string[][] };
 interface Props {
   idioma: Idioma;
   ordem: readonly (typeof SECOES_CV)[number][];
   resumo: string[];
+  /** Os números do topo (rodada 3, Q10). */
+  numeros: Numero[];
   /** Só nas variantes: os cases em destaque, na linha abaixo do resumo. */
   destaques?: { href: string; titulo: string }[];
   rotuloDestaques: string;
   competencias: GrupoCompetencias[];
-  experiencia: Cargo[];
+  experiencia: CargoComProvas[];
   certificados: Cartao[];
   provaCertificados: string;
   formacao: string[];
+  capacitacoes: Curso[];
   midia: string[];
   idiomas: string[];
   titulos: { resumo: string; competencias: string; experiencia: string; formacao: string };
+  /** Entradas do diário visíveis no subdomínio (a prova do feed só vira link se estiver lá). */
+  visiveis: ReadonlySet<number>;
 }
-const { idioma, ordem, resumo, destaques, rotuloDestaques, competencias, experiencia, certificados, provaCertificados, formacao, midia, idiomas, titulos } = Astro.props;
+const {
+  idioma,
+  ordem,
+  resumo,
+  numeros,
+  destaques,
+  rotuloDestaques,
+  competencias,
+  experiencia,
+  certificados,
+  provaCertificados,
+  formacao,
+  capacitacoes,
+  midia,
+  idiomas,
+  titulos,
+  visiveis,
+} = Astro.props;
 const r = ROTULOS_CV_STACK[idioma];
 const passos = [
   { chave: "problema", rotulo: r.problema },
   { chave: "fiz", rotulo: r.fiz },
   { chave: "resultado", rotulo: r.resultado },
 ] as const;
+/**
+ * O conteúdo escreve cada passo em minúscula (ele segue o rótulo, "Problema: a Copel…"); na página o passo é um bloco
+ * próprio e abre com maiúscula. Só palavra: "p95", "v1.0.0" e números ficam como estão.
+ */
+const maiuscula = (t: string) => (/^[a-zà-ÿ](?![\d.])/.test(t) ? `${t.charAt(0).toUpperCase()}${t.slice(1)}` : t);
+/** "Fundador, Ailow, out/2025–atual" → cargo e período (o período é o último trecho depois da vírgula). */
+const partesCargo = (titulo: string) => {
+  const i = titulo.lastIndexOf(", ");
+  return i > 0 ? { nome: titulo.slice(0, i), periodo: titulo.slice(i + 2) } : { nome: titulo, periodo: "" };
+};
 ---
 
 {ordem.map((chave) => {
   if (chave === "resumo")
     return (
-      <section class="cv-secao" data-secao="resumo" aria-labelledby="cv-h-resumo">
+      <section class="cv-secao cv-secao-resumo" data-secao="resumo" aria-labelledby="cv-h-resumo">
         <h2 id="cv-h-resumo">{titulos.resumo}</h2>
-        <div class="corpo">
-          {resumo.flatMap((p) => p.split("\n")).map((l) => <p><Texto texto={l} /></p>)}
+        <div class="corpo cv-resumo">
+          {resumo.flatMap((p) => p.split("\n")).map((l, i) => <p class={i === 0 ? "cv-lide" : undefined}><Texto texto={l} /></p>)}
           {destaques && destaques.length > 0 && (
             <p class="cv-destaques">
               <strong>{rotuloDestaques}:</strong>{" "}
@@ -55,6 +107,20 @@ const passos = [
             </p>
           )}
         </div>
+        {numeros.length > 0 && (
+          <div class="cv-numeros-bloco">
+            <h3 class="cv-sub">{r.numeros}</h3>
+            <ul class="cv-numeros">
+              {numeros.map((n) => (
+                <li class="cv-numero-cartao">
+                  <p class="cv-numero-valor">{n.numero}</p>
+                  <p class="cv-numero-texto">{n.texto}</p>
+                  <p class="cv-numero-prova"><LinkProva prova={n.prova} idioma={idioma} visiveis={visiveis} /></p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     );
   if (chave === "competencias")
@@ -77,67 +143,99 @@ const passos = [
     return (
       <section class="cv-secao" data-secao="experiencia" aria-labelledby="cv-h-experiencia">
         <h2 id="cv-h-experiencia">{titulos.experiencia}</h2>
-        {experiencia.map((c) => (
-          <div class="cv-cargo">
-            <h3>{c.titulo}</h3>
-            <ol class="cv-linha">
-              {c.itens.map((it) => {
-                const num = destacarNumero(it.resultado);
-                return (
-                  <li class="cv-item">
-                    {passos.map((p) => (
-                      <div class={`cv-passo cv-passo-${p.chave}`}>
-                        <p class="cv-rotulo">{p.rotulo}</p>
-                        <p>
-                          {p.chave === "resultado" && num ? (
-                            <>{num.antes}<strong class="cv-numero">{num.numero}</strong>{num.depois}</>
-                          ) : (
-                            it[p.chave]
-                          )}
+        {experiencia.map((c) => {
+          const { nome, periodo } = partesCargo(c.titulo);
+          return (
+            <div class="cv-cargo">
+              <h3 class="cv-cargo-titulo">
+                <span class="cv-cargo-nome">{nome}</span>
+                {periodo && <span class="cv-cargo-periodo">{periodo}</span>}
+              </h3>
+              {c.contexto && <p class="cv-cargo-contexto">{c.contexto}</p>}
+              <ol class="cv-linha">
+                {c.itens.map((it, n) => {
+                  const num = destacarNumero(it.resultado);
+                  const provas = c.provas[n] ?? [];
+                  return (
+                    <li class="cv-item">
+                      {passos.map((p) => (
+                        <div class={`cv-passo cv-passo-${p.chave}`}>
+                          <p class="cv-rotulo">{p.rotulo}</p>
+                          <p class="cv-texto">
+                            {p.chave === "resultado" && num ? (
+                              <>{maiuscula(num.antes)}<strong class="cv-numero">{num.numero}</strong>{num.depois}</>
+                            ) : (
+                              maiuscula(it[p.chave])
+                            )}
+                          </p>
+                        </div>
+                      ))}
+                      {it.caso && (
+                        <p class="cv-case">
+                          <a href={it.caso.href}>{r.verCase}</a>
+                          {provas.map((pr) => (
+                            <>{" "}<LinkProva prova={pr} idioma={idioma} visiveis={visiveis} /></>
+                          ))}
                         </p>
-                      </div>
-                    ))}
-                    {it.caso && <p class="cv-case"><a href={it.caso.href}>{r.verCase}</a></p>}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        ))}
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          );
+        })}
       </section>
     );
   return (
     <section class="cv-secao" data-secao="formacao" aria-labelledby="cv-h-formacao">
       <h2 id="cv-h-formacao">{titulos.formacao}</h2>
       <div class="cv-bloco">
-        <h3>{r.certificados}</h3>
-        <ul class="cv-certificados">
+        <h3 class="cv-sub">{r.formacao}</h3>
+        <ul class="cv-cartoes cv-formacao">
+          {formacao.map((f) => <li class="cv-formacao-item">{f}</li>)}
+        </ul>
+      </div>
+      {capacitacoes.length > 0 && (
+        <div class="cv-bloco">
+          <h3 class="cv-sub">{r.capacitacoes}</h3>
+          <ul class="cv-cartoes">
+            {capacitacoes.map((c) => (
+              <li class="cv-curso">
+                <p class="cv-cert-nome">{c.nome}</p>
+                <p class="cv-cert-emissor">{c.instituicao} · <span class="cv-cert-data">{c.quando}</span> · {c.situacao}</p>
+                {c.uso && <p class="cv-cert-uso">{c.uso}</p>}
+                {c.prova && <p class="cv-cert-prova"><LinkProva prova={c.prova} idioma={idioma} visiveis={visiveis} /></p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div class="cv-bloco">
+        <h3 class="cv-sub">{r.certificados}</h3>
+        <ul class="cv-certificados cv-cartoes">
           {certificados.map((c) => (
             <li class="cv-certificado">
               <p class="cv-cert-nome">{c.nome}</p>
               <p class="cv-cert-emissor">{c.emissor}</p>
               <p class="cv-cert-data">{c.mesAno}</p>
+              {c.uso && <p class="cv-cert-uso">{c.uso}</p>}
+              {c.prova && <p class="cv-cert-prova"><LinkProva prova={c.prova} idioma={idioma} visiveis={visiveis} /></p>}
             </li>
           ))}
         </ul>
         <p class="cv-prova"><a href={provaCertificados} rel="noopener">{r.verCertificados}</a></p>
       </div>
-      <div class="cv-bloco">
-        <h3>{r.formacao}</h3>
-        <ul class="cv-lista">
-          {formacao.map((f) => <li>{f}</li>)}
-        </ul>
-      </div>
       {midia.length > 0 && (
         <div class="cv-bloco">
-          <h3>{r.midia}</h3>
+          <h3 class="cv-sub">{r.midia}</h3>
           <ul class="cv-lista">
             {midia.map((m) => <li>{m}</li>)}
           </ul>
         </div>
       )}
       <div class="cv-bloco">
-        <h3>{r.idiomas}</h3>
+        <h3 class="cv-sub">{r.idiomas}</h3>
         <ul class="cv-lista">
           {idiomas.map((i) => <li>{i}</li>)}
         </ul>
