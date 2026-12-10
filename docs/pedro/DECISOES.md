@@ -214,3 +214,11 @@ Relato completo: `docs/pedro/rodada-3/sessoes/S3.md`. Testes: `test/pedro/r3-cas
 - **Frase (Q07):** "da ideia à produção na indústria e no comércio" / "in industry and commerce" na headline e no "Como trabalho"; alinhada também na headline e no resumo do CV (o teste da R2 exige a mesma headline na home e no CV). O "varejo de moda íntima" do campo `cliente` do case do Cloud descreve a loja, não é a frase; ficou.
 - **Formação (Q08):** campo novo `formacao` no esquema da home (3 itens), mais a contagem de certificados lida de `certificados.json`. Fatos só do CV: Administração (UFC, 2021), MBA em Gestão Empresarial (FGV, fev/2024–abr/2025), Formação FullCycle (Geração Tech, nov/2026). **Divergência com o pedido:** o prompt fala em "MBA em andamento", mas a fonte (CV e LinkedIn) diz que o MBA foi concluído em abr/2025; a home diz "(FGV, 2025)". Nenhum outro MBA consta nas fontes.
 - **Home revista (Q35):** "Como trabalho" reescrito com os fatos dos cases de 10/12: gestão (compra com VPL > 0, layout que levou o gorgurão de 110,41 m para 34,18 m, relatório de processos que originou o SGI) e n8n (VPS em 17/02/2025, primeira API, primeiro PCP no Asana, Agente SGI de 80,4% para 98,1%), com link para os dois cases e a LINA entre as falhas. Prova do Pulse: de "p95" para "27 máquinas com sensor em 01/12/2026" (`pulse-piloto-novo-fabrica`, feed #81), mais concreta para quem contrata; o p95 foi para o texto. "Por onde começar", LinkedIn e e-mail intocados (Q13).
+
+### D-R3-07 — Legendas fiéis ao áudio (orquestrador, 2026-12-10)
+
+As legendas do pitch e do filme do Projeto Final citam em fala o primeiro nome do dono da loja piloto ("meu primeiro cliente"). Ficam fiéis ao áudio: a peça já foi publicada pelo Pedro no LinkedIn, a Marcant é nome público no site e é só o primeiro nome. Revisão do Pedro pedida no PR.
+
+### D-R3-08 — E2E da stack conta pelos dados (orquestrador, 2026-12-10)
+
+`e2e/pedro/pedro.e2e.ts` ("stack: 18 itens (D-R11)") reprovou no CI do PR #58 porque a S2b levou a stack a 20 itens (Q21). Regra equivalente nova: um cartão por item de `content/pedro/stack.pt.json`, com piso de 10; a faixa 10–20 continua no esquema e em `test/pedro/rodada3-stack.test.ts`. Nenhuma expectativa ficou mais fraca: o número saiu de uma constante para a fonte.

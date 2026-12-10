@@ -226,9 +226,13 @@ test("para: cada família lista requisitos com cobertura, os cases e o plano do 
   }
 });
 
-test("stack: 18 itens (D-R11) em cartões com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
+// Rodada 3 (D-R3-08): a contagem fixa (18, D-R11) virou "um cartão por item de content/pedro/stack.pt.json"; a
+// faixa 10–20 continua travada no Vitest (test/pedro/rodada3-stack.test.ts e o esquema).
+test("stack: um cartão por item da stack, com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
   await page.goto("/stack/");
-  await expect(page.locator(".stack-cartao")).toHaveCount(18);
+  const itens = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "content", "pedro", "stack.pt.json"), "utf8")) as unknown[]).length;
+  expect(itens).toBeGreaterThanOrEqual(10);
+  await expect(page.locator(".stack-cartao")).toHaveCount(itens);
   await expect(page.locator(".stack-cartao a[href^='/diario#pr-']").first()).toBeVisible();
   await page.goto("/stack/todas/");
   const total = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "src", "data", "ferramentas.json"), "utf8")) as unknown[]).length;
