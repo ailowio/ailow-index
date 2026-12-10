@@ -135,12 +135,17 @@ for (const [rota, idioma] of ROTAS) {
       await expect(p.locator(".peca-meta time")).toHaveCount(2);
       await expect(p.locator(".peca-formato")).toHaveText(/^(16:9|9:16)$/);
     }
-    // Selo: o filme do Projeto Final e os curtos com selo_ia na bancada; as entrevistas, não.
+    // Selo: o filme do Projeto Final, os episódios P1 a P3 (voz gerada; D-R3-S9-04) e os curtos com selo_ia na
+    // bancada; as entrevistas de TV, a A03 e os teasers (só fala real), não.
     await expect(page.locator('[data-peca="ailow-projeto-final-master"] .selo-ia')).toHaveCount(1);
     await expect(page.locator('[data-peca="pitch-ailow-cloud"] .selo-ia')).toHaveCount(1);
+    for (const p of ["entrevista-p1-improvisar-sob-pressao", "entrevista-p2-teoria-na-pratica", "entrevista-p3-da-dor-ao-sistema"]) {
+      await expect(page.locator(`[data-peca="${p}"] .selo-ia`), p).toHaveCount(1);
+    }
     await expect(page.locator('[data-peca="tv-ufc-experiencias-inspiradoras"] .selo-ia')).toHaveCount(0);
+    await expect(page.locator('[data-peca="a03-apresentacao"] .selo-ia')).toHaveCount(0);
     await expect(page.locator('[data-peca="teaser-p1-improvisar-sob-pressao"] .selo-ia')).toHaveCount(0);
-    await expect(page.locator(".selo-ia")).toHaveCount(10);
+    await expect(page.locator(".selo-ia")).toHaveCount(13);
   });
 
   test(`${rota}: sumário com 7 âncoras válidas e contagem certa; toda âncora da página existe`, async ({ page }) => {

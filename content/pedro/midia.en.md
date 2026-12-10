@@ -97,15 +97,15 @@ longas:
   - peca: "entrevista-p1-improvisar-sob-pressao"
     titulo: "P1 · Improvising under pressure"
     categoria: "serie-entrevistas"
-    selo_ia: false
+    selo_ia: true
   - peca: "entrevista-p2-teoria-na-pratica"
     titulo: "P2 · Theory in practice"
     categoria: "serie-entrevistas"
-    selo_ia: false
+    selo_ia: true
   - peca: "entrevista-p3-da-dor-ao-sistema"
     titulo: "P3 · From pain point to system"
     categoria: "serie-entrevistas"
-    selo_ia: false
+    selo_ia: true
   - peca: "ailow-projeto-final-master"
     titulo: "Ailow Cloud: the final project film"
     categoria: "ailow-cloud"

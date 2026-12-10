@@ -159,11 +159,24 @@ describe("/midia: cada peça com formato, legenda, selo e arquivos certos", () =
       }
     });
 
-    it(`${idioma}: selo de IA igual ao do pacote (curtos: site.json; longas: o filme do Projeto Final, como na bancada)`, () => {
+    it(`${idioma}: selo de IA igual ao do pacote (curtos: site.json; longas: o filme do Projeto Final e os episódios P1 a P3)`, () => {
       for (const v of videos) {
         if (v.hospedagem === "curta") expect(v.selo_ia, v.slug).toBe(curtas.get(v.slug)?.selo_ia);
       }
-      expect(videos.filter((v) => v.hospedagem === "longa" && v.selo_ia).map((v) => v.slug)).toEqual(["ailow-projeto-final-master"]);
+      // S9 (D-R3-S9-04): o `site.json` dos episódios diz false, mas o pacote de publicação da própria série
+      // (PUBLICAR.md: "VO ElevenLabs em todos; clone HeyGen no P1 e P3") confirma voz gerada nos 3. A03, TVs e
+      // teasers (só fala real, conferido na transcrição de cada teaser) continuam sem selo.
+      expect(
+        videos
+          .filter((v) => v.hospedagem === "longa" && v.selo_ia)
+          .map((v) => v.slug)
+          .sort(),
+      ).toEqual([
+        "ailow-projeto-final-master",
+        "entrevista-p1-improvisar-sob-pressao",
+        "entrevista-p2-teoria-na-pratica",
+        "entrevista-p3-da-dor-ao-sistema",
+      ]);
     });
   }
 });
