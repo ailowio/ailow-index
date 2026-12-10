@@ -107,8 +107,12 @@
  * fluxo inteiro, também quando a altura é que limita. O zoom grava largura e altura em px no `style` e sai deste
  * estado; "Ajustar à tela" apaga o `style` e volta. Sem JavaScript o fluxo também abre inteiro.
  */
+/* S9 (D-R3-S9-06): nunca acima de 1:1. Um fluxo pequeno (Transcritor, 888 px) ficava ~1,4x em 1280 px; o teto é a
+   largura nativa (a variável vem no `style` do quadro, não do svg, que precisa ficar sem `style` neste estado). */
 .explorador svg.canvas:not([style]) {
   inline-size: 100%;
+  max-inline-size: var(--canvas-largura, none);
+  margin-inline: auto;
   block-size: auto;
   min-block-size: min(12rem, var(--tela-max) - 2 * var(--traco-fino));
   max-block-size: calc(var(--tela-max) - 2 * var(--traco-fino));

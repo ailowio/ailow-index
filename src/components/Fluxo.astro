@@ -75,7 +75,7 @@ const script = `(function(){document.querySelectorAll("[data-explorador]:not([da
 ---
 
 <div class="explorador" data-explorador>
-  <div class="tela" tabindex="0" aria-label={T.tela}>
+  <div class="tela" tabindex="0" aria-label={T.tela} style={`--canvas-largura:${caixa.largura}px`}>
     <svg
       class="canvas"
       width={caixa.largura}
