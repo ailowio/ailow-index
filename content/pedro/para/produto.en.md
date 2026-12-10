@@ -3,7 +3,7 @@ familia: "produto"
 titulo: "ERP and back-office Product Manager"
 por_que_eu:
   - "ERP knowledge from the inside: in-house NF-e (more than 20 Edge Functions, Aug 2026), finance v2, C6 statement reconciliation and inventory with a single-entry ledger (10 database functions checked)."
-  - "Discovery and evolution in rounds with a real customer: Oct 26–29, 2026 at the Cloud pilot store (about 111 minutes of conversation) and 48 items delivered in v1.11.0 to v1.13.0 from audio requests."
+  - "Discovery and evolution in rounds with a real customer: Oct 26–29, 2026 at the Cloud pilot store (about 111 minutes of conversation) and 48 items delivered in v1.11.0 to v1.13.0 from audio requests, and the permanent deployment at the store on Dec 9, 2026."
   - "A bridge between operations and the technology team: managing partner of the factory since 2015 and the one who writes, measures and decides what goes into the system, with decisions recorded in ADRs."
 requisitos:
   - requisito: "ERP and back-office knowledge: finance, tax, inventory, production (derived from the family; not confirmed in a job description)"

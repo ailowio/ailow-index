@@ -1,50 +1,74 @@
 [
   {
-    "nome": "TypeScript e Node.js (Fastify)",
+    "nome": "TypeScript, Node.js e Fastify (Zod, OpenAPI 3.1)",
     "nivel": "producao",
     "evidencia": "cloud-api-fastify-rls-ci-seguranca",
     "grupo": "Back-end e dados",
-    "como_uso": "API do Ailow Cloud em Fastify, com contrato OpenAPI 3.1 e validação com Zod.",
-    "problema": "Isolar os dados de cada loja e manter o contrato testado: RLS no banco e testes de contrato no CI de 10/11/2026."
+    "como_uso": "API do Ailow Cloud em Fastify 5 com Zod 4: o contrato OpenAPI 3.1 sai do código, é conferido com Spectral e testado com Schemathesis no CI. O Pulse segue o mesmo padrão.",
+    "problema": "Isolar os dados de cada loja e manter o contrato testado: RLS no banco e testes de contrato no CI de 10/11/2026; o CI reprova se o contrato gerado não estiver em dia."
   },
   {
-    "nome": "Postgres com RLS",
+    "nome": "Postgres (PostgreSQL) com RLS",
     "nivel": "producao",
     "evidencia": "pulse-v1-0-0",
     "grupo": "Back-end e dados",
-    "como_uso": "Banco multiempresa do Pulse e do Cloud, com RLS forçada por empresa; no SGI, as regras de estoque ficam em funções do banco.",
+    "como_uso": "Banco multiempresa do Pulse e do Cloud, com RLS forçada por empresa; no Pulse a camada bruta é particionada por mês e o tempo real chega ao navegador por SSE, alimentado por LISTEN/NOTIFY; no SGI, as regras de estoque ficam em funções do banco.",
     "problema": "Guardar dados de mais de uma empresa no mesmo banco sem vazamento entre elas: Pulse v1.0.0 cerca de 15 horas depois do primeiro commit."
   },
   {
     "nome": "Supabase e Edge Functions (Deno)",
     "nivel": "producao",
-    "evidencia": "sgi-nfe-brasil-nfe",
+    "evidencia": "sgi-repositorio-v2-630",
     "grupo": "Back-end e dados",
-    "como_uso": "Tudo o que o SGI conversa com o mundo de fora: Brasil NFe, Asaas, Base ERP e a API do banco.",
-    "problema": "Emitir NF-e dentro do ERP, e não em ferramenta separada: mais de 20 Edge Functions de integração, escritas em agosto de 2026."
+    "como_uso": "Tudo o que o SGI conversa com o mundo de fora passa por Edge Functions em Deno: Brasil NFe, Asaas, extrato do C6, Chatwoot e o Agente SGI. O repositório tem 99 funções, mais de 600 migrações SQL e uma checagem de tipos própria das funções no CI.",
+    "problema": "Emitir NF-e dentro do ERP, e não em ferramenta separada: mais de 20 Edge Functions de NF-e escritas em agosto de 2026; o repositório de 27/11/2026 tem 22 com esse prefixo."
   },
   {
-    "nome": "OpenAPI, Spectral e Schemathesis",
+    "nome": "React e TypeScript com Vite",
     "nivel": "producao",
-    "evidencia": "cloud-testes-k6-e2e-slo",
-    "grupo": "Back-end e dados",
-    "como_uso": "O contrato OpenAPI 3.1 é a fonte; Spectral e Schemathesis conferem a API contra ele no CI.",
-    "problema": "Pegar no CI a divergência entre a API e o contrato, antes do deploy; alertas de SLO cobrem o que passa (12/11/2026)."
+    "evidencia": "cloud-front-react-mantine-pwa",
+    "grupo": "Front-end",
+    "como_uso": "Telas do Ailow Cloud e do Ailow Pulse em React 19 e TypeScript, empacotadas com Vite 8, com React Router 8 e testes em Vitest. O SGI segue em React 18 com Vite 5 e TanStack Query.",
+    "problema": "Fazer um app de venda funcionar no celular de quem não é da tecnologia: o Cloud teve uma rodada de 48 melhorias em 4 versões (02/12/2026), pensada para a tela de 360 px, o teclado e o dedo."
   },
   {
-    "nome": "React e Ant Design",
+    "nome": "Ant Design e Mantine (sistemas de design)",
     "nivel": "producao",
     "evidencia": "sgi-modulos-v2-antd",
     "grupo": "Front-end",
-    "como_uso": "Telas do SGI v2, módulo a módulo, em Ant Design; o front do Ailow Cloud é em Mantine.",
+    "como_uso": "Ant Design 6 com ProComponents nos módulos v2 do SGI, com modo tablet; Mantine 9 com mantine-datatable no Cloud e no Pulse.",
     "problema": "Migrar um ERP em uso, um módulo por vez: dez módulos na v2, sete deles entre 9 e 20/10/2026."
   },
   {
-    "nome": "MQTT (Mosquitto)",
+    "nome": "Tailwind CSS, Radix e shadcn/ui",
+    "nivel": "producao",
+    "evidencia": "sgi-repositorio-v2-630",
+    "grupo": "Front-end",
+    "como_uso": "Os módulos do SGI que ainda não migraram usam Tailwind e componentes Radix no estilo shadcn/ui; o site da JAC Planos de Saúde usa Tailwind 4, e o da banda Outline, Tailwind 3 com Framer Motion nas animações.",
+    "problema": "Conviver com dois sistemas de design no mesmo ERP durante a migração: o Ant Design fica isolado nos módulos v2, e a v1 dos 4 módulos do modo tablet não teve nenhuma alteração."
+  },
+  {
+    "nome": "Next.js, Astro e sites entregues (JAC e Outline)",
+    "nivel": "producao",
+    "evidencia": "site-jac-planos-saude",
+    "grupo": "Front-end",
+    "como_uso": "Next.js 15 com App Router, Sanity como CMS, Supabase e Sentry no site de captação da JAC Planos de Saúde; React com Vite no site da banda Outline; Astro 7 estático, com Biome, Vitest, Playwright, axe e Lighthouse CI, neste site e no da Ailow.",
+    "problema": "Entregar site que carrega rápido e que se mede: no da JAC há um diagnóstico de LCP e CLS escrito no repositório, e neste o CI reprova com desempenho abaixo de 0,90 no celular (feed #88)."
+  },
+  {
+    "nome": "PWA, service worker e leitor de QR pela câmera",
+    "nivel": "producao",
+    "evidencia": "cloud-leitor-qr-iphone-zxing",
+    "grupo": "Front-end",
+    "como_uso": "Manifesto standalone e service worker só de casca no Cloud e no Pulse (nada da API entra no cache); leitor de QR da venda, com ZXing em WebAssembly quando o Safari do iPhone não tem o leitor nativo (v1.14.0, 09/12/2026).",
+    "problema": "Vender no iPhone da loja piloto: o Safari não entrega o leitor nativo e a venda caía na busca manual; o ZXing de cerca de 946 kB sai do próprio domínio e, depois da 1ª vez, fica em cache, e os 4 fluxos críticos rodam também no WebKit."
+  },
+  {
+    "nome": "MQTT (Mosquitto e mqtt.js)",
     "nivel": "producao",
     "evidencia": "pulse-v1-0-0",
     "grupo": "IoT e firmware",
-    "como_uso": "Broker em servidor próprio; um coletor em Python grava as mensagens no Postgres.",
+    "como_uso": "Broker Mosquitto em servidor próprio; no Pulse novo, o conector em TypeScript (mqtt.js) só insere no banco e guarda um spool em disco se o banco cair.",
     "problema": "Levar a contagem do sensor até o banco com a rede da fábrica caindo: o buffer em flash do gateway cobre cerca de 4 dias sem rede (v1.8)."
   },
   {
@@ -60,56 +84,40 @@
     "nivel": "com-apoio",
     "evidencia": "pulse-coletor-mqtt-postgres",
     "grupo": "IoT e firmware",
-    "como_uso": "Coletor que lê o broker MQTT e grava no Postgres, em dois containers.",
-    "problema": "Gravar as mensagens do broker no banco: testado com uma publicação de teste em 11/11/2026, ainda sem validação com sensores em campo."
+    "como_uso": "Coletor que lê o broker MQTT e grava no Postgres, em dois containers: é o coletor antigo do Pulse, hoje numa pasta de legado; o conector e o worker novos são em TypeScript.",
+    "problema": "Gravar as mensagens do broker no banco: testado com uma publicação de teste em 11/11/2026, antes do Pulse novo."
   },
   {
-    "nome": "n8n (agentes e automações)",
+    "nome": "n8n (automações e agentes)",
     "nivel": "producao",
     "evidencia": "agente-producao-telegram",
     "grupo": "IA e automação",
-    "como_uso": "Agente de Produção no Telegram (consulta o banco de produção e responde) e resumo diário de gestão.",
+    "como_uso": "Agente de Produção no Telegram (consulta o banco de produção e responde), resumo diário de gestão e transcritor de áudio que uso todo dia, num servidor próprio.",
     "problema": "Responder sobre a produção dos teares com dado do banco: agente ativo desde 22/01/2026."
   },
   {
-    "nome": "APIs de LLM com consulta tipada (OpenAI)",
+    "nome": "APIs de LLM, RAG e consulta tipada (OpenAI)",
     "nivel": "com-apoio",
     "evidencia": "agente-sgi-consulta-com-fonte",
     "grupo": "IA e automação",
-    "como_uso": "Agente SGI: o modelo chama ferramentas de consulta tipadas, não escreve SQL, e o número só sai com fonte.",
-    "problema": "Impedir que o agente invente número ou altere dado: consulta somente leitura, com os passos e as fontes à vista."
+    "como_uso": "Agente SGI: o modelo chama ferramentas de consulta tipadas sobre uma lista fechada de views, não escreve SQL, e um verificador barra número que não está nas fontes. A LINA, no WhatsApp, usava RAG e não pegou.",
+    "problema": "Impedir que o agente invente número ou altere dado: em 107 perguntas conferidas por SQL, o acerto foi de 80,4% para 98,1% e, nas fora do roteiro, de 46% para 100%."
   },
   {
-    "nome": "RAG",
-    "nivel": "com-apoio",
-    "evidencia": "agente-lina-whatsapp-rag",
-    "grupo": "IA e automação",
-    "como_uso": "LINA, agente de atendimento no WhatsApp com RAG (n8n, Evolution API e Chatwoot).",
-    "problema": "Atender no WhatsApp com base em conteúdo próprio: cerca de 14 fluxos criados de 21/05 a 26/06/2025; o registro cobre a construção, não o volume de atendimentos."
-  },
-  {
-    "nome": "Claude Code e Cursor (desenvolvimento com subagentes)",
+    "nome": "Claude Code, Cursor e o harness de engenharia",
     "nivel": "producao",
     "evidencia": "agentes-orquestracao-subagentes",
     "grupo": "IA e automação",
-    "como_uso": "Um orquestrador dispara um subagente por tarefa, no máximo dois por vez; cada tarefa é um PR com CI verde e eu reviso o diff antes do merge.",
+    "como_uso": "Um orquestrador dispara um subagente por tarefa, no máximo dois por vez; cada tarefa é um PR com CI verde e eu reviso o diff antes do merge. As regras (práticas com ID, hooks e scripts de verificação) estão num harness em repositório aberto.",
     "problema": "Entregar rápido sem abrir mão da revisão: cinco versões do Ailow Cloud (v1.9.0 a v1.13.0) em nove dias, de 24/11 a 02/12/2026."
   },
   {
-    "nome": "Docker, Docker Swarm e Traefik",
+    "nome": "Docker, Docker Swarm, Traefik e Linux (VPS)",
     "nivel": "producao",
     "evidencia": "cloud-v1-0-0-producao",
     "grupo": "Infra e entrega",
-    "como_uso": "Stack do Cloud e do Pulse em Docker Swarm atrás do Traefik, com deploy por pipeline e aprovação humana.",
+    "como_uso": "Stack do Cloud e do Pulse em Docker Swarm atrás do Traefik, em servidores Linux (VPS) que eu opero, sem nuvem gerenciada. O deploy sai por pipeline com aprovação humana: o servidor faz backup, espera 3 checagens de saúde seguidas e reverte sozinho se falhar.",
     "problema": "Pôr o Cloud em produção com aprovação humana: v1.0.0 em 13/11/2026; a v1.0.1 foi a primeira implantada pelo pipeline."
-  },
-  {
-    "nome": "Linux (servidor VPS)",
-    "nivel": "com-apoio",
-    "evidencia": "formacao-fullcycle-4-0",
-    "grupo": "Infra e entrega",
-    "como_uso": "Servidores virtuais com Linux (VPS) onde rodam o Docker Swarm e o broker MQTT; eu opero a infraestrutura, sem nuvem gerenciada.",
-    "problema": "Operar a própria infraestrutura do Cloud como parte do Projeto Final do FullCycle 4.0, entregue em 16/11/2026."
   },
   {
     "nome": "GitHub Actions e CI de segurança (gitleaks, Semgrep, Trivy)",
@@ -120,27 +128,35 @@
     "problema": "Impedir que segredo, dependência ou imagem com falha chegue ao deploy; um valor fictício de teste acusou no scan e virou exceção com data de revisão, e não regra desligada."
   },
   {
-    "nome": "Playwright e k6 (E2E e carga)",
+    "nome": "Playwright, Vitest e k6 (E2E, acessibilidade e carga)",
     "nivel": "producao",
     "evidencia": "cloud-testes-k6-e2e-slo",
     "grupo": "Infra e entrega",
-    "como_uso": "Quatro fluxos E2E no CI (a suíte chegou a 138 cenários) e carga com k6 contra o requisito de latência.",
+    "como_uso": "Playwright em 4 fluxos E2E no CI (a suíte do Cloud chegou a 138 cenários), Vitest nas regras, axe e Lighthouse CI nos sites e k6 contra o requisito de latência.",
     "problema": "Tratar o RNF-02 como critério de aceite: ele reprovou em três rodadas em produção e a falha ficou registrada no changelog da v1.0.1."
   },
   {
-    "nome": "BPMN e mapeamento de processos",
+    "nome": "BPMN, SIPOC e mapeamento de processos",
     "nivel": "com-apoio",
-    "evidencia": "gestao-relayout-sebrae-senai",
+    "evidencia": "gestao-processos-sebraetec",
     "grupo": "Gestão e processo",
-    "como_uso": "Mapeamento de processos no novo layout da fábrica (2025, consultorias do Sebraetec) e curso de Mapeamento de Processos e Automação Inteligente (IEL, set/2026).",
-    "problema": "Reorganizar a operação com os dois galpões trocando de função: o mapeamento é a base que hoje liga comercial, PCP, produção e dados."
+    "como_uso": "Mapeamento de processos (SIPOC, desenho do atual e do desejado, POPs) na consultoria do Sebraetec com relatório final de 14/11/2025, e curso de Mapeamento de Processos e Automação Inteligente (IEL, set/2026).",
+    "problema": "Reorganizar a operação com os dois galpões trocando de função: o mapeamento mostrou o que faltava organizar na informação e é a origem do SGI, com primeiro commit em 11/12/2025."
   },
   {
-    "nome": "Custos, formação de preços e gestão comercial",
-    "nivel": "estudou",
-    "evidencia": "formacao-iel-ceara-2026",
+    "nome": "Estudo de viabilidade, custos e formação de preços",
+    "nivel": "producao",
+    "evidencia": "gestao-aquisicao-concorrente",
     "grupo": "Gestão e processo",
-    "como_uso": "Cursos do IEL em 2026: Desenvolvimento de Times Comerciais (jun) e Custos e Formação de Preços (jul).",
-    "problema": "Ainda sem problema resolvido registrado nesta frente: é estudo de 2026, com a aplicação em aberto."
+    "como_uso": "Estudo de viabilidade da compra de uma concorrente (planilha de 25/11/2024: produção e custo por máquina, fluxo de caixa de 2025, VPL maior que zero como critério) e cursos do IEL em 2026: Times Comerciais (jun) e Custos e Formação de Preços (jul).",
+    "problema": "Decidir uma compra com número e não com palpite: o cenário passou no critério e a compra saiu em 11/2024 com capital próprio; os valores ficam fora deste site."
+  },
+  {
+    "nome": "Layout industrial, elétrica e segurança de máquina (NR-10 e NR-12)",
+    "nivel": "producao",
+    "evidencia": "gestao-layout-deslocamento",
+    "grupo": "Gestão e processo",
+    "como_uso": "Layout da fábrica refeito com o Sebraetec (o gorgurão de 110,41 m para 34,18 m de deslocamento, mudança em 19/07/2025), elétrica nova com ART e, em 25/05/2026, o quadro de uma máquina antiga reorganizado nos princípios das NR-10 e NR-12, sem laudo.",
+    "problema": "Pôr sensor numa fábrica segura: a ordem que defendo é segurança elétrica e mecânica, confiabilidade do quadro, sensor e coleta, e só então IIoT, o caminho até o Pulse."
   }
 ]

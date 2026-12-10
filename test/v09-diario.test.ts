@@ -119,7 +119,8 @@ describe("a contagem do feed não muda (comparada com a main)", () => {
     expect(publicadas).toEqual(principal.publicadas);
     // Fase 0 da SPEC pedro (2026-12-08, D-E02): 81 + 18 confirmadas novas, com o fixture atualizado no mesmo PR.
     // 2026-12-09: +1 (#107, fontes do case de gestão narrativo), fixture atualizado no mesmo PR.
-    expect(publicadas).toHaveLength(100);
+    // 2026-12-10 (rodada 3, S2b): +8 (#108 a #115: implantação do Cloud, leitor de QR, Outline, JAC, inventários do SGI e do Pulse, interface do Pulse, front do Cloud), fixture atualizado no mesmo PR.
+    expect(publicadas).toHaveLength(108);
   });
 });
 

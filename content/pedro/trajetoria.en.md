@@ -40,6 +40,11 @@ marcos:
     texto: "First tagged version on Dec 31, 2025, three weeks after the first commit."
     evidencia: "sgi-v1-0-0"
     prova: "feed:#25"
+  - data: "2025-12-23"
+    titulo: "Outline band site"
+    texto: "One-page React and Vite site with a themed snake game and show dates; seven commits on the same day, three of them deploy fixes."
+    evidencia: "site-banda-outline"
+    prova: "feed:#110"
   - data: "2026-01"
     titulo: "Production Agent on Telegram"
     texto: "Active since Jan 22, 2026, in n8n, answering with data from the production database."
@@ -95,6 +100,16 @@ marcos:
     texto: "48 items published in versions 1.11.0, 1.12.0, 1.12.1 and 1.13.0."
     evidencia: "cloud-v1-13-0-rodada-48-melhorias"
     prova: "feed:#104"
+  - data: "2026-12-08"
+    titulo: "Pulse interface goes public"
+    texto: "The Ailow site starts showing Pulse v1.2.2 in production, with the app screen."
+    evidencia: "pulse-interface-publica"
+    prova: "feed:#114"
+  - data: "2026-12-09"
+    titulo: "Ailow Cloud permanently deployed at the pilot store"
+    texto: "Deployed for good at the pilot store (Marcant), on the owner's and the operator's phones; the same day, v1.14.0 brings the QR reader to the iPhone."
+    evidencia: "cloud-implantacao-loja-piloto"
+    prova: "feed:#108"
 ---
 
 Managing Partner, Copel, 2015–present. Founder, Ailow, Oct 2025–present.

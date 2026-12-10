@@ -1,146 +1,162 @@
 [
   {
-    "nome": "TypeScript and Node.js (Fastify)",
+    "nome": "TypeScript, Node.js and Fastify (Zod, OpenAPI 3.1)",
     "nivel": "producao",
     "evidencia": "cloud-api-fastify-rls-ci-seguranca",
     "grupo": "Back end and data",
-    "como_uso": "Ailow Cloud API in Fastify, with an OpenAPI 3.1 contract and Zod validation.",
-    "problema": "Isolate each store's data and keep the contract tested: RLS in the database and contract tests in the Nov 10, 2026 CI."
+    "como_uso": "Ailow Cloud API in Fastify 5 with Zod 4: the OpenAPI 3.1 contract comes out of the code, is checked with Spectral and tested with Schemathesis in CI. Pulse follows the same pattern.",
+    "problema": "Isolate each store's data and keep the contract tested: RLS in the database and contract tests in the Nov 10, 2026 CI; CI fails if the generated contract is out of date."
   },
   {
-    "nome": "Postgres with RLS",
+    "nome": "Postgres (PostgreSQL) with RLS",
     "nivel": "producao",
     "evidencia": "pulse-v1-0-0",
     "grupo": "Back end and data",
-    "como_uso": "Multi-company database for Pulse and Cloud, with RLS forced per company; in SGI, the inventory rules live in database functions.",
+    "como_uso": "Multi-company database for Pulse and Cloud, with RLS forced per company; in Pulse the raw layer is partitioned by month and real time reaches the browser over SSE, fed by LISTEN/NOTIFY; in SGI, the inventory rules live in database functions.",
     "problema": "Keep data from more than one company in the same database with no leakage between them: Pulse v1.0.0 about 15 hours after the first commit."
   },
   {
     "nome": "Supabase and Edge Functions (Deno)",
     "nivel": "producao",
-    "evidencia": "sgi-nfe-brasil-nfe",
+    "evidencia": "sgi-repositorio-v2-630",
     "grupo": "Back end and data",
-    "como_uso": "Everything SGI talks to outside the system: Brasil NFe, Asaas, Base ERP and the bank API.",
-    "problema": "Issue NF-e (Brazilian e-invoice) inside the ERP instead of a separate tool: more than 20 integration Edge Functions, written in Aug 2026."
+    "como_uso": "Everything SGI talks to outside the system goes through Deno Edge Functions: Brasil NFe, Asaas, the C6 bank statement, Chatwoot and the SGI Agent. The repository has 99 functions, more than 600 SQL migrations and a dedicated type check of the functions in CI.",
+    "problema": "Issue NF-e (Brazilian e-invoice) inside the ERP instead of a separate tool: more than 20 NF-e Edge Functions written in Aug 2026; the Nov 27, 2026 repository has 22 with that prefix."
   },
   {
-    "nome": "OpenAPI, Spectral and Schemathesis",
+    "nome": "React and TypeScript with Vite",
     "nivel": "producao",
-    "evidencia": "cloud-testes-k6-e2e-slo",
-    "grupo": "Back end and data",
-    "como_uso": "The OpenAPI 3.1 contract is the source; Spectral and Schemathesis check the API against it in CI.",
-    "problema": "Catch in CI any divergence between the API and the contract before deploy; SLO alerts cover what gets through (Nov 12, 2026)."
+    "evidencia": "cloud-front-react-mantine-pwa",
+    "grupo": "Front end",
+    "como_uso": "Ailow Cloud and Ailow Pulse screens in React 19 and TypeScript, bundled with Vite 8, with React Router 8 and Vitest tests. SGI stays on React 18 with Vite 5 and TanStack Query.",
+    "problema": "Make a sales app work on the phone of someone who is not into technology: Cloud had a round of 48 improvements in 4 releases (Dec 2, 2026), designed for the 360 px screen, the keyboard and the finger."
   },
   {
-    "nome": "React and Ant Design",
+    "nome": "Ant Design and Mantine (design systems)",
     "nivel": "producao",
     "evidencia": "sgi-modulos-v2-antd",
     "grupo": "Front end",
-    "como_uso": "SGI v2 screens, module by module, in Ant Design; the Ailow Cloud front end is in Mantine.",
+    "como_uso": "Ant Design 6 with ProComponents in the SGI v2 modules, with tablet mode; Mantine 9 with mantine-datatable in Cloud and Pulse.",
     "problema": "Migrate an ERP in use, one module at a time: ten modules on v2, seven of them between Oct 9 and 20, 2026."
   },
   {
-    "nome": "MQTT (Mosquitto)",
+    "nome": "Tailwind CSS, Radix and shadcn/ui",
+    "nivel": "producao",
+    "evidencia": "sgi-repositorio-v2-630",
+    "grupo": "Front end",
+    "como_uso": "The SGI modules that have not migrated yet use Tailwind and Radix components in the shadcn/ui style; the JAC Planos de Saúde site uses Tailwind 4, and the Outline band site, Tailwind 3 with Framer Motion for animations.",
+    "problema": "Live with two design systems in the same ERP during the migration: Ant Design stays isolated in the v2 modules, and the v1 of the 4 tablet-mode modules was not changed at all."
+  },
+  {
+    "nome": "Next.js, Astro and delivered sites (JAC and Outline)",
+    "nivel": "producao",
+    "evidencia": "site-jac-planos-saude",
+    "grupo": "Front end",
+    "como_uso": "Next.js 15 with App Router, Sanity as CMS, Supabase and Sentry on the JAC Planos de Saúde lead-capture site; React with Vite on the Outline band site; static Astro 7, with Biome, Vitest, Playwright, axe and Lighthouse CI, on this site and on Ailow's.",
+    "problema": "Deliver a site that loads fast and can be measured: the JAC repository has an LCP and CLS diagnosis written down, and here CI fails when mobile performance is below 0.90 (feed #88)."
+  },
+  {
+    "nome": "PWA, service worker and camera QR reader",
+    "nivel": "producao",
+    "evidencia": "cloud-leitor-qr-iphone-zxing",
+    "grupo": "Front end",
+    "como_uso": "Standalone manifest and a shell-only service worker in Cloud and Pulse (nothing from the API enters the cache); the sales QR reader uses ZXing in WebAssembly when iPhone Safari has no native reader (v1.14.0, Dec 9, 2026).",
+    "problema": "Sell on the pilot store's iPhone: Safari has no native reader and the sale fell back to manual search; the roughly 946 kB ZXing comes from our own domain and is cached after the 1st time, and the 4 critical flows also run on WebKit."
+  },
+  {
+    "nome": "MQTT (Mosquitto and mqtt.js)",
     "nivel": "producao",
     "evidencia": "pulse-v1-0-0",
     "grupo": "IoT and firmware",
-    "como_uso": "Broker on my own server; a Python collector writes the messages to Postgres.",
-    "problema": "Carry the sensor count to the database while the factory network drops: the gateway's flash buffer covers about 4 days without a network (v1.8)."
+    "como_uso": "Mosquitto broker on my own server; in the new Pulse, the TypeScript connector (mqtt.js) only inserts into the database and keeps a disk spool if the database goes down.",
+    "problema": "Get the sensor count to the database while the factory network drops: the gateway's flash buffer covers about 4 days without a network (v1.8)."
   },
   {
     "nome": "ESP32 and FreeRTOS (firmware)",
     "nivel": "com-apoio",
     "evidencia": "pulse-subcontagem-firmware-v1-9",
     "grupo": "IoT and firmware",
-    "como_uso": "Gateway firmware, from v1.0 (Feb 3, 2026) to v1.9: FreeRTOS queue and tasks, 25 sensor inputs and a flash buffer.",
-    "problema": "Undercounting and boot loops after days in the field: v1.9 flashed to both gateways on Nov 18, 2026, in validation since Nov 19."
+    "como_uso": "Gateway firmware, from v1.0 (Feb 3, 2026) to v1.9: FreeRTOS queue and tasks, 25 sensor inputs and flash buffer.",
+    "problema": "Undercounting and reboot loops after days in the field: v1.9 flashed on both gateways on Nov 18, 2026, under validation since Nov 19."
   },
   {
     "nome": "Python",
     "nivel": "com-apoio",
     "evidencia": "pulse-coletor-mqtt-postgres",
     "grupo": "IoT and firmware",
-    "como_uso": "Collector that reads the MQTT broker and writes to Postgres, in two containers.",
-    "problema": "Write the broker messages to the database: tested with one test publication on Nov 11, 2026, still without validation with sensors in the field."
+    "como_uso": "Collector that reads the MQTT broker and writes to Postgres, in two containers: it is Pulse's old collector, now in a legacy folder; the new connector and worker are in TypeScript.",
+    "problema": "Write the broker's messages to the database: tested with a test publish on Nov 11, 2026, before the new Pulse."
   },
   {
-    "nome": "n8n (agents and automations)",
+    "nome": "n8n (automations and agents)",
     "nivel": "producao",
     "evidencia": "agente-producao-telegram",
     "grupo": "AI and automation",
-    "como_uso": "Production Agent on Telegram (queries the production database and replies) and a daily management summary.",
-    "problema": "Answer questions about loom production with data from the database: agent active since Jan 22, 2026."
+    "como_uso": "Production Agent on Telegram (queries the production database and answers), daily management summary and an audio transcriber I use every day, on my own server.",
+    "problema": "Answer about loom production with data from the database: agent active since Jan 22, 2026."
   },
   {
-    "nome": "LLM APIs with typed queries (OpenAI)",
+    "nome": "LLM APIs, RAG and typed queries (OpenAI)",
     "nivel": "com-apoio",
     "evidencia": "agente-sgi-consulta-com-fonte",
     "grupo": "AI and automation",
-    "como_uso": "SGI Agent: the model calls typed query tools, does not write SQL, and a number only comes out with a source.",
-    "problema": "Stop the agent from inventing numbers or changing data: read-only queries, with the steps and sources in view."
+    "como_uso": "SGI Agent: the model calls typed query tools over a closed list of views, does not write SQL, and a verifier blocks any number that is not in the sources. LINA, on WhatsApp, used RAG and did not catch on.",
+    "problema": "Stop the agent from inventing numbers or changing data: on 107 questions checked by SQL, accuracy went from 80.4% to 98.1% and, on off-script questions, from 46% to 100%."
   },
   {
-    "nome": "RAG",
-    "nivel": "com-apoio",
-    "evidencia": "agente-lina-whatsapp-rag",
-    "grupo": "AI and automation",
-    "como_uso": "LINA, a customer-service agent on WhatsApp with RAG (n8n, Evolution API and Chatwoot).",
-    "problema": "Serve customers on WhatsApp from my own content: about 14 flows created from May 21 to Jun 26, 2025; the record covers the build, not the volume of conversations."
-  },
-  {
-    "nome": "Claude Code and Cursor (development with subagents)",
+    "nome": "Claude Code, Cursor and the engineering harness",
     "nivel": "producao",
     "evidencia": "agentes-orquestracao-subagentes",
     "grupo": "AI and automation",
-    "como_uso": "An orchestrator launches one subagent per task, at most two at a time; each task is a PR with green CI and I review the diff before the merge.",
+    "como_uso": "An orchestrator launches one subagent per task, at most two at a time; each task is a PR with green CI and I review the diff before the merge. The rules (ID-tagged practices, hooks and verification scripts) live in a harness in an open repository.",
     "problema": "Ship fast without giving up review: five Ailow Cloud releases (v1.9.0 to v1.13.0) in nine days, from Nov 24 to Dec 2, 2026."
   },
   {
-    "nome": "Docker, Docker Swarm and Traefik",
+    "nome": "Docker, Docker Swarm, Traefik and Linux (VPS)",
     "nivel": "producao",
     "evidencia": "cloud-v1-0-0-producao",
     "grupo": "Infrastructure and delivery",
-    "como_uso": "Cloud and Pulse stack on Docker Swarm behind Traefik, with pipeline deploys and human approval.",
+    "como_uso": "Cloud and Pulse stack on Docker Swarm behind Traefik, on Linux servers (VPS) that I operate, with no managed cloud. Deploys go out through a pipeline with human approval: the server takes a backup, waits for 3 consecutive health checks and rolls back by itself if it fails.",
     "problema": "Put Cloud in production with human approval: v1.0.0 on Nov 13, 2026; v1.0.1 was the first one deployed by the pipeline."
-  },
-  {
-    "nome": "Linux (VPS server)",
-    "nivel": "com-apoio",
-    "evidencia": "formacao-fullcycle-4-0",
-    "grupo": "Infrastructure and delivery",
-    "como_uso": "Virtual servers running Linux (VPS) where Docker Swarm and the MQTT broker run; I operate the infrastructure, with no managed cloud.",
-    "problema": "Operate Cloud's own infrastructure as part of the FullCycle 4.0 final project, delivered on Nov 16, 2026."
   },
   {
     "nome": "GitHub Actions and security CI (gitleaks, Semgrep, Trivy)",
     "nivel": "producao",
     "evidencia": "cloud-api-fastify-rls-ci-seguranca",
     "grupo": "Infrastructure and delivery",
-    "como_uso": "Pipeline with verify, gitleaks, Semgrep, SCA and Trivy from the first Cloud release.",
+    "como_uso": "Pipeline with verify, gitleaks, Semgrep, SCA and Trivy since Cloud's first version.",
     "problema": "Keep a secret, dependency or image with a flaw from reaching deploy; a fake test value tripped the scan and became an exception with a review date, not a disabled rule."
   },
   {
-    "nome": "Playwright and k6 (E2E and load)",
+    "nome": "Playwright, Vitest and k6 (E2E, accessibility and load)",
     "nivel": "producao",
     "evidencia": "cloud-testes-k6-e2e-slo",
     "grupo": "Infrastructure and delivery",
-    "como_uso": "Four E2E flows in CI (the suite grew to 138 scenarios) and k6 load tests against the latency requirement.",
+    "como_uso": "Playwright on 4 E2E flows in CI (Cloud's suite reached 138 scenarios), Vitest on the rules, axe and Lighthouse CI on the sites and k6 against the latency requirement.",
     "problema": "Treat RNF-02 as an acceptance criterion: it failed in three rounds in production and the failure is recorded in the v1.0.1 changelog."
   },
   {
-    "nome": "BPMN and process mapping",
+    "nome": "BPMN, SIPOC and process mapping",
     "nivel": "com-apoio",
-    "evidencia": "gestao-relayout-sebrae-senai",
+    "evidencia": "gestao-processos-sebraetec",
     "grupo": "Management and process",
-    "como_uso": "Process mapping in the new factory layout (2025, Sebraetec consultancies) and a Process Mapping and Intelligent Automation course (IEL, Sep 2026).",
-    "problema": "Reorganize operations with the two sheds swapping roles: the mapping is the base that now links sales, PCP, production and data."
+    "como_uso": "Process mapping (SIPOC, as-is and to-be drawings, SOPs) in the Sebraetec consultancy with a final report dated Nov 14, 2025, and the Process Mapping and Intelligent Automation course (IEL, Sep 2026).",
+    "problema": "Reorganize operations with the two sheds swapping roles: the mapping showed what was still unorganized in the information and is the origin of SGI, first commit on Dec 11, 2025."
   },
   {
-    "nome": "Costs, pricing and commercial management",
-    "nivel": "estudou",
-    "evidencia": "formacao-iel-ceara-2026",
+    "nome": "Feasibility study, costs and pricing",
+    "nivel": "producao",
+    "evidencia": "gestao-aquisicao-concorrente",
     "grupo": "Management and process",
-    "como_uso": "IEL courses in 2026: Commercial Team Development (Jun) and Costs and Pricing (Jul).",
-    "problema": "No solved problem recorded in this area yet: it is 2026 study, with the application still open."
+    "como_uso": "Feasibility study for buying a competitor (spreadsheet of Nov 25, 2024: production and cost per machine, 2025 cash flow, NPV above zero as the criterion) and IEL courses in 2026: Commercial Teams (Jun) and Costs and Pricing (Jul).",
+    "problema": "Decide a purchase with numbers, not a hunch: the scenario passed the criterion and the purchase happened in Nov 2024 with own capital; the amounts stay off this site."
+  },
+  {
+    "nome": "Industrial layout, electrical and machine safety (NR-10 and NR-12)",
+    "nivel": "producao",
+    "evidencia": "gestao-layout-deslocamento",
+    "grupo": "Management and process",
+    "como_uso": "Factory layout redone with Sebraetec (gorgurão ribbon from 110.41 m to 34.18 m of travel, move on Jul 19, 2025), new electrical work with ART and, on May 25, 2026, an old machine's control panel reorganized under NR-10 and NR-12 principles, with no formal report.",
+    "problema": "Put sensors in a safe factory: the order I defend is electrical and mechanical safety, panel reliability, sensors and collection, and only then IIoT, the road to Pulse."
   }
 ]

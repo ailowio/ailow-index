@@ -40,6 +40,11 @@ marcos:
     texto: "Primeira versão marcada em 31/12/2025, três semanas depois do primeiro commit."
     evidencia: "sgi-v1-0-0"
     prova: "feed:#25"
+  - data: "2025-12-23"
+    titulo: "Site da banda Outline"
+    texto: "Site de página única em React e Vite, com jogo da cobrinha e datas de shows; sete commits no mesmo dia, três deles de correção de deploy."
+    evidencia: "site-banda-outline"
+    prova: "feed:#110"
   - data: "2026-01"
     titulo: "Agente de Produção no Telegram"
     texto: "Ativo desde 22/01/2026, em n8n, respondendo com dados do banco de produção."
@@ -95,6 +100,16 @@ marcos:
     texto: "48 itens publicados nas versões 1.11.0, 1.12.0, 1.12.1 e 1.13.0."
     evidencia: "cloud-v1-13-0-rodada-48-melhorias"
     prova: "feed:#104"
+  - data: "2026-12-08"
+    titulo: "Interface do Pulse pública"
+    texto: "O site da Ailow passa a mostrar o Pulse v1.2.2 em produção, com a tela do app."
+    evidencia: "pulse-interface-publica"
+    prova: "feed:#114"
+  - data: "2026-12-09"
+    titulo: "Ailow Cloud implantado de forma definitiva na loja piloto"
+    texto: "Implantado de vez na loja piloto (Marcant), no celular do dono e do operador; no mesmo dia, a v1.14.0 leva o leitor de QR ao iPhone."
+    evidencia: "cloud-implantacao-loja-piloto"
+    prova: "feed:#108"
 ---
 
 Sócio-gestor, Copel, 2015–atual. Fundador, Ailow, out/2025–atual.
