@@ -2,7 +2,7 @@
 numero: 125
 titulo: "feat(site): stack com 38 itens em 7 grupos, cada um com como uso, problema e prova"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, vitest]
 soft_skills: [honestidade-de-resultado, traducao-entre-areas]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

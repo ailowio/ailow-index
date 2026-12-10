@@ -2,7 +2,7 @@
 numero: 121
 titulo: "feat(site): apresentação em vídeo de 8 min 27 s como vídeo principal da home, com legendas em português e inglês"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, playwright, vitest]
 soft_skills: [comunicacao-executiva, priorizacao]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

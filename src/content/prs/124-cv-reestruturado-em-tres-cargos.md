@@ -2,7 +2,7 @@
 numero: 124
 titulo: "feat(site): CV reestruturado em 3 cargos, com números, capacitações, foto nova e PDF"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, playwright, vitest]
 soft_skills: [comunicacao-executiva, traducao-entre-areas, honestidade-de-resultado]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

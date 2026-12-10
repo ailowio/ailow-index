@@ -2,7 +2,7 @@
 numero: 120
 titulo: "feat(site): monograma PF no cabeçalho e no ícone do app, com idioma e tema no mesmo botão"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, playwright, vitest]
 soft_skills: [comunicacao-executiva, decisao-documentada]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

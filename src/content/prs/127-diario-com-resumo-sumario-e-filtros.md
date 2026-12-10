@@ -2,7 +2,7 @@
 numero: 127
 titulo: "feat(site): diário com resumo executivo, sumário por tema e por mês e filtros"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, playwright, vitest, adr]
 soft_skills: [decisao-documentada, comunicacao-executiva]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

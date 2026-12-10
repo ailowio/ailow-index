@@ -2,7 +2,7 @@
 numero: 122
 titulo: "feat(site): vídeos longos hospedados no próprio site, conferidos por checksum e servidos com Range"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [docker, nginx, ffmpeg, assemblyai, github-actions, adr]
 soft_skills: [decisao-documentada, julgamento-de-negocio]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

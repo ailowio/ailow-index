@@ -2,7 +2,7 @@
 numero: 119
 titulo: "feat(site): pedro.ailow.com.br instalável como app, com service worker só da casca"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [pwa, astro, nginx, playwright, vitest]
 soft_skills: [diagnostico-campo, honestidade-de-resultado]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

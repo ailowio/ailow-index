@@ -2,7 +2,7 @@
 numero: 123
 titulo: "feat(site): página de mídia com 20 vídeos, sumário por categoria e fotos da palestra no Sindigráfica"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, ffmpeg, playwright, vitest]
 soft_skills: [comunicacao-executiva, priorizacao]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }

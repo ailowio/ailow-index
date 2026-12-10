@@ -2,7 +2,7 @@
 numero: 126
 titulo: "fix(site): fluxos do n8n abrem inteiros na tela, com o seletor colado ao quadro"
 data: "2026-12"
-estado: open
+estado: merged
 ferramentas: [astro, playwright]
 soft_skills: [diagnostico-campo, comunicacao-executiva]
 prova: { publica: "https://github.com/ailowio/ailow-index/pull/58" }
