@@ -158,5 +158,149 @@
     "grupo": "Gestão e processo",
     "como_uso": "Layout da fábrica refeito com o Sebraetec (o gorgurão de 110,41 m para 34,18 m de deslocamento, mudança em 19/07/2025), elétrica nova com ART e, em 25/05/2026, o quadro de uma máquina antiga reorganizado nos princípios das NR-10 e NR-12, sem laudo.",
     "problema": "Pôr sensor numa fábrica segura: a ordem que defendo é segurança elétrica e mecânica, confiabilidade do quadro, sensor e coleta, e só então IIoT, o caminho até o Pulse."
+  },
+  {
+    "nome": "Drizzle ORM, Better Auth e PostgreSQL 17 (site da JAC)",
+    "nivel": "producao",
+    "evidencia": "site-jac-servidor-proprio",
+    "grupo": "Back-end e dados",
+    "como_uso": "No site da JAC: Drizzle ORM sobre PostgreSQL 17 com RLS, login com Better Auth sem cadastro público (o administrador nasce por script), validação do lead com Zod e aviso ao atendimento por Web Push.",
+    "problema": "Captar o lead e avisar o atendimento sem deixar a área de gestão aberta ao público: 48 commits de 17/09 a 03/10/2026, versão 0.37.1, e o endereço de produção respondeu em 10/12/2026."
+  },
+  {
+    "nome": "Node.js, Express e SQLite (site-presente)",
+    "nivel": "com-apoio",
+    "evidencia": "site-presente-project-jessica",
+    "grupo": "Back-end e dados",
+    "como_uso": "Servidor Express com SQLite atrás de uma camada de repositório e painel protegido por PIN, num site-presente empacotado em Docker, com o cliente em React e Vite.",
+    "problema": "Guardar as escolhas de um cardápio em etapas sem banco externo: repositório criado em 17/08/2026, com Dockerfile e arquivo de stack do Swarm."
+  },
+  {
+    "nome": "Expo e React Native (Mindpit)",
+    "nivel": "com-apoio",
+    "evidencia": "mindpit-app-notas-de-voz",
+    "grupo": "Front-end",
+    "como_uso": "App de notas de voz em Expo SDK 55 e React Native 0.83, com Expo Router e Supabase; o áudio passa por uma Edge Function que repassa a transcrição a um fluxo do n8n.",
+    "problema": "Gravar e transcrever fala no celular: primeiro commit em 27/04/2026, requisitos v2.1 e fase alfa planejada; ainda em desenvolvimento, sem lançamento."
+  },
+  {
+    "nome": "Framer Motion e animações de interface",
+    "nivel": "com-apoio",
+    "evidencia": "site-banda-outline",
+    "grupo": "Front-end",
+    "como_uso": "Framer Motion 11 nas animações do site da banda Outline, com Tailwind 3, e a mesma biblioteca no site-presente.",
+    "problema": "Pôr no ar um site de uma página com jogo e animação: MVP em 23/12/2025, com 7 commits no mesmo dia, 3 deles de correção de deploy."
+  },
+  {
+    "nome": "React Hook Form, Zod e TanStack Query",
+    "nivel": "com-apoio",
+    "evidencia": "portal-cliente-v1",
+    "grupo": "Front-end",
+    "como_uso": "Formulários com React Hook Form e Zod 3 e dados remotos com TanStack Query 5 no portal do cliente do SGI; o site da JAC valida o lead com Zod 4.",
+    "problema": "Validar o que o cliente digita e mostrar só o que ele pode ver: portal v1.0.0 em 23/06/2026, com login por CNPJ e views seguras no banco; o repositório não tem testes automatizados."
+  },
+  {
+    "nome": "Vercel e Netlify (hospedagem de front-end)",
+    "nivel": "com-apoio",
+    "evidencia": "site-jac-planos-saude",
+    "grupo": "Infra e entrega",
+    "como_uso": "Vercel para o Next.js da primeira versão do site da JAC, publicada e respondendo; Netlify configurada no portal do cliente, com uma função serverless para a cotação (sem comprovação de uso em produção).",
+    "problema": "Publicar um site sem operar servidor: a primeira versão da JAC é de 10/03/2026 e o endereço da Vercel respondeu HTTP 200 em 10/12/2026; depois migrei o site para servidor próprio."
+  },
+  {
+    "nome": "Lighthouse CI, axe e orçamento de peso",
+    "nivel": "producao",
+    "evidencia": "site-lighthouse-ci-orcamento",
+    "grupo": "Infra e entrega",
+    "como_uso": "Lighthouse CI com desempenho mínimo de 0,90 no celular, axe nos testes E2E e um orçamento de peso por rota (KiB com gzip) que reprova o build, neste site e no da Ailow.",
+    "problema": "Impedir que o site fique lento ou inacessível sem ninguém ver: nota mínima e peso por página são critérios do CI, e subir um orçamento exige decisão registrada."
+  },
+  {
+    "nome": "SemVer, CHANGELOG, Conventional Commits e ADR",
+    "nivel": "producao",
+    "evidencia": "harness-hooks-licoes",
+    "grupo": "Infra e entrega",
+    "como_uso": "Versão em SemVer com CHANGELOG, commits no padrão Conventional Commits, PRs pequenas e ADR com alternativas para cada decisão estrutural, no Cloud, no Pulse, no site da JAC e neste site.",
+    "problema": "Saber o que mudou, quando e por quê, sem retrodatar histórico: o site da JAC chegou à versão 0.37.1 em 02/10/2026 e o Cloud tem ADRs numerados até o 23."
+  },
+  {
+    "nome": "Módulos de entrada de sensores no barramento do gateway",
+    "nivel": "com-apoio",
+    "evidencia": "pulse-firmware-v1-8",
+    "grupo": "IoT e firmware",
+    "como_uso": "Leitura de módulos de 8 entradas pelo barramento, com o protocolo do fabricante, somados à entrada nativa do gateway ESP32.",
+    "problema": "Passar de 17 para 25 entradas de sensor no mesmo gateway: a v1.8 nasceu em 31/08/2026 e, em 02/09/2026, chegou às 25 entradas, com buffer de cerca de 4 dias sem rede."
+  },
+  {
+    "nome": "Hooks, skills e registro de lições (harness)",
+    "nivel": "producao",
+    "evidencia": "harness-hooks-licoes",
+    "grupo": "IA e automação",
+    "como_uso": "Três hooks no Claude Code (contexto no início da sessão, bloqueio da leitura de arquivos .env e lembrete de registrar o aprendizado), skills de onboarding e um script que confere o harness; cada falha vira uma lição com ação.",
+    "problema": "Fazer a IA não repetir o mesmo erro: mais de 60 lições registradas na cópia de trabalho e um arquivo de no máximo 25 itens carregado em toda sessão."
+  },
+  {
+    "nome": "MCP (Model Context Protocol)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "IA e automação",
+    "como_uso": "Na bancada de vídeo, 7 servidores MCP configurados: 4 testados e funcionando (ver vídeo por quadros, Runway, HeyGen e Metricool), 1 com a edição por script pendente (DaVinci Resolve) e 2 aguardando autorização (Apify e Firecrawl).",
+    "problema": "Dar ferramentas à IA com regra de uso: conferir o crédito antes de gerar e confirmar antes de publicar; o Metricool passou num teste com um story em 18/11/2026."
+  },
+  {
+    "nome": "XGBoost e Python (cotação com aprendizado de máquina)",
+    "nivel": "com-apoio",
+    "evidencia": "agente-cotacionista-xgboost",
+    "grupo": "IA e automação",
+    "como_uso": "Parser em Python que normaliza cerca de 120 mil linhas de cotações antigas, esquema no Supabase, Edge Function em Deno para o cálculo e script de análise com XGBoost e benchmark.",
+    "problema": "Cotar embalagem a partir do histórico e não do olho: protótipo de 12/03/2026; o registro não afirma uso em produção."
+  },
+  {
+    "nome": "Remotion (vídeo em código)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Vídeo e mídia",
+    "como_uso": "Vídeo programático em React e TypeScript: projeto local de composição vertical 1080 por 1920 (9:16), com um quadro de teste renderizado; serve a tipografia animada e gráficos quando o editor seria exagero.",
+    "problema": "Fazer motion repetível sem abrir um editor: o teste foi feito na montagem da bancada (documento de 27/10/2026); a licença gratuita vale para time de até 3 pessoas."
+  },
+  {
+    "nome": "ffmpeg, yt-dlp e MCP de visão de vídeo",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Vídeo e mídia",
+    "como_uso": "ffmpeg 8.1 para cortar, converter e extrair quadros; yt-dlp para baixar referências; um servidor MCP que deixa a IA ver o vídeo por quadros e transcrição.",
+    "problema": "Catalogar e editar material bruto sem assistir tudo na mão: o teste de extrair 5 quadros e o de baixar do YouTube passaram; o do Instagram falhou por falta de cookies do navegador."
+  },
+  {
+    "nome": "AssemblyAI (transcrição de áudio)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Vídeo e mídia",
+    "como_uso": "Transcrição de áudio por API, ligada à bancada de vídeo para catalogar o acervo e achar falas; a chave fica só num arquivo local ignorado pelo Git.",
+    "problema": "Achar o trecho certo no acervo sem ouvir tudo: o teste de transcrição passou na montagem da bancada (documento de 27/10/2026)."
+  },
+  {
+    "nome": "HeyGen e Runway (avatar, clone e geração de vídeo)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Vídeo e mídia",
+    "como_uso": "Contas ligadas por MCP com OAuth: HeyGen para clone e avatar e Runway para geração e edição de vídeo, com regra de conferir o crédito antes de cada geração.",
+    "problema": "Gastar crédito de IA com controle; a voz clonada no ElevenLabs ainda não está pronta e fica fora desta lista."
+  },
+  {
+    "nome": "DaVinci Resolve (edição por script)",
+    "nivel": "estudou",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Vídeo e mídia",
+    "como_uso": "Instalado na bancada, com a ponte de scripts e um servidor MCP para a IA editar a linha do tempo; o controle externo não respondeu no teste e ficou pendente.",
+    "problema": "Automatizar a montagem final: o bloqueio está registrado (versão gratuita ou scripting desligado) e o teste ao vivo segue pendente."
+  },
+  {
+    "nome": "Metricool (agendar e medir publicações)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Vídeo e mídia",
+    "como_uso": "Agendar publicações e medir o perfil da marca por MCP, com regra de confirmar antes de publicar.",
+    "problema": "Publicar e medir sem abrir o aplicativo: teste com um story em 18/11/2026."
   }
 ]

@@ -299,3 +299,37 @@ Relato completo: `docs/pedro/rodada-3/sessoes/S7.md`. Testes: `test/pedro/r3-mid
 ### D-R3-S7-08 — Sumário no celular
 
 - Sumário em 2 colunas, nome curto ("Na TV", "Palestra"), título "Sumário" só para leitor de tela (nomeia o `<nav>`), intervalos de 24 px na página no celular e introdução de 1 linha: o primeiro vídeo começa em ~710 px em 390 x 844 (antes da compactação, 821). O E2E exige < 724 px (pelo menos 120 px do vídeo na 1ª tela).
+
+## Rodada 3, sessão S8: stack e diário completos (2026-12-10)
+
+### D-R3-S8-01 — Teto da stack: de 20 para 40 itens (decisão do orquestrador)
+
+- Motivo: o Pedro pediu "inclua tudo" o que já construiu (Q21); com 20 itens só cabia agrupar tecnologias. O esquema (`esquemaStack`) passou a `.max(40)` e o teste `conteudo.test.ts` a "de 10 a 40". A regra equivalente que protege contra inflar sem prova: `rodada3-stack.test.ts` exige 30 a 40 itens, nome único, toda evidência existente e, se de feed, confirmada e visível no `/diario`, com canário de 41 itens reprovando.
+- Stack: 20 para 38 itens, todos com nível, "como uso", problema e prova; PT e EN com o mesmo número e os mesmos números nos textos.
+
+### D-R3-S8-02 — Sétimo grupo "Vídeo e mídia" e área "Apps"
+
+- A bancada de vídeo (Remotion, ffmpeg e yt-dlp, AssemblyAI, HeyGen e Runway, DaVinci Resolve, Metricool) tem 6 itens e não cabia em nenhum dos 6 grupos. `GRUPOS_STACK` ganhou "Vídeo e mídia" / "Video and media"; `AREAS` ganhou "Apps" (Mindpit).
+- Testes antigos alterados (contagem fixa de 6 grupos virou o tamanho de `GRUPOS_STACK`): `test/pedro/rodada2-paginas-a.test.ts` e `e2e/pedro/rodada2-paginas-a.e2e.ts` (7). Nenhuma expectativa enfraquecida.
+- Nível honesto por item: DaVinci Resolve "estudou" (instalado, controle por script pendente); o resto da bancada "com apoio"; ElevenLabs fora (clone ainda em treino, #99 pendente).
+
+### D-R3-S8-03 — #110 (Outline) fundido no #24
+
+- O #110 nunca foi publicado e duplicava o #24. O conteúdo novo (React 18, Vite 5, Tailwind 3, Framer Motion, PRD com ranking no Supabase, sete commits com três de correção de deploy) foi para o #24, cujo número não muda; o #110 foi removido e as referências (evidência `site-banda-outline`, marco da trajetória PT e EN) apontam para `feed:#24`.
+- Contagem: `test/v09-diario.test.ts` e `test/fixtures/v09-feed-main.json` passam de 108 para 110 publicadas (108 - 1 + 3 novas: #116 a #118). Equivalente, não mais fraco: a ordem e a lista continuam comparadas inteiras.
+- Outline: nenhum endereço publicado achado (README sem URL, `outline-band.vercel.app` não existe); prova é o repositório público.
+
+### D-R3-S8-04 — Tiozão do Thai e WorkTrace ficam fora
+
+- Nas pastas só há documentos e PRD, nada construído; o Pedro disse no áudio que o site do Tiozão está pendente. Regra do site: nada de feature que não existe. Teste novo (com canário) reprova qualquer menção a Tiozão, Thai ou WorkTrace na stack, nas evidências, na trajetória e no feed.
+
+### D-R3-S8-05 — JAC: duas versões, datas resolvidas
+
+- O repositório tem duas linhas: `main` (10/03/2026, Next.js 15, Sanity, Supabase, Vercel; endereço `jac-planos-saude.vercel.app` com HTTP 200 em 10/12/2026) e `dev` (17/09 a 03/10/2026, 48 commits, v0.37.1, Next.js 16, Mantine, Postgres com Drizzle e RLS, Docker Swarm e Traefik; produção declarada no README respondeu 200). Isso resolve a dúvida da S2b sobre as datas.
+- #111 passou a descrever a primeira versão, com prova pública (o endereço); #116 (novo) descreve a segunda, prova privada. Dois marcos na trajetória (10/03 e 03/10/2026). Não afirmo que o que está no ar é exatamente a 0.37.1.
+
+### D-R3-S8-06 — Entradas novas e enriquecidas
+
+- Novas: #116 (JAC em servidor próprio), #117 (bancada de vídeo: ferramentas, conexões e bloqueios, lida em 10/12), #118 (harness: hooks, lições, verificação; contagens conferidas: 15 práticas, 8 checklists, 62 lições, 23 itens ativos).
+- Enriquecidas sem mudar o número: #39 (cotacionista), #43 (Mindpit), #50 (portal), #24 (Outline), #111 (JAC v1).
+- Portal do cliente: as pastas de testes existem mas estão vazias; o texto diz isso. Netlify "configurada", sem afirmar uso em produção.
