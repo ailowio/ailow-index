@@ -7,10 +7,20 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 ## [1.21.0] - 2026-12-09
 
 ### Adicionado
-- **pedro.ailow.com.br, mídia completa da bancada:** 5 pacotes novos importados pelo contrato do ADR 008 (4 reels do Ailow Cloud, 26 a 34 s, e o E6 de "O que eu faço?", 76 s), todos com legenda em português e pôster, listados em "Mais vídeos" de `/midia` e `/en/midia`. Legendas geradas com Whisper local e revisadas contra os roteiros da bancada.
+- **pedro.ailow.com.br, mídia completa da bancada:** 5 pacotes novos importados pelo contrato do ADR 008 (4 reels do Ailow Cloud, 26 a 34 s, e o E6 de "O que eu faço?", 76 s), todos com legenda em português e pôster, listados em "Mais vídeos" de `/midia` e `/en/midia`. Legendas geradas com Whisper local e revisadas contra os roteiros da bancada (PR #55).
+- **pedro.ailow.com.br, case de gestão narrativo:** "Gestão: da compra de uma concorrente ao relatório que virou o SGI", em 9 capítulos (PT e EN), com linha do tempo de 10 marcos que levam aos capítulos, ícones de traço e animação só em CSS. Entrada #107 no diário (só no subdomínio, prova privada) e 3 evidências novas.
+- **pedro.ailow.com.br, case 02 em formato fluxo** (áudio "Relato Case 02 n8n", 2026-12-09): "n8n: do primeiro servidor ao primeiro PCP e aos agentes de IA". A história, da VPS de 17/02/2025 ao Agente SGI, é desenhada como um fluxo do n8n: 11 nós que levam a 9 capítulos. O e-mail de boas-vindas da primeira VPS entra como documento. Um laboratório traz os 5 fluxos reais do ailow.com.br (PCP no Asana, LINA, transcritor, Agente de Produção e gateway), um por aba, com o mesmo Explorador (tocar no bloco, zoom, "Ver rodando", lista). 4 evidências novas (VPS, API do Conta Azul, PCP no Asana, transcritor).
+- Formatos de case `narrativo` e `fluxo` no esquema, com testes e canários: capítulos de 5 a 10, marcos e nós apontando para capítulos que existem, fluxos que existem em `src/data/fluxos` e documento que existe em `public-pedro/documentos`.
 
 ### Alterado
 - **ADR 008 (revisão de 2026-12-09):** teto de vídeo hospedado de 60 s e 8 MB para 90 s e 10 MB (cabe o E6; vídeo acima disso continua só por YouTube). Orçamento de peso de `/midia` de 240 para 270 KiB (5 pôsteres novos).
+- Cases em ordem cronológica, do mais antigo ao mais novo (gestão, n8n, SGI, Pulse, Cloud), travada por teste a partir do início do período.
+- O Explorador de fluxos (`Fluxo.astro`) aceita vários na mesma página (o script liga cada um uma vez) e controles em inglês; a saída padrão do ailow.com.br não muda.
+- LINA marcada como descontinuada nas evidências (o público migrou para o portal do cliente).
+- CV em PDF regenerado.
+
+### Corrigido
+- A animação da /trajetoria nunca rodava: o minificador punha `view()` dentro do atalho `animation` (teste no build com canário).
 
 ## [1.20.0] - 2026-12-08
 
