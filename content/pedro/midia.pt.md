@@ -40,8 +40,18 @@ videos_bancada:
     titulo: "Chão de Fábrica: dois quadros na parede"
   - slug: "chao-2-sinal-chegou"
     titulo: "Chão de Fábrica: o sinal chegou"
+  - slug: "e6-maquinas-contam-a-producao"
+    titulo: "O que eu faço, E6: as máquinas contam a própria produção"
+  - slug: "reel-do-talao-a-5-toques"
+    titulo: "Ailow Cloud: do talão a 5 toques"
+  - slug: "reel-venda-em-5-toques"
+    titulo: "Ailow Cloud: venda em 5 toques"
+  - slug: "reel-50-usuarios-numa-fila"
+    titulo: "Ailow Cloud: 50 usuários numa fila"
+  - slug: "reel-o-deploy-falhou"
+    titulo: "Ailow Cloud: o deploy falhou"
 ---
 
 Quatro registros públicos, em ordem de data: entrevista no programa Experiências Inspiradoras, da UFC (gravada em 05/09/2025); reportagem na TV Record sobre a Feira do Empreendedor, do Sebrae (03/10/2025); entrevista na TV Verdes Mares sobre Geração Z e empreendedorismo (12/02/2026); e palestra na reunião de associados do Sindigráfica-CE, sobre como alinhar tecnologia e processo produtivo (29/04/2026).
 
-Os vídeos curtos já estão publicados no ailow.com.br: dois trechos da entrevista da UFC e três vídeos da bancada, que não são de um dos quatro registros. Para uma função com cliente, o que importa aqui é explicar sistema técnico a quem não é técnico.
+Os vídeos curtos: dois trechos da entrevista da UFC e oito vídeos da bancada de produção (a série Chão de Fábrica, o episódio E6 de "O que eu faço?" e quatro vídeos do Ailow Cloud), que não são de um dos quatro registros. Para uma função com cliente, o que importa aqui é explicar sistema técnico a quem não é técnico.

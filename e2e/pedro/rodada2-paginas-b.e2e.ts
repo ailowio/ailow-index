@@ -127,7 +127,7 @@ for (const [rota, idioma] of [["/midia/", "pt"], ["/en/midia/", "en"]] as const)
     await expect(page.locator("main li.registro img[src^='/entrevistas/']")).toHaveCount(2);
     // A página diz que a Na TV está aqui, e existe a seção de mais vídeos.
     await expect(page.locator("main")).toContainText(idioma === "pt" ? "Na TV" : "On TV");
-    await expect(page.locator("main section.mais-videos video")).toHaveCount(3);
+    await expect(page.locator("main section.mais-videos video")).toHaveCount(8);
     // Todos os pedidos da página, mesmo depois de achar os vídeos, seguem sem .mp4.
     expect(pedidos.some((u) => /\.mp4/.test(u))).toBe(false);
   });

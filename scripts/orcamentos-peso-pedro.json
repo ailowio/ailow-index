@@ -2,11 +2,12 @@
   "descricao": "Orcamentos por rota do subdominio pedro.ailow.com.br (dist-pedro/). Mesma unidade e regra do orcamentos-peso.json: KiB gzip; js = JS inline + externo; peso = HTML + CSS + JS + imagens (nao conta fontes, video nem legendas). Rotas fora da tabela usam 'padrao'. Lighthouse local (W6) exige Performance e Acessibilidade >= 0,90 na home.",
   "padrao": { "jsGzKB": 2, "pesoGzKB": 60 },
   "rotas": {
-    "/midia": { "jsGzKB": 2, "pesoGzKB": 240 },
-    "/en/midia": { "jsGzKB": 2, "pesoGzKB": 240 }
+    "/midia": { "jsGzKB": 2, "pesoGzKB": 270 },
+    "/en/midia": { "jsGzKB": 2, "pesoGzKB": 270 }
   },
   "notas": [
     "R3b (D-R42): /midia e /en/midia entram com JS 2 e peso 240: os 5 pôsteres dos vídeos locais (9:16, 15 a 67 KB) e os 2 pôsteres das entrevistas contam como imagem (regra do peso.mjs, igual ao apex na V07); medido 219,5 KiB. O .mp4 e o .vtt continuam fora (preload=none, ninguém baixa antes do toque). Pôster novo acima disso pede orçamento próprio.",
+    "2026-12-09: /midia e /en/midia sobem de 240 para 270 KiB: 5 pôsteres novos (reels do Ailow Cloud e E6, 324x576, 5 a 9 KB cada) levaram a página de 219,5 para 254,5 KiB (medido); 270 deixa folga de ~6%. Sem JS novo; o .mp4 continua fora (preload=none). Cada vídeo novo da bancada custa ~7 KiB: acima de 270 pede lista paginada ou orçamento novo.",
     "W1: esqueleto sem script proprio nem imagem; so os 2 scripts inline do layout (tema e botao) contam no JS. O mesmo teto da home do apex (JS 2 KiB, peso 60 KiB). Revisar por rota na W6 quando o conteudo real chegar."
   ]
 }

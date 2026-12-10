@@ -167,6 +167,11 @@ describe("mídia local no dist-pedro (D-R05, R3b)", () => {
     "chao-2-sinal-chegou",
     "teaser-p1-improvisar-sob-pressao",
     "teaser-p2-teoria-na-pratica",
+    "e6-maquinas-contam-a-producao",
+    "reel-do-talao-a-5-toques",
+    "reel-venda-em-5-toques",
+    "reel-50-usuarios-numa-fila",
+    "reel-o-deploy-falhou",
   ];
 
   it("vídeo, pôster e legenda de cada slug citado, e os pôsteres das entrevistas, estão no dist (sem site.json)", () => {

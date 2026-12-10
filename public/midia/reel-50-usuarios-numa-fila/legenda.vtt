@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.280
+No teste de carga, 50 usuários vendendo
+
+00:00:03.280 --> 00:00:06.160
+ao mesmo tempo travavam numa fila, o número
+
+00:00:06.160 --> 00:00:08.720
+da venda. Aqueles números estranhos de
+
+00:00:08.720 --> 00:00:10.960
+uma loja de teste são o robô do k6.
+
+00:00:11.740 --> 00:00:15.160
+A decisão, no ADR 9, gravar tudo primeiro
+
+00:00:15.160 --> 00:00:17.460
+e pegar o número só no último instante.
+
+00:00:18.140 --> 00:00:22.860
+O P95 da venda caiu de 1,8s para 300ms.
+
+00:00:23.560 --> 00:00:28.080
+Em produção, com 50 usuários, 352, dentro
+
+00:00:28.080 --> 00:00:28.880
+da meta de 500.
+
+00:00:28.880 --> 00:00:32.380
+Um balcão pequeno merece software de verdade.
