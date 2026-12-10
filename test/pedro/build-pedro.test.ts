@@ -179,6 +179,20 @@ describe("build do subdomínio pedro", () => {
     expect(ruins("a{animation-name:x;animation-timeline:view()}")).toEqual([]);
   });
 
+  // 2026-12-10: no Lighthouse 13.8 a /cases/pulse-iot-industrial mediu CLS 0,278 em 3 de 3 execuções (e 0,08 em
+  // outra rodada): a JetBrains Mono (meta do case, chips) chegava depois da 1ª pintura e empurrava o `.corpo`.
+  // As 3 fontes do texto da 1ª dobra são pré-carregadas em toda página, como a Barlow desde o /cv.
+  it("toda página pré-carrega as 3 fontes da 1ª dobra (Barlow 400 e 600, JetBrains Mono 500)", () => {
+    const precargas = (html: string) =>
+      [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*>/g)]
+        .map((m) => m[0])
+        .filter((l) => /as="font"/.test(l))
+        .map((l) => /href="[^"]*\/([a-z-]+-latin-\d{3}-normal)\.[^"]*\.woff2"/.exec(l)?.[1] ?? "");
+    const esperadas = ["barlow-latin-400-normal", "barlow-latin-600-normal", "jetbrains-mono-latin-500-normal"];
+    for (const f of htmls(outDir)) expect(precargas(readFileSync(f, "utf8")).sort(), f).toEqual(esperadas);
+    expect(precargas('<link rel="preload" href="/_astro/barlow-latin-400-normal.X1.woff2" as="font">')).toEqual(["barlow-latin-400-normal"]);
+  });
+
   it("/diario só lista entradas confirmadas visíveis ao pedro e nenhuma pendente/fora", () => {
     const html = ler("diario");
     expect(html).toMatch(/class="pr-numero"/);
