@@ -2,21 +2,24 @@
 import Corpo from "../Corpo.astro";
 import Evidencias from "../Evidencias.astro";
 import LinkProva from "../LinkProva.astro";
-import VideoLocal from "../VideoLocal.astro";
+import PecaVideo from "../PecaVideo.astro";
 import { alternativasDe } from "../../config/rotas";
 import type { Idioma } from "../../config/site";
 import { evidenciaPorId } from "../../conteudo/dados";
+import { pecasLongas } from "../../conteudo/midia-longa";
 import { ROTULOS } from "../../conteudo/rotulos";
 import { ROTULOS_B } from "../../conteudo/rotulos-midia";
 import Base from "../../layouts/Base.astro";
 import { entradasVisiveis, lerMidia } from "../../lib/colecoes";
 import { rotuloCompleto } from "../../lib/data-rotulo";
+import { lerPacotesCurtos, montarMidia, rotuloTotal } from "../../lib/midia-pagina";
 import "../../styles/midia.css";
 
-// P08/P10: a Mídia inclui a Na TV. Os 4 registros em escada (UFC → Record → Verdes Mares, depois a palestra), cada um
-// com veículo, data, texto, vídeos locais (`registros[].videos`) ou o pôster, e a prova. "Mais vídeos" traz os da
-// bancada. Tudo vem de content/pedro/midia.<idioma>.md; os arquivos chegam ao dist por integração (D-R05).
-// Sem JavaScript. Vídeo local com preload="none": nada de .mp4 antes do toque. Nada de YouTube (ADR 005).
+// Rodada 3, S7 (Q30/Q31/Q32/Q33/Q38/C02): TODAS as peças prontas da bancada, organizadas por categoria, com um sumário
+// de âncoras no topo (funciona sem JS). As 8 peças longas vêm do manifesto (ADR 011), os curtos de public/midia
+// (ADR 008); `montarMidia` derruba o build se alguma peça ficar de fora ou aparecer duas vezes. Na TV mantém a escada
+// (UFC → Record → Verdes Mares) e cada registro traz a entrevista completa; a palestra traz as fotos do evento.
+// Vídeo com preload="none": nada de .mp4 antes do toque. Nada de YouTube nem de terceiros (ADR 005).
 interface Props {
   idioma: Idioma;
 }
@@ -25,73 +28,117 @@ const r = ROTULOS[idioma];
 const rb = ROTULOS_B[idioma];
 const { dados, Content } = await lerMidia(idioma);
 const visiveis = await entradasVisiveis();
+const modelo = montarMidia(dados, idioma, pecasLongas, lerPacotesCurtos());
+
 // Degraus = os registros de TV/entrevista (os que têm pôster); a palestra não é degrau da escada.
-const degraus = dados.registros.filter((e) => e.poster).length;
+const degraus = modelo.registros.filter((e) => e.poster).length;
 let n = 0;
-const registros = dados.registros.map((e) => {
+const registros = modelo.registros.map((e) => {
   const ev = evidenciaPorId.get(e.evidencia);
   if (!ev) throw new Error(`evidência inexistente: ${e.evidencia}`);
   return { ...e, prova: ev.prova, degrau: e.poster ? ++n : 0 };
 });
+const tv = registros.filter((e) => e.completaVideo);
+const palestras = registros.filter((e) => e.fotos);
+const serie = modelo.categorias.find((c) => c.id === "serie-entrevistas");
 ---
 
 <Base titulo={dados.titulo} descricao={rb.descMidia} idioma={idioma} alternativas={alternativasDe("midia")}>
-  <section aria-labelledby="titulo-midia">
+  <section class="topo-midia" aria-labelledby="titulo-midia">
     <h1 id="titulo-midia">{dados.titulo}</h1>
-    <p class="subtitulo-pagina">{rb.midiaSub}</p>
     <Corpo><Content /></Corpo>
+    <nav class="sumario-midia" id="sumario" aria-labelledby="titulo-sumario">
+      <h2 id="titulo-sumario" class="sumario-titulo">{rb.sumario}</h2>
+      <ol>
+        {modelo.categorias.map((c) => (
+          <li>
+            <a href={`#${c.id}`}>
+              <span class="sumario-nome">{c.curto ?? c.nome}</span>
+              <span class="sumario-meta">
+                {rb.contagem(c.videos.length, c.fotos)}
+                {c.videos.length > 0 && ` · ${rotuloTotal(c.duracao_s)}`}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   </section>
 
-  <section class="secao-tv" aria-labelledby="titulo-na-tv">
-    <h2 id="titulo-na-tv">{r.midiaTv}</h2>
-    <ol class="escada-tv lista-cards" aria-label={rb.escadaAria}>
-      {registros.map((e) => (
-        <li class="card registro">
-          <p class="gc-chapeu">
-            {e.degrau > 0 ? (
-              <>
-                <svg class="mini-escada" viewBox="0 0 28 22" aria-hidden="true" focusable="false">
-                  {[0, 1, 2].map((k) => (
-                    <rect x={k * 10 + 1} y={22 - (k + 1) * 7} width="6" height={(k + 1) * 7 - 1} class={k < e.degrau ? "cheio" : "vazio"} />
-                  ))}
-                </svg>
-                <span>{rb.degrau(e.degrau, degraus)}</span>
-              </>
-            ) : (
-              <span>{rb.palestra}</span>
-            )}
-          </p>
-          <div class="gc-barra">
-            <h3 class="gc-veiculo">{e.veiculo}</h3>
-            <p class="entrada-topo"><time class="pr-data" datetime={e.data}>{rotuloCompleto(e.data, idioma)}</time></p>
-          </div>
-          <p class="registro-titulo">{e.titulo}</p>
-          <p class="registro-texto">{e.texto}</p>
-          {e.videos.length > 0 && (
-            <div class="videos-registro">
-              {e.videos.map((v) => <VideoLocal slug={v.slug} titulo={v.titulo} idioma={idioma} rotulo={rb.trecho} />)}
+  {modelo.categorias.map((c) => (
+    <section class:list={["categoria", `categoria-${c.id}`]} id={c.id} aria-labelledby={`titulo-${c.id}`}>
+      <h2 id={`titulo-${c.id}`}>{c.nome}</h2>
+      <p class="categoria-resumo">{c.resumo}</p>
+
+      {c.id === "na-tv" && (
+        <>
+          <ol class="escada-tv lista-cards" aria-label={rb.escadaAria}>
+            {tv.map((e) => (
+              <li class="card registro">
+                <p class="gc-chapeu">
+                  <svg class="mini-escada" viewBox="0 0 28 22" aria-hidden="true" focusable="false">
+                    {[0, 1, 2].map((k) => (
+                      <rect x={k * 10 + 1} y={22 - (k + 1) * 7} width="6" height={(k + 1) * 7 - 1} class={k < e.degrau ? "cheio" : "vazio"} />
+                    ))}
+                  </svg>
+                  <span>{rb.degrau(e.degrau, degraus)}</span>
+                </p>
+                <div class="gc-barra">
+                  <h3 class="gc-veiculo">{e.veiculo}</h3>
+                  <p class="entrada-topo"><time class="pr-data" datetime={e.data}>{rotuloCompleto(e.data, idioma)}</time></p>
+                </div>
+                <p class="registro-titulo">{e.titulo}</p>
+                <p class="registro-texto">{e.texto}</p>
+                {e.completaVideo && <PecaVideo video={e.completaVideo} idioma={idioma} />}
+                <p class="ev-prova">{r.prova}: <LinkProva prova={e.prova} idioma={idioma} visiveis={visiveis} /></p>
+              </li>
+            ))}
+          </ol>
+          {serie && (
+            <p class="nota-serie">{rb.trechosSerie} <a href={`#${serie.id}`}>{serie.nome}</a></p>
+          )}
+        </>
+      )}
+
+      {c.id === "palestra" && (
+        <ul class="lista-cards lista-palestra">
+          {palestras.map((e) => (
+            <li class="card registro">
+              <p class="gc-chapeu"><span>{rb.palestra}</span></p>
+              <div class="gc-barra">
+                <h3 class="gc-veiculo">{e.veiculo}</h3>
+                <p class="entrada-topo"><time class="pr-data" datetime={e.data}>{rotuloCompleto(e.data, idioma)}</time></p>
+              </div>
+              <p class="registro-titulo">{e.titulo}</p>
+              <p class="registro-texto">{e.texto}</p>
+              <ul class="fotos-palestra">
+                {(e.fotos ?? []).map((f) => (
+                  <li>
+                    <img src={f.arquivo} alt={f.alt} width={f.largura} height={f.altura} loading="lazy" decoding="async" />
+                  </li>
+                ))}
+              </ul>
+              <p class="nota">{rb.fotosNota}</p>
+              <p class="ev-prova">{r.prova}: <LinkProva prova={e.prova} idioma={idioma} visiveis={visiveis} /></p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {c.id !== "na-tv" && c.id !== "palestra" && (
+        <div class="pecas">
+          {c.videos.filter((v) => v.formato === "16:9").map((v) => <PecaVideo video={v} idioma={idioma} />)}
+          {c.videos.some((v) => v.formato === "9:16") && (
+            <div class="grade-alta">
+              {c.videos.filter((v) => v.formato === "9:16").map((v) => <PecaVideo video={v} idioma={idioma} />)}
             </div>
           )}
-          {e.videos.length === 0 && e.poster && (
-            <img class="registro-poster" src={e.poster} alt="" width="640" height="360" loading="lazy" decoding="async" />
-          )}
-          {e.videos.length === 0 && <p class="nota">{rb.semVideo}</p>}
-          <p class="ev-prova">{r.prova}: <LinkProva prova={e.prova} idioma={idioma} visiveis={visiveis} /></p>
-        </li>
-      ))}
-    </ol>
-  </section>
+        </div>
+      )}
 
-  {dados.videos_bancada.length > 0 && (
-    <section class="mais-videos" aria-labelledby="titulo-mais-videos">
-      <h2 id="titulo-mais-videos">{rb.maisVideos}</h2>
-      <p>{rb.maisVideosIntro}</p>
-      <div class="videos-registro">
-        {dados.videos_bancada.map((v) => <VideoLocal slug={v.slug} titulo={v.titulo} idioma={idioma} rotulo={rb.video} />)}
-      </div>
-      <p class="nota">{rb.videosAviso}</p>
+      <p class="voltar-sumario"><a href="#sumario">{rb.voltarSumario}</a></p>
     </section>
-  )}
+  ))}
 
   <Evidencias ids={dados.evidencias} idioma={idioma} visiveis={visiveis} />
 </Base>

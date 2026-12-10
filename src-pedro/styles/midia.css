@@ -1,16 +1,220 @@
 /*
- * /midia (P08/P10): a escada da Na TV (tarja de TV: chapéu amarelo com o degrau, barra com o veículo em caixa alta
- * condensada e a data em mono), os vídeos locais e a seção "Mais vídeos". Só papéis de tokens.css. Sem JavaScript e
- * sem movimento. Mobile primeiro; vídeos verticais (720x1280) limitados em largura para não passarem da tela.
+ * /midia (P08/P10; rodada 3, S7): sumário de âncoras, as categorias com todas as peças, a escada da Na TV (tarja de
+ * TV: chapéu amarelo com o degrau, barra com o veículo em caixa alta condensada e a data em mono) e as fotos da
+ * palestra. Só papéis de tokens.css. Sem JavaScript e sem movimento. Mobile primeiro.
+ * Vídeo: 16:9 na largura da coluna (até 48 rem); 9:16 numa grade própria, 1 coluna no celular e 2 a 3 no desktop,
+ * nunca dentro de um quadro largo (sem barra preta).
  */
 
-.subtitulo-pagina {
-  font-family: var(--fonte-mono);
+/* ---------- Topo e sumário ---------- */
+
+/* "Voltar ao sumário" no fim de cada categoria (alvo de toque de 48 px). Antes das regras do sumário (especificidade). */
+.voltar-sumario {
   font-size: var(--texto-pequeno);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+}
+
+.voltar-sumario a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--alvo);
+}
+
+.topo-midia {
+  gap: var(--espaco-2);
+}
+
+.sumario-midia {
+  inline-size: 100%;
+}
+
+/* O título "Sumário" nomeia o <nav> para leitor de tela; na tela, a grade de atalhos fala por si e o primeiro vídeo
+   sobe 30 px no celular (E2E). */
+.conteudo .sumario-titulo {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 2 colunas já no celular: o sumário não empurra o primeiro vídeo para longe (medido no E2E em 390 x 844). */
+.sumario-midia ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sumario-midia a {
+  display: grid;
+  align-content: center;
+  gap: 0.125rem;
+  min-block-size: var(--alvo);
+  block-size: 100%;
+  padding: 0.375rem var(--espaco-1);
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-inline-start: var(--traco-borda) solid var(--acento);
+  border-radius: var(--raio-selo);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.sumario-midia a:hover {
+  border-color: var(--borda-ui);
+  border-inline-start-color: var(--acento);
+}
+
+.sumario-nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+}
+
+.sumario-meta {
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
   color: var(--texto-2);
 }
+
+@media (min-width: 48rem) {
+  .sumario-midia ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Celular: intervalos de 24 px entre os blocos da página (o primeiro vídeo fica na 1ª tela; medido no E2E). */
+@media (max-width: 47.99rem) {
+  .conteudo:has(> .topo-midia) {
+    gap: var(--espaco-3);
+  }
+}
+
+/* ---------- Categorias ---------- */
+
+.categoria {
+  scroll-margin-block-start: var(--espaco-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.categoria-resumo {
+  max-inline-size: 42rem;
+  color: var(--texto-2);
+}
+
+.pecas {
+  display: grid;
+  gap: var(--espaco-3);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.grade-alta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--espaco-3) var(--espaco-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* ---------- Peça (PecaVideo.astro) ---------- */
+
+.peca {
+  display: grid;
+  gap: var(--espaco-1);
+  align-content: start;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.peca-larga {
+  max-inline-size: 48rem;
+}
+
+.peca-legenda {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+
+.peca-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-subtitulo);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.peca-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-1);
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  color: var(--texto-2);
+}
+
+.peca-meta > * + *::before {
+  content: "·";
+  margin-inline-end: var(--espaco-1);
+}
+
+.peca-legendas {
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  color: var(--texto-2);
+}
+
+.selo-ia {
+  padding: 0 0.375rem;
+  border: var(--traco-fino) solid var(--dado);
+  border-radius: var(--raio-selo);
+  color: var(--dado);
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.peca-tela {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.peca-tela video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+  background: #000;
+  border: var(--traco-fino) solid var(--borda);
+}
+
+.peca-larga video {
+  aspect-ratio: 16 / 9;
+}
+
+/* 9:16: até 16 rem de largura no celular (o vídeo cabe com sobra numa tela de 844 px); no desktop, a coluna da grade. */
+.peca-alta .peca-tela {
+  inline-size: min(100%, 16rem);
+}
+
+@media (min-width: 48rem) {
+  .peca-alta .peca-tela {
+    inline-size: 100%;
+  }
+}
+
+.peca-alta video {
+  aspect-ratio: 9 / 16;
+}
+
+/* ---------- Na TV (escada) e palestra ---------- */
 
 .escada-tv {
   gap: var(--espaco-4);
@@ -85,73 +289,32 @@
   font-weight: 600;
 }
 
-.registro-poster {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 40rem;
-  block-size: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: var(--traco-fino) solid var(--borda);
-}
-
-/* ---------- Vídeos locais ---------- */
-
-.videos-registro {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--espaco-3) var(--espaco-2);
-  inline-size: 100%;
-  min-inline-size: 0;
-}
-
-.video-local {
-  display: grid;
-  gap: var(--espaco-1);
-  align-content: start;
-  margin: 0;
-  min-inline-size: 0;
-}
-
-.video-titulo {
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-subtitulo);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.video-rotulo {
-  display: inline-block;
-  margin-inline-end: var(--espaco-1);
-  padding: 0 var(--espaco-1);
-  border: var(--traco-fino) solid var(--borda-ui);
-  font-family: var(--fonte-mono);
+.nota-serie {
   font-size: var(--texto-pequeno);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  vertical-align: middle;
 }
 
-.video-tela {
-  inline-size: min(100%, 18rem);
-  min-inline-size: 0;
+/* Fotos da palestra: 2 colunas no celular, 4 no desktop; 4:5 declarado (sem CLS). */
+.fotos-palestra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  inline-size: 100%;
 }
 
-.video-tela video {
+.fotos-palestra img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  background: var(--grafite);
   border: var(--traco-fino) solid var(--borda);
 }
 
-.mais-videos {
-  gap: var(--espaco-2);
-}
-
-.mais-videos .videos-registro {
-  margin-block-start: var(--espaco-1);
+@media (min-width: 48rem) {
+  .fotos-palestra {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

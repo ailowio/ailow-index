@@ -1,0 +1,46 @@
+---
+import type { Idioma } from "../config/site";
+import { ROTULOS_B } from "../conteudo/rotulos-midia";
+import { rotuloCompleto } from "../lib/data-rotulo";
+import { duracaoIso, rotuloDuracao, type VideoPagina } from "../lib/midia-pagina";
+
+/*
+ * Uma peça da /midia (rodada 3, S7), curta (`/midia/<slug>`, ADR 008) ou longa (`/midia-longa/<slug>`, ADR 011).
+ * Padrão do QuadroVideo/VideoLocal: `preload="none"` + pôster local, nenhum byte do vídeo antes do toque (ADR 005,
+ * provado no E2E), `width`/`height` declarados e `aspect-ratio` no CSS pelo formato (sem CLS, sem barra preta: o
+ * 9:16 nunca vai num quadro 16:9). Legenda PT sempre (`captions`, a fala é em português); a EN, quando existe, é
+ * `subtitles` e vem ligada na página EN. Título, duração, data, formato, legendas e o selo de IA ficam visíveis.
+ */
+interface Props {
+  video: VideoPagina;
+  idioma: Idioma;
+}
+const { video: v, idioma } = Astro.props;
+const rb = ROTULOS_B[idioma];
+const tituloId = `t-${v.slug}`;
+const temIngles = v.legendas.some((l) => l.idioma === "en");
+---
+
+<figure
+  class:list={["peca", v.formato === "16:9" ? "peca-larga" : "peca-alta"]}
+  id={`peca-${v.slug}`}
+  data-peca={v.slug}
+  data-hospedagem={v.hospedagem}
+>
+  <figcaption class="peca-legenda">
+    <span class="peca-titulo" id={tituloId}>{v.titulo}</span>
+    <span class="peca-meta">
+      <time datetime={duracaoIso(v.duracao_s)}>{rotuloDuracao(v.duracao_s)}</time>
+      <time datetime={v.data}>{rotuloCompleto(v.data, idioma)}</time>
+      <span class="peca-formato">{v.formato}</span>
+    </span>
+    <span class="peca-legendas">{rb.legendasDe(temIngles)}</span>
+    {v.selo_ia && <span class="selo-ia" title={rb.seloIaTitulo}>{rb.seloIa}</span>}
+  </figcaption>
+  <div class="peca-tela">
+    <video controls preload="none" playsinline poster={v.poster} width={v.largura} height={v.altura} aria-labelledby={tituloId}>
+      <source src={v.src} type="video/mp4" />
+      {v.legendas.map((l) => <track kind={l.kind} src={l.src} srclang={l.srclang} label={l.rotulo} default={l.padrao} />)}
+    </video>
+  </div>
+</figure>
