@@ -326,9 +326,11 @@ a {
   border-block-end: var(--traco-fino) solid var(--borda);
 }
 
+/* S9 (D-R3-S9-02): a coluna nunca fica mais estreita que o rótulo (com `minmax(0, 1fr)`, "TRAJETÓRIA", 55 px, era
+   partida em 360 px, onde a coluna tinha 54); as outras dividem a sobra. Os 6 rótulos somam ~290 px em 320. */
 .faixa-apps ul {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(max-content, 1fr));
   gap: 0.25rem;
   margin: 0;
   padding: var(--espaco-1);
@@ -357,6 +359,7 @@ a {
 .faixa-apps .app-rotulo {
   font-size: 0.75rem;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 /* Toque e página atual (depois dos tamanhos, por especificidade): o tile vira acento cheio; o rótulo da página atual
