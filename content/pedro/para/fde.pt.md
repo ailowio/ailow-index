@@ -2,7 +2,7 @@
 familia: "fde"
 titulo: "Forward Deployed Engineer / AI Solutions"
 por_que_eu:
-  - "Levo sistemas à produção com cliente real: Ailow Cloud com discovery em 26 a 29/10/2026 e v1.0.0 em produção em 13/11/2026; Pulse v1.0.0 cerca de 15 horas depois do primeiro commit do repositório novo."
+  - "Levo sistemas à produção com cliente real: Ailow Cloud com discovery em 26 a 29/10/2026 e v1.0.0 em produção em 13/11/2026; Pulse v1.0.0 cerca de 15 horas depois do primeiro commit do repositório novo; o Cloud foi implantado de forma definitiva na loja piloto em 09/12/2026."
   - "Diagnostico em campo e conto o que quebrou: subcontagem e reinício em loop do firmware, RNF-02 reprovado em três rodadas, MVP de oito teares desmontado."
   - "Uso IA no desenvolvimento e em produto, com revisão: cinco versões do Cloud (v1.9.0 a v1.13.0) em nove dias, com CI verde em cada PR; harness de engenharia em repositório aberto."
 requisitos:

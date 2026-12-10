@@ -9,7 +9,7 @@ import { CATEGORIAS } from "../../src/fluxos/esquema";
 
 export const IDIOMAS = ["pt", "en"] as const;
 export const STATUS = ["producao", "validacao", "prototipo", "descontinuado"] as const;
-export const AREAS = ["SGI", "IoT", "Cloud", "Agentes", "Gestao", "Midia", "Formacao"] as const;
+export const AREAS = ["SGI", "IoT", "Cloud", "Agentes", "Gestao", "Midia", "Formacao", "Sites"] as const;
 export const LETRAS = ["A", "B", "C", "D"] as const;
 export const COBERTURAS = ["forte", "parcial", "lacuna"] as const;
 export const NIVEIS = ["producao", "com-apoio", "estudou"] as const;

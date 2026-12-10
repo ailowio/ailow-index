@@ -2,7 +2,7 @@
 familia: "iiot"
 titulo: "Industrial IoT / Indústria 4.0"
 por_que_eu:
-  - "Do sensor ao banco, em máquina real: firmware ESP32 da v1.0 (03/02/2026) à v1.9 em validação, broker MQTT (Mosquitto) em servidor próprio, coletor MQTT para Postgres e planta ao vivo."
+  - "Do sensor ao banco, em máquina real: firmware ESP32 da v1.0 (03/02/2026) à v1.9 em validação, broker MQTT (Mosquitto) em servidor próprio, conector MQTT em TypeScript para o Postgres (o coletor antigo, em Python, é legado) e planta ao vivo, com a interface pública desde 08/12/2026."
   - "Medi e melhorei sem mexer na meta: p95 dos cartões de máquina de 400 a 480 ms para 155 a 222 ms (155, 142 e 159 ms na segunda rodada)."
   - "Conto a falha de campo: subcontagem e reinício em loop depois de dias de operação, que o teste de bancada não pegou; v1.9 gravada em 18/11/2026 e em validação."
 requisitos:
