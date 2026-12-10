@@ -207,10 +207,45 @@ export const esquemaTrajetoria = z.strictObject({
 
 const slugVideo = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug de pacote da bancada (public/midia/<slug>)");
 const esquemaVideo = z.strictObject({ slug: slugVideo, titulo: z.string().min(1) });
+/**
+ * Rodada 3, S7 (Q33): as categorias da /midia, na ordem do sumário. A página monta cada categoria a partir daqui; o
+ * id é a âncora (`#na-tv`). `na-tv` e `palestra` vêm dos registros; as outras, de `longas` e `videos_bancada`.
+ */
+export const CATEGORIAS_MIDIA = [
+  "apresentacao",
+  "na-tv",
+  "serie-entrevistas",
+  "ailow-cloud",
+  "o-que-eu-faco",
+  "chao-de-fabrica",
+  "palestra",
+] as const;
+const categoriaMidia = z.enum(CATEGORIAS_MIDIA);
+/** Foto da palestra (S7, Q32; procedimento da revisão V13 do ADR 008): quadro recortado, WebP ≤ 80 KB, alt obrigatório. */
+const esquemaFotoPalestra = z.strictObject({
+  arquivo: z.string().regex(/^\/fotos\/sindigrafica\/[a-z0-9-]+\.webp$/),
+  largura: z.number().int().positive(),
+  altura: z.number().int().positive(),
+  alt: z.string().min(10).max(300),
+  /** Quadro de origem (`<vídeo>/frame_NNNNN`, só leitura, fora do repositório). Não aparece na página. */
+  origem: z.string().regex(/^IMG_\d{4}\/frame_\d{5}$/),
+});
 export const esquemaMidia = z.strictObject({
   titulo: z.string().min(1),
   evidencias: z.array(idEvidencia),
   revisao_pedro: revisao,
+  /** Sumário (Q33): nome e uma linha "o que você vai ver e por que importa", na ordem de `CATEGORIAS_MIDIA`. */
+  categorias: z
+    .array(
+      z.strictObject({
+        id: categoriaMidia,
+        nome: z.string().min(1).max(60),
+        /** Nome curto no sumário (cabe numa linha em 390 px); sem ele, vale o `nome`. */
+        curto: z.string().min(1).max(20).optional(),
+        resumo: z.string().min(1).max(220),
+      }),
+    )
+    .length(CATEGORIAS_MIDIA.length),
   /** Os 4 registros públicos; `poster` e `videos` só apontam para arquivos já importados (ADR 008). */
   registros: z
     .array(
@@ -225,11 +260,21 @@ export const esquemaMidia = z.strictObject({
           .regex(/^\/entrevistas\/[a-z0-9-]+\.webp$/)
           .optional(),
         videos: z.array(esquemaVideo),
+        /** Q31: a entrevista completa, peça do manifesto da mídia longa (`src-pedro/conteudo/midia-longa.json`). */
+        completa: slugVideo.optional(),
+        /** Q32: fotos do registro (só a palestra). */
+        fotos: z.array(esquemaFotoPalestra).min(3).max(6).optional(),
       }),
     )
     .length(4),
-  /** Episódios da bancada que não são de um dos 4 registros (a UI decide se os mostra). */
-  videos_bancada: z.array(esquemaVideo),
+  /**
+   * As 8 peças longas (ADR 011), com a categoria, o título da página e o selo de IA da bancada (as de `na-tv` são as
+   * `completa` dos registros). A chave é `peca` (não
+   * `slug`) de propósito: `slug:` é o que a integração copia de `public/midia/`, e a peça longa não mora lá.
+   */
+  longas: z.array(z.strictObject({ peca: slugVideo, titulo: z.string().min(1), categoria: categoriaMidia, selo_ia: z.boolean() })),
+  /** Vídeos curtos da bancada (`public/midia/<slug>`) que não são de um dos 4 registros, cada um na sua categoria. */
+  videos_bancada: z.array(z.strictObject({ slug: slugVideo, titulo: z.string().min(1), categoria: categoriaMidia })),
 });
 
 export const esquemaStack = z

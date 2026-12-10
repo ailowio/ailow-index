@@ -222,3 +222,45 @@ As legendas do pitch e do filme do Projeto Final citam em fala o primeiro nome d
 ### D-R3-08 — E2E da stack conta pelos dados (orquestrador, 2026-12-10)
 
 `e2e/pedro/pedro.e2e.ts` ("stack: 18 itens (D-R11)") reprovou no CI do PR #58 porque a S2b levou a stack a 20 itens (Q21). Regra equivalente nova: um cartão por item de `content/pedro/stack.pt.json`, com piso de 10; a faixa 10–20 continua no esquema e em `test/pedro/rodada3-stack.test.ts`. Nenhuma expectativa ficou mais fraca: o número saiu de uma constante para a fonte.
+
+## Rodada 3, sessão S7: mídia (2026-12-10)
+
+Relato completo: `docs/pedro/rodada-3/sessoes/S7.md`. Testes: `test/pedro/r3-midia.test.ts` e `e2e/pedro/r3-midia.e2e.ts`.
+
+### D-R3-S7-01 — Todas as peças, cada uma uma vez (Q30, Q38, C02)
+
+- A `/midia` (PT e EN) mostra as 8 peças longas do manifesto (ADR 011) e **os 12 curtos** de `public/midia` (o prompt dizia 11; a própria lista dele soma 12: 4 reels, pitch, Fixado 00, E6, Chão #1 e #2, teasers P1, P2 e P3). FDS Ubajara e Tiozão nunca estiveram em `public/midia` nem no manifesto.
+- `src-pedro/lib/midia-pagina.ts` (`montarMidia`) junta conteúdo, manifesto e `site.json` dos curtos e **derruba o build** se uma peça do manifesto ou uma pasta de `public/midia` ficar fora da página, aparecer duas vezes ou se o conteúdo citar peça inexistente. Canários no Vitest; o conjunto renderizado é conferido no E2E contra o manifesto + as pastas.
+- Cada peça aparece **uma vez**. Os teasers P1 e P2, que ficavam dentro do registro da UFC, foram para a "Série Entrevistas" junto com o P3 e os episódios completos (são teasers dos episódios, não da TV); a escada da Na TV ganhou um link "Trechos editados das entrevistas, em episódios: Série Entrevistas". Motivo: repetir 3 vídeos custaria ~68 KB de pôster e o visitante veria o mesmo vídeo duas vezes.
+
+### D-R3-S7-02 — Esquema da mídia (`esquemas.ts`, só o bloco `esquemaMidia`)
+
+- O conteúdo ganhou `categorias` (id, nome, `curto` opcional para o sumário, resumo de 1 linha), `longas` (as 8 peças com título PT/EN, categoria e `selo_ia`), `registros[].completa` (Q31) e `registros[].fotos` (Q32). Fatos continuam no conteúdo (ADR 006); o restante (duração, data, formato, legendas) vem do manifesto e do `site.json`. Nenhuma outra parte de `esquemas.ts` foi tocada.
+- A chave da peça longa é `peca`, não `slug`: a integração (`integracao-midia-pedro.mjs`) copia de `public/midia/` todo `slug:` citado, e a peça longa não mora lá.
+- `selo_ia` das longas: copiado do `site.json` de cada pacote da bancada (só o filme do Projeto Final é `true`). **Alerta para o Pedro:** P1–P3 (e os teasers) estão `selo_ia: false` na bancada, mas o HANDOFF da série diz que usam trechos com clone HeyGen e voz ElevenLabs (o selo "clone IA" vai gravado no próprio vídeo). A página segue a bancada; se o Pedro quiser o selo também na página, basta trocar para `true` no `site.json`/conteúdo.
+
+### D-R3-S7-03 — Legendas e selo
+
+- PT é `kind="captions"` (a fala é em português) e vem ligada; a EN (só a A03 tem) é `kind="subtitles"` e vem ligada na página EN. Cada vídeo tem exatamente uma `captions`, o que mantém válido o teste antigo do build (`track kind="captions"` = número de vídeos). Rótulo visível por peça: "legendas em português" / "Portuguese captions" (A03: "legendas em português e inglês" / "English and Portuguese captions").
+- `<video>` não tem `loading="lazy"` (o atributo só existe em `img`/`iframe`): o pôster é pedido no carregamento; `preload="none"` garante que o `.mp4` não. As fotos da palestra usam `loading="lazy"`.
+
+### D-R3-S7-04 — Orçamento de peso da `/midia`
+
+- 270 → **450 KiB** (PT e EN), medido 421 KiB depois da mudança (antes 254,4). Detalhe e justificativa na nota de `scripts/orcamentos-peso-pedro.json`. Os pôsteres dos curtos chegam prontos da bancada (ADR 008) e não foram recomprimidos.
+
+### D-R3-S7-05 — Teste antigo alterado: `test/pedro/midia-pedro.test.ts`
+
+- "lê do conteúdo os 10 vídeos…" virou "os 12 vídeos…": a lista esperada ganhou `pitch-ailow-cloud` e `teaser-p3-da-dor-ao-sistema` (importados na S1 e agora na página por pedido do Pedro, Q30/C02). A regra equivalente e mais forte ("conteúdo cita = todas as pastas de `public/midia`") está em `test/pedro/r3-midia.test.ts`. Pôsteres e canário intocados.
+
+### D-R3-S7-06 — Teste antigo alterado: `e2e/pedro/rodada2-paginas-b.e2e.ts` (`/midia` e `/en/midia`)
+
+- O teste descrevia a página antiga: pôster e vídeo só em `/midia/…`, 2 registros com pôster parado (`img[src^='/entrevistas/']`) e 8 vídeos em "Mais vídeos". Regra equivalente: pôster e `source` em `/midia/` ou `/midia-longa/` (ADR 011), HEAD 200 no pôster, na legenda e no mp4 curto (o mp4 longo entra na imagem pelo Dockerfile, não no dist), os 3 registros de TV com o vídeo da entrevista completa e os 12 curtos na página. Continuam iguais: 4 registros, 0 iframe, 0 terceiros e 0 `.mp4` antes do toque, `preload="none"`, `controls`, `playsinline`, 1 `captions` por vídeo e o texto "Na TV"/"On TV".
+
+### D-R3-S7-07 — Fotos da palestra (Q32)
+
+- 4 quadros de `D:/frames-sindigrafica-2026-08-02/` (só leitura), recortados em 4:5 (1080x1350 a partir do quadro 1080x1920), reduzidos a 480x600, WebP q78, 10,6 a 12,1 KB cada, em `public-pedro/fotos/sindigrafica/`. Origem, recorte e alt por foto no S7.md. Nenhum rosto de terceiro identificável (plateia só de costas), nenhum slide com dado (só títulos), nenhuma marca de terceiro legível: nada a borrar. Quadros com plateia de frente (IMG_2323 do meio, IMG_2331) e o slide com tela de navegador (IMG_2425) ficaram de fora.
+- Tetos por teste (`r3-midia.test.ts`, com canário): 3 a 6 fotos, WebP real, ≤ 80 KB, dimensões do arquivo = declaradas, alt ≥ 30 caracteres, nenhum arquivo órfão na pasta.
+
+### D-R3-S7-08 — Sumário no celular
+
+- Sumário em 2 colunas, nome curto ("Na TV", "Palestra"), título "Sumário" só para leitor de tela (nomeia o `<nav>`), intervalos de 24 px na página no celular e introdução de 1 linha: o primeiro vídeo começa em ~710 px em 390 x 844 (antes da compactação, 821). O E2E exige < 724 px (pelo menos 120 px do vídeo na 1ª tela).
