@@ -8,12 +8,17 @@ import { arquivosDeMidia, copiarMidia, usadosPeloConteudo } from "../../scripts/
 const RAIZ = resolve(import.meta.dirname, "../..");
 
 describe("integração de mídia do pedro (D-R05)", () => {
-  it("lê do conteúdo os 5 vídeos e os 3 pôsteres, e todos existem em public/", () => {
+  it("lê do conteúdo os 10 vídeos e os 3 pôsteres, e todos existem em public/", () => {
     const { slugs, posters } = usadosPeloConteudo(RAIZ);
     expect(slugs).toEqual([
       "chao-1-dois-quadros",
       "chao-2-sinal-chegou",
+      "e6-maquinas-contam-a-producao",
       "fixado-00-o-que-eu-faco",
+      "reel-50-usuarios-numa-fila",
+      "reel-do-talao-a-5-toques",
+      "reel-o-deploy-falhou",
+      "reel-venda-em-5-toques",
       "teaser-p1-improvisar-sob-pressao",
       "teaser-p2-teoria-na-pratica",
     ]);
