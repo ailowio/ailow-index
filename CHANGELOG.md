@@ -4,6 +4,8 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-09
+
 ### Adicionado
 - **pedro.ailow.com.br, mídia completa da bancada:** 5 pacotes novos importados pelo contrato do ADR 008 (4 reels do Ailow Cloud, 26 a 34 s, e o E6 de "O que eu faço?", 76 s), todos com legenda em português e pôster, listados em "Mais vídeos" de `/midia` e `/en/midia`. Legendas geradas com Whisper local e revisadas contra os roteiros da bancada.
 
