@@ -12,6 +12,11 @@ import "../styles/case-fluxo.css";
 // (cada nó é um link para a âncora real do capítulo) → capítulos → laboratório com os fluxos reais de
 // src/data/fluxos (o mesmo Explorador do ailow.com.br, um por aba). Ver o fluxo da história não pede JavaScript;
 // o script só troca a aba do laboratório e liga os exploradores.
+// Rodada 3, S4 (Q15/Q16): seletor e quadro na mesma moldura (.lab-quadro), o seletor logo acima do desenho, e o
+// texto do fluxo abaixo dele (só na tela, por `order`: no código o título abre a seção, para leitor de tela; o texto
+// não tem nada focável, a ordem do Tab não muda); o desenho abre ajustado à tela (CSS do Explorador). Entrar por um
+// link de fluxo rola até a moldura (também no load, depois da rolagem nativa da âncora), para seletor e desenho
+// aparecerem juntos.
 interface Props {
   idioma: Idioma;
   etapas: EtapaFluxo[];
@@ -35,7 +40,7 @@ const langConteudo = idioma === "en" ? "pt-BR" : undefined;
 const primeiro = nos[0];
 const ultimo = nos[nos.length - 1];
 
-const scriptLab = `(function(){var l=document.querySelector("[data-laboratorio]");if(!l)return;var abas=l.querySelectorAll("[data-aba]");function abrir(id,rolar){var p=document.getElementById(id);if(!p||!p.classList.contains("lab-painel"))return false;l.querySelectorAll(".lab-painel").forEach(function(x){x.classList.toggle("ativo",x===p)});abas.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(rolar)p.scrollIntoView({block:"start"});return true}abas.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("href").slice(1);abrir(id,false);history.replaceState(null,"","#"+id)})});function H(){var id=decodeURIComponent(location.hash.slice(1));if(id)abrir(id,true)}addEventListener("hashchange",H);H()})()`;
+const scriptLab = `(function(){var l=document.querySelector("[data-laboratorio]");if(!l)return;var abas=l.querySelectorAll("[data-aba]");function abrir(id,rolar){var p=document.getElementById(id);if(!p||!p.classList.contains("lab-painel"))return false;l.querySelectorAll(".lab-painel").forEach(function(x){x.classList.toggle("ativo",x===p)});abas.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(rolar)p.parentNode.scrollIntoView({block:"start"});return true}abas.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("href").slice(1);abrir(id,false);history.replaceState(null,"","#"+id)})});function H(){var id=decodeURIComponent(location.hash.slice(1));if(id)abrir(id,true)}addEventListener("hashchange",H);addEventListener("load",H);H()})()`;
 ---
 
 {intro.trim() !== "" && <div class="corpo" set:html={intro} />}
@@ -86,29 +91,31 @@ const scriptLab = `(function(){var l=document.querySelector("[data-laboratorio]"
 <section class="laboratorio" aria-labelledby="laboratorio" data-laboratorio>
   <h2 id="laboratorio">{r.laboratorio}</h2>
   <p class="nota">{r.laboratorioIntro}</p>
-  <nav class="lab-abas" aria-label={r.laboratorioAbas}>
+  <div class="lab-quadro">
+    <nav class="lab-abas" aria-label={r.laboratorioAbas}>
+      {lab.map((f, i) => (
+        <a class="lab-aba" href={`#fluxo-${f.slug}`} data-aba aria-current={i === 0 ? "true" : undefined}>
+          <span class="lab-aba-titulo" lang={langConteudo}>{f.titulo}</span>
+          <span class="lab-aba-meta">{r.estadoFluxo[f.estado]} · {f.nos.length}&nbsp;{r.nos}</span>
+        </a>
+      ))}
+    </nav>
     {lab.map((f, i) => (
-      <a class="lab-aba" href={`#fluxo-${f.slug}`} data-aba aria-current={i === 0 ? "true" : undefined}>
-        <span class="lab-aba-titulo" lang={langConteudo}>{f.titulo}</span>
-        <span class="lab-aba-meta">{r.estadoFluxo[f.estado]} · {f.nos.length} {r.nos}</span>
-      </a>
+      <section id={`fluxo-${f.slug}`} class:list={["lab-painel", { ativo: i === 0 }]} aria-labelledby={`titulo-fluxo-${f.slug}`}>
+        <div class="lab-cabeca">
+          <h3 id={`titulo-fluxo-${f.slug}`} lang={langConteudo}>{f.titulo}</h3>
+          <p class="lab-meta">
+            <span class={`lab-estado estado-${f.estado}`}>{r.estadoFluxo[f.estado]}</span>
+            <span>{r.criado} {f.criado}</span>
+            <span>{f.nos.length} {r.nos}</span>
+          </p>
+          <p lang={langConteudo}>{f.resumo}</p>
+          <p class="lab-historia" lang={langConteudo}>{f.historia}</p>
+        </div>
+        <Fluxo fluxo={f} idioma={idioma} sufixo={f.slug} script={i === lab.length - 1} />
+      </section>
     ))}
-  </nav>
-  {lab.map((f, i) => (
-    <section id={`fluxo-${f.slug}`} class:list={["lab-painel", { ativo: i === 0 }]} aria-labelledby={`titulo-fluxo-${f.slug}`}>
-      <div class="lab-cabeca">
-        <h3 id={`titulo-fluxo-${f.slug}`} lang={langConteudo}>{f.titulo}</h3>
-        <p class="lab-meta">
-          <span class={`lab-estado estado-${f.estado}`}>{r.estadoFluxo[f.estado]}</span>
-          <span>{r.criado} {f.criado}</span>
-          <span>{f.nos.length} {r.nos}</span>
-        </p>
-        <p lang={langConteudo}>{f.resumo}</p>
-        <p class="lab-historia" lang={langConteudo}>{f.historia}</p>
-      </div>
-      <Fluxo fluxo={f} idioma={idioma} sufixo={f.slug} script={i === lab.length - 1} />
-    </section>
-  ))}
+  </div>
 </section>
 <noscript><style>.laboratorio .lab-painel{display:grid}</style></noscript>
 <script is:inline set:html={scriptLab} />

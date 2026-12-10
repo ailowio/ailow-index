@@ -2,6 +2,8 @@
 /**
  * Explorador de um fluxo do n8n (F5). O desenho é SVG estático gerado no build (0 JS para ver).
  * JS pequeno só para: tocar/Enter num nó abre o painel; Esc fecha; zoom; arrastar para navegar; "Ver rodando".
+ * Rodada 3, S4 (Q15): abre ajustado à tela só com CSS (svg sem `style`, ver explorar.css); o zoom parte da escala
+ * que está na tela e "Ajustar à tela" apaga o `style`.
  * Sem JS: a lista "Ver como lista" tem todos os passos (também é a alternativa para leitor de tela).
  */
 import type { Fluxo } from "../fluxos/esquema";
@@ -69,17 +71,10 @@ const CATEGORIA_EN: Record<keyof typeof NOMES_CATEGORIA, string> = {
 const nomeCategoria = (c: keyof typeof NOMES_CATEGORIA) => (idioma === "en" ? CATEGORIA_EN[c] : NOMES_CATEGORIA[c]);
 
 // Liga todo explorador ainda não ligado (data-pronto): com um ou com vários na página, o comportamento é o mesmo.
-const script = `(function(){document.querySelectorAll("[data-explorador]:not([data-pronto])").forEach(function(r){r.setAttribute("data-pronto","");var t=r.querySelector(".tela"),s=r.querySelector("svg.canvas"),p=r.querySelector(".painel-no"),z=1,W=+s.getAttribute("width"),H=+s.getAttribute("height"),a=null;function Z(v){z=Math.min(2.5,Math.max(.4,v));s.style.width=W*z+"px";s.style.height=H*z+"px"}function F(){if(a){a.classList.remove("ativo");a.setAttribute("aria-pressed","false")}a=null;p.hidden=true}function A(n){if(a)a.classList.remove("ativo");a=n;n.classList.add("ativo");n.setAttribute("aria-pressed","true");p.querySelector("h3").textContent=n.dataset.rotulo;p.querySelector(".oqf").textContent=n.dataset.oqf;p.querySelector(".tec").textContent=n.dataset.cat+" · n8n: "+n.dataset.tec;p.hidden=false}s.addEventListener("click",function(e){var n=e.target.closest(".no");if(n)A(n)});s.addEventListener("keydown",function(e){var n=e.target.closest(".no");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();A(n)}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){var n=a;F();if(n)n.focus()}});p.querySelector("[data-fechar]").addEventListener("click",F);r.querySelector("[data-mais]").addEventListener("click",function(){Z(z*1.25)});r.querySelector("[data-menos]").addEventListener("click",function(){Z(z/1.25)});r.querySelector("[data-ajustar]").addEventListener("click",function(){Z(t.clientWidth/W)});var b=r.querySelector("[data-rodar]");b.addEventListener("click",function(){var on=s.classList.toggle("rodando");b.setAttribute("aria-pressed",on?"true":"false")});var d=null;t.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.target.closest(".no"))return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,u:t.scrollTop};t.classList.add("arrastando")});addEventListener("pointermove",function(e){if(!d)return;t.scrollLeft=d.l-(e.clientX-d.x);t.scrollTop=d.u-(e.clientY-d.y)});addEventListener("pointerup",function(){d=null;t.classList.remove("arrastando")})})})()`;
+const script = `(function(){document.querySelectorAll("[data-explorador]:not([data-pronto])").forEach(function(r){r.setAttribute("data-pronto","");var t=r.querySelector(".tela"),s=r.querySelector("svg.canvas"),p=r.querySelector(".painel-no"),W=+s.getAttribute("width"),H=+s.getAttribute("height"),a=null;function Z(v){v=Math.min(2.5,Math.max(.02,v*Math.min(s.clientWidth/W,s.clientHeight/H)));s.style.width=W*v+"px";s.style.height=H*v+"px"}function F(){if(a){a.classList.remove("ativo");a.setAttribute("aria-pressed","false")}a=null;p.hidden=true}function A(n){if(a)a.classList.remove("ativo");a=n;n.classList.add("ativo");n.setAttribute("aria-pressed","true");p.querySelector("h3").textContent=n.dataset.rotulo;p.querySelector(".oqf").textContent=n.dataset.oqf;p.querySelector(".tec").textContent=n.dataset.cat+" · n8n: "+n.dataset.tec;p.hidden=false}s.addEventListener("click",function(e){var n=e.target.closest(".no");if(n)A(n)});s.addEventListener("keydown",function(e){var n=e.target.closest(".no");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();A(n)}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){var n=a;F();if(n)n.focus()}});p.querySelector("[data-fechar]").addEventListener("click",F);r.querySelector("[data-mais]").addEventListener("click",function(){Z(1.25)});r.querySelector("[data-menos]").addEventListener("click",function(){Z(.8)});r.querySelector("[data-ajustar]").addEventListener("click",function(){s.removeAttribute("style")});var b=r.querySelector("[data-rodar]");b.addEventListener("click",function(){var on=s.classList.toggle("rodando");b.setAttribute("aria-pressed",on?"true":"false")});var d=null;t.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.target.closest(".no"))return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,u:t.scrollTop};t.classList.add("arrastando")});addEventListener("pointermove",function(e){if(!d)return;t.scrollLeft=d.l-(e.clientX-d.x);t.scrollTop=d.u-(e.clientY-d.y)});addEventListener("pointerup",function(){d=null;t.classList.remove("arrastando")})})})()`;
 ---
 
 <div class="explorador" data-explorador>
-  <div class="ferramentas" role="toolbar" aria-label={T.controles}>
-    <button type="button" data-menos aria-label={T.afastar}>−</button>
-    <button type="button" data-mais aria-label={T.aproximar}>+</button>
-    <button type="button" data-ajustar>{T.ajustar}</button>
-    <button type="button" data-rodar aria-pressed="false">{T.rodar}</button>
-  </div>
-
   <div class="tela" tabindex="0" aria-label={T.tela}>
     <svg
       class="canvas"
@@ -137,6 +132,15 @@ const script = `(function(){document.querySelectorAll("[data-explorador]:not([da
         }
       </g>
     </svg>
+  </div>
+
+  {/* Rodada 3, S4 (Q16): os controles ficam embaixo do desenho, como no editor do n8n; em cima dele fica só o que
+      escolhe o fluxo (no case do pedro.ailow, o seletor de abas, colado ao quadro). */}
+  <div class="ferramentas" role="toolbar" aria-label={T.controles}>
+    <button type="button" data-menos aria-label={T.afastar}>−</button>
+    <button type="button" data-mais aria-label={T.aproximar}>+</button>
+    <button type="button" data-ajustar>{T.ajustar}</button>
+    <button type="button" data-rodar aria-pressed="false">{T.rodar}</button>
   </div>
 
   <aside class="painel-no" hidden aria-live="polite">
