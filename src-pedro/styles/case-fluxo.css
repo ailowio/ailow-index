@@ -380,6 +380,9 @@
   display: none;
   gap: var(--espaco-2);
   min-inline-size: 0;
+  /* Entrar por `#fluxo-…`: o script grava em `--am` ("até a moldura") a distância do painel ao topo da moldura, e qualquer
+     rolagem até o painel (a do script ou a nativa da âncora, mesmo depois do load) para na moldura, seletor à vista. */
+  scroll-margin-block-start: calc(var(--am, 0px) + var(--espaco-4));
 }
 
 .laboratorio .lab-painel.ativo {

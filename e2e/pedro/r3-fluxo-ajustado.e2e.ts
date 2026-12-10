@@ -91,6 +91,24 @@ for (const rota of ROTAS) {
     });
   }
 
+  // Corrida do CI do main (a750bd5): o Chrome pode refazer a rolagem nativa da âncora DEPOIS do `load` do script,
+  // levando o painel ao topo e o seletor para fora da tela. Simula essa rolagem nativa de forma determinística: ela
+  // também tem de parar no topo da moldura (scroll-margin do painel), com seletor e desenho juntos.
+  for (const tamanho of TAMANHOS) {
+    test(`${rota} ${tamanho.width} px: a rolagem nativa da âncora, mesmo depois do load, mostra o seletor junto do fluxo`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(tamanho);
+      await page.goto(`${rota}#fluxo-lina-atendimento-whatsapp`, { waitUntil: "load" });
+      await page.evaluate(() => {
+        scrollTo(0, 0);
+        document.getElementById("fluxo-lina-atendimento-whatsapp")?.scrollIntoView();
+      });
+      await expect(page.locator(".lab-abas")).toBeInViewport({ ratio: 1 });
+      await expect(page.locator("#fluxo-lina-atendimento-whatsapp .tela")).toBeInViewport({ ratio: 1 });
+    });
+  }
+
   test(`${rota}: o zoom aproxima e "Ajustar à tela" volta ao fluxo inteiro`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(`${rota}#fluxo-lina-atendimento-whatsapp`, { waitUntil: "networkidle" });
