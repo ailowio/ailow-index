@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.080
+No dia 13, o deploy falhou de verdade,
+
+00:00:03.480 --> 00:00:06.100
+e foi bom. A reversão funcionou.
+
+00:00:06.460 --> 00:00:09.580
+A API voltou e nenhum dado se perdeu, mas
+
+00:00:09.580 --> 00:00:10.780
+o script relatou errado.
+
+00:00:11.200 --> 00:00:13.540
+Virou registro no Runbook, três testes
+
+00:00:13.540 --> 00:00:15.820
+novos e a correção no pull request 33.
+
+00:00:17.020 --> 00:00:19.040
+O código e as decisões são meus.
+
+00:00:19.540 --> 00:00:21.140
+Eu respondo por cada linha.
+
+00:00:21.920 --> 00:00:24.420
+Um balcão pequeno merece software de verdade.
