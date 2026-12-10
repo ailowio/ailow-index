@@ -26,7 +26,7 @@ function violacoes(base: string): string[] {
   const itens = listarMidia(base);
   for (const i of itens) {
     const bytes = statSync(i.caminho).size;
-    if (bytes > TETOS.videoBytes) v.push(`${i.pasta}/${i.arquivo}: ${bytes} B acima de 8 MB`);
+    if (bytes > TETOS.videoBytes) v.push(`${i.pasta}/${i.arquivo}: ${bytes} B acima de 10 MB`);
   }
   for (const pasta of new Set(itens.map((i) => i.pasta))) {
     const nomes = itens.filter((i) => i.pasta === pasta).map((i) => i.arquivo);
@@ -41,7 +41,7 @@ function violacoes(base: string): string[] {
 describe("public/midia (V06)", () => {
   const base = join(raiz, "public", "midia");
 
-  it("há pacotes importados e nenhum arquivo passa de 8 MB; todo vídeo tem .vtt e pôster", () => {
+  it("há pacotes importados e nenhum arquivo passa de 10 MB; todo vídeo tem .vtt e pôster", () => {
     expect(listarMidia(base).length).toBeGreaterThan(0);
     expect(violacoes(base)).toEqual([]);
   });
@@ -57,19 +57,33 @@ describe("public/midia (V06)", () => {
   });
 
   // V06 · 2026-11-20 · P3 retirado pelo orquestrador: valor/lista de pedidos em tela (o pacote segue na bancada, em final/site/).
-  it("os slugs importados são os da V06 e o vídeo da bancada longo (E6, 76 s) não entrou", () => {
+  it("os slugs importados são os da V06 mais os 4 reels do Ailow Cloud e o E6 (2026-12-09, teto de 90 s)", () => {
     const pastas = readdirSync(base).sort();
     expect(pastas).toEqual([
       "chao-1-dois-quadros",
       "chao-2-sinal-chegou",
+      "e6-maquinas-contam-a-producao",
       "fixado-00-o-que-eu-faco",
+      "reel-50-usuarios-numa-fila",
+      "reel-do-talao-a-5-toques",
+      "reel-o-deploy-falhou",
+      "reel-venda-em-5-toques",
       "teaser-p1-improvisar-sob-pressao",
       "teaser-p2-teoria-na-pratica",
     ]);
   });
 
   it("peça com voz ou imagem gerada por IA leva selo_ia true", () => {
-    for (const p of ["fixado-00-o-que-eu-faco", "chao-1-dois-quadros", "chao-2-sinal-chegou"]) {
+    for (const p of [
+      "fixado-00-o-que-eu-faco",
+      "chao-1-dois-quadros",
+      "chao-2-sinal-chegou",
+      "e6-maquinas-contam-a-producao",
+      "reel-50-usuarios-numa-fila",
+      "reel-do-talao-a-5-toques",
+      "reel-o-deploy-falhou",
+      "reel-venda-em-5-toques",
+    ]) {
       expect(JSON.parse(readFileSync(join(base, p, "site.json"), "utf8")).selo_ia, p).toBe(true);
     }
   });
@@ -87,7 +101,7 @@ describe("/apresentacao liga um pacote (V06)", () => {
 });
 
 describe("canário do gate de mídia (L-0006)", () => {
-  it("reprova arquivo acima de 8 MB, vídeo sem .vtt e vídeo sem pôster", () => {
+  it("reprova arquivo acima de 10 MB, vídeo sem .vtt e vídeo sem pôster", () => {
     const tmp = mkdtempSync(join(tmpdir(), "midia-canario-"));
     try {
       mkdirSync(join(tmp, "grande"));

@@ -42,10 +42,10 @@ describe("contrato do pacote (ADR 008): o que passa", () => {
     expect(r.erros).toEqual([]);
   });
 
-  it("os tetos são os do ADR 005/008 (leitura estrita: MB = 1.000.000 bytes)", () => {
+  it("os tetos são os do ADR 005/008 (leitura estrita: MB = 1.000.000 bytes; ADR 008, revisão de 2026-12-09: 90 s e 10 MB)", () => {
     expect(TETOS).toEqual({
-      videoBytes: 8_000_000,
-      videoSegundos: 60,
+      videoBytes: 10_000_000,
+      videoSegundos: 90,
       posterBytes: 80_000,
       ogBytes: 200_000,
     });
@@ -54,7 +54,7 @@ describe("contrato do pacote (ADR 008): o que passa", () => {
 });
 
 describe("canários: pacote fora do contrato é recusado (L-0006)", () => {
-  it("vídeo acima do teto de 8 MB", () => {
+  it("vídeo acima do teto de 10 MB", () => {
     const pasta = copiar("valido-video");
     writeFileSync(join(pasta, "video-720p.mp4"), Buffer.concat([readFileSync(join(pasta, "video-720p.mp4")), Buffer.alloc(TETOS.videoBytes)]));
     expect(textos(validarPacote(pasta))).toMatch(/video-720p\.mp4.*teto/);
@@ -71,9 +71,9 @@ describe("canários: pacote fora do contrato é recusado (L-0006)", () => {
     expect(t).toMatch(/og-1200x630\.png.*teto/);
   });
 
-  it("duração declarada acima de 60 s para vídeo hospedado", () => {
+  it("duração declarada acima de 90 s para vídeo hospedado", () => {
     const pasta = copiar("valido-video");
-    gravarSite(pasta, { ...lerSite(pasta), duracao_s: 61 });
+    gravarSite(pasta, { ...lerSite(pasta), duracao_s: 91 });
     expect(textos(validarPacote(pasta))).toMatch(/duracao_s/);
   });
 

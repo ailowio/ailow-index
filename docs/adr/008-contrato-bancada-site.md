@@ -60,3 +60,10 @@ Contraponto registrado: sem git na bancada, não há histórico do pacote do lad
 - **Primeiras fotos:** V156 (quadro de comando, #047) e V385 (caixa de sensores do piloto, #081).
 - **Limite declarado:** como no vídeo, o teste não vê a imagem; a revisão visual é do PR. Se as fotos passarem de poucas, revisitar: um pacote `final/site/<slug>/` com `foto.webp` e `site.json` aprovado na bancada, como o de vídeo.
 - **Contraponto:** a foto não tem `aprovado_por` da bancada; a evidência de aprovação é o PR (AUD-20). Se o Pedro quiser vetar uma foto, basta remover o JSON e o WebP no mesmo PR (o teste de órfão garante que não sobra arquivo).
+
+## Revisão em 2026-12-09: teto de 90 s e 10 MB
+
+- **Decisão (orquestrador, autonomia delegada pelo Pedro):** `TETOS.videoSegundos` 60 → 90 e `TETOS.videoBytes` 8 MB → 10 MB. Motivo: o episódio E6 da série "O que eu faço?" (76 s, aprovado na bancada) é uma peça curta de 9:16 que cabe em ~8,5 MB a 720p e não precisa de YouTube. Entrevistas longas continuam exigindo `youtube_id` (ADR 005).
+- **Evidência:** `test/midia/pacote.test.ts` (tetos e canários em 91 s e acima de 10 MB) e `test/midia-publicada.test.ts` (nenhum arquivo importado acima do teto).
+- **Contraponto:** mais bytes por visita ao tocar o vídeo (o `.mp4` só é pedido depois do toque, `preload="none"`). O orçamento de peso por página não conta vídeo; contou o pôster (ver `scripts/orcamentos-peso-pedro.json`).
+- **Importados nesta data:** `reel-do-talao-a-5-toques`, `reel-venda-em-5-toques`, `reel-50-usuarios-numa-fila`, `reel-o-deploy-falhou`, `e6-maquinas-contam-a-producao`. Fora, de propósito: pitch do edital (cita o nome do primeiro cliente e do dono), teaser P3 (dado em tela, V06), Tiozão e FDS Ubajara (cliente e projeto pessoal) e as peças longas (6 min, pedem YouTube).

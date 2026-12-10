@@ -7,8 +7,8 @@ import { z } from "astro/zod";
 
 /** Tetos (ADR 005 itens 1–2 e ADR 008). Leitura estrita: MB = 1.000.000 bytes, KB = 1.000 bytes. */
 export const TETOS = {
-  videoBytes: 8_000_000,
-  videoSegundos: 60,
+  videoBytes: 10_000_000,
+  videoSegundos: 90,
   posterBytes: 80_000,
   ogBytes: 200_000,
 } as const;
