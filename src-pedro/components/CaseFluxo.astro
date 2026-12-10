@@ -16,7 +16,10 @@ import "../styles/case-fluxo.css";
 // texto do fluxo abaixo dele (só na tela, por `order`: no código o título abre a seção, para leitor de tela; o texto
 // não tem nada focável, a ordem do Tab não muda); o desenho abre ajustado à tela (CSS do Explorador). Entrar por um
 // link de fluxo rola até a moldura (também no load, depois da rolagem nativa da âncora), para seletor e desenho
-// aparecerem juntos.
+// aparecerem juntos. O painel aberto pelo endereço ganha `--am` ("até a moldura": distância até o topo da moldura, somada à
+// margem da moldura no CSS do `scroll-margin`) e a rolagem vai até ele: se o
+// Chrome refizer a rolagem nativa da âncora depois do `load` (corrida vista no CI do main em a750bd5), ela também
+// para na moldura, com o seletor na tela.
 interface Props {
   idioma: Idioma;
   etapas: EtapaFluxo[];
@@ -40,7 +43,7 @@ const langConteudo = idioma === "en" ? "pt-BR" : undefined;
 const primeiro = nos[0];
 const ultimo = nos[nos.length - 1];
 
-const scriptLab = `(function(){var l=document.querySelector("[data-laboratorio]");if(!l)return;var abas=l.querySelectorAll("[data-aba]");function abrir(id,rolar){var p=document.getElementById(id);if(!p||!p.classList.contains("lab-painel"))return false;l.querySelectorAll(".lab-painel").forEach(function(x){x.classList.toggle("ativo",x===p)});abas.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(rolar)p.parentNode.scrollIntoView({block:"start"});return true}abas.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("href").slice(1);abrir(id,false);history.replaceState(null,"","#"+id)})});function H(){var id=decodeURIComponent(location.hash.slice(1));if(id)abrir(id,true)}addEventListener("hashchange",H);addEventListener("load",H);H()})()`;
+const scriptLab = `(function(){var l=document.querySelector("[data-laboratorio]");if(!l)return;var abas=l.querySelectorAll("[data-aba]");function abrir(id,rolar){var p=document.getElementById(id);if(!p||!p.classList.contains("lab-painel"))return false;l.querySelectorAll(".lab-painel").forEach(function(x){x.classList.toggle("ativo",x===p)});abas.forEach(function(a){if(a.hash==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(rolar){p.style.setProperty("--am",p.getBoundingClientRect().top-p.parentNode.getBoundingClientRect().top+"px");p.scrollIntoView()}return true}abas.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.hash.slice(1);abrir(id,false);history.replaceState(null,"","#"+id)})});function H(){var id=decodeURIComponent(location.hash.slice(1));if(id)abrir(id,true)}addEventListener("hashchange",H);addEventListener("load",H);H()})()`;
 ---
 
 {intro.trim() !== "" && <div class="corpo" set:html={intro} />}

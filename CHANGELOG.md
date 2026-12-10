@@ -4,6 +4,11 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.22.1] - 2026-12-10
+
+### Corrigido
+- **Entrar num fluxo do case do n8n pelo endereço (`#fluxo-…`):** o seletor podia sumir da tela quando o navegador refazia a rolagem nativa da âncora depois do carregamento (falha intermitente do E2E no CI do `main` em `a750bd5`). O painel aberto pelo endereço ganha `scroll-margin` até o topo da moldura, e qualquer rolagem até ele para com seletor e desenho juntos. E2E novo simula a rolagem nativa depois do `load`; o JS da página segue em 2,00 de 2 KiB.
+
 ## [1.22.0] - 2026-12-10
 
 Rodada 3 do pedro.ailow.com.br: 42 itens do áudio "Aprimoramentos" e do chat de 10/12 (backlog e status final em `docs/pedro/rodada-3/PLANO.md`; decisões D-R3-* em `docs/pedro/DECISOES.md`).
