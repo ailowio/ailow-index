@@ -118,7 +118,8 @@ describe("a contagem do feed não muda (comparada com a main)", () => {
       .sort((a, b) => a - b);
     expect(publicadas).toEqual(principal.publicadas);
     // Fase 0 da SPEC pedro (2026-12-08, D-E02): 81 + 18 confirmadas novas, com o fixture atualizado no mesmo PR.
-    expect(publicadas).toHaveLength(99);
+    // 2026-12-09: +1 (#107, fontes do case de gestão narrativo), fixture atualizado no mesmo PR.
+    expect(publicadas).toHaveLength(100);
   });
 });
 

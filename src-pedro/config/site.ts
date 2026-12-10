@@ -21,12 +21,14 @@ export const OG_PEDRO = {
   alt: "Pedro Fernandes, Fortaleza-CE. Fundador da Ailow.",
 } as const;
 
+// Ordem cronológica, do mais antigo ao mais novo, pelo início do período (pedido do Pedro, 2026-12-09; travada em
+// test/pedro/conteudo.test.ts). A lista de /cases segue esta ordem.
 export const SLUGS_CASES = [
+  "gestao-aquisicao-relayout",
+  "agentes-ia-operacao",
   "sgi-financeiro-nfe-conciliacao",
   "pulse-iot-industrial",
   "ailow-cloud-saas",
-  "agentes-ia-operacao",
-  "gestao-aquisicao-relayout",
 ] as const;
 
 export type SlugCase = (typeof SLUGS_CASES)[number];

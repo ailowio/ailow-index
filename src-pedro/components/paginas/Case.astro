@@ -1,6 +1,8 @@
 ---
+import CaseFluxo from "../CaseFluxo.astro";
 import Corpo from "../Corpo.astro";
 import Evidencias from "../Evidencias.astro";
+import LinhaDoTempoCase from "../LinhaDoTempoCase.astro";
 import Texto from "../Texto.astro";
 import { alternativasDe, caminho } from "../../config/rotas";
 import { FAMILIAS_EN, type Idioma, type SlugCase } from "../../config/site";
@@ -47,7 +49,13 @@ const familias = dados.familias.map((letra) => {
         {dados.stack.map((s) => <li>{s}</li>)}
       </ul>
     )}
-    <Corpo><Content /></Corpo>
+    {dados.formato === "narrativo" && dados.linha_do_tempo ? (
+      <LinhaDoTempoCase idioma={idioma} itens={dados.linha_do_tempo}><Content /></LinhaDoTempoCase>
+    ) : dados.formato === "fluxo" && dados.etapas && dados.fluxos ? (
+      <CaseFluxo idioma={idioma} etapas={dados.etapas} fluxos={dados.fluxos} documento={dados.documento}><Content /></CaseFluxo>
+    ) : (
+      <Corpo><Content /></Corpo>
+    )}
   </article>
   <Evidencias ids={dados.evidencias} idioma={idioma} visiveis={visiveis} />
 </Base>

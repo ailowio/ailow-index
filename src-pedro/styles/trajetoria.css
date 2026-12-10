@@ -114,8 +114,12 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Propriedades separadas: o atalho `animation` + `animation-timeline` virava, no minificador, um atalho com a
+       timeline dentro, rejeitado pelo Chrome (a animação nunca rodou; corrigido em 2026-12-09, teste no build). */
     .marco::before {
-      animation: marco-entra linear both;
+      animation-name: marco-entra;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 10% entry 70%;
     }

@@ -19,7 +19,7 @@ marcos:
     titulo: "Compra de uma concorrente"
     texto: "Decidida com um estudo de viabilidade feito com o que aprendeu no MBA."
     evidencia: "gestao-aquisicao-concorrente"
-    prova: "dado:src/data/trajetoria.ts"
+    prova: "feed:#107"
   - data: "2025-04"
     titulo: "MBA em Gestão Empresarial, na FGV"
     texto: "Cursado de fev/2024 a abr/2025, conforme o LinkedIn."

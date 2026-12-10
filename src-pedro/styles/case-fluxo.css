@@ -1,0 +1,400 @@
+/*
+ * Case em formato fluxo (2026-12-09, case 02). Linguagem do editor do n8n, a mesma do Explorador do ailow.com.br
+ * (fundo de pontos, nó quadrado com ícone, ligação entre nós), com os tokens do Pulso nos 2 temas.
+ * Mobile primeiro: uma coluna, ligação vertical entre os nós. Nada rola na horizontal fora do canvas do Explorador.
+ * Movimento só sem prefers-reduced-motion: o tracejado das ligações corre, como a execução no n8n.
+ */
+
+/* ---------- Documento (print) ---------- */
+.documento-case {
+  display: grid;
+  gap: var(--espaco-1);
+  margin: var(--espaco-4) 0;
+  min-inline-size: 0;
+}
+
+.janela-doc {
+  max-inline-size: 36rem;
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  background: var(--branco);
+}
+
+.janela-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0.375rem var(--espaco-2);
+  background: var(--grafite-800);
+  color: var(--aco);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+}
+
+/* Três luzes de janela, só desenho. */
+.janela-luzes {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background: var(--amarelo);
+  box-shadow: 1rem 0 0 var(--linha), 2rem 0 0 var(--linha);
+  margin-inline-end: 2.25rem;
+}
+
+.janela-doc img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.documento-case figcaption {
+  max-inline-size: 36rem;
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+  line-height: 1.5;
+}
+
+/* ---------- A história em um fluxo ---------- */
+.fluxo-historia {
+  margin-block: var(--espaco-4) var(--espaco-6);
+  min-inline-size: 0;
+}
+
+.fluxo-historia .nota {
+  margin-block-start: 0;
+}
+
+.execucao {
+  --no: 3.5rem;
+  --vao: var(--espaco-2);
+  margin-block-start: var(--espaco-2);
+  padding: var(--espaco-2);
+  border: var(--traco-fino) solid var(--borda);
+  border-radius: var(--raio-card);
+  background-color: var(--fundo);
+  background-image: radial-gradient(circle, var(--borda) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  min-inline-size: 0;
+}
+
+/* Barra de execução: quantos nós, de quando a quando. */
+.execucao-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1) var(--espaco-2);
+  margin: 0 0 var(--espaco-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+.execucao-ok {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background: var(--dado);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--dado) 25%, transparent);
+}
+
+.fluxo-case {
+  display: grid;
+  gap: var(--vao);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-inline-size: 46rem;
+}
+
+.etapa {
+  position: relative;
+  min-inline-size: 0;
+}
+
+/* A ligação até o próximo nó: sai da base do bloco e chega ao topo do seguinte. */
+.etapa:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--no) calc(-1 * var(--vao));
+  inset-inline-start: calc(var(--no) / 2 - 0.0625rem);
+  inline-size: 0.125rem;
+  background: repeating-linear-gradient(to bottom, var(--borda-ui) 0 0.375rem, transparent 0.375rem 0.75rem);
+  pointer-events: none;
+}
+
+.etapa a {
+  display: grid;
+  grid-template-columns: var(--no) minmax(0, 1fr);
+  gap: var(--espaco-2);
+  align-items: start;
+  color: var(--texto);
+  text-decoration: none;
+  border-radius: var(--raio-card);
+}
+
+.etapa a:focus-visible {
+  outline: var(--foco-largura) solid var(--foco);
+  outline-offset: var(--foco-afastamento);
+}
+
+.etapa-no {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--no);
+  block-size: var(--no);
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: 0.75rem;
+  transition: border-color var(--dur-curta) var(--ease-entra), transform var(--dur-curta) var(--ease-entra);
+}
+
+.etapa-no svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  fill: none;
+  stroke: var(--texto);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.etapa.cat-gatilho .etapa-no,
+.etapa.cat-ia .etapa-no {
+  border-color: var(--acento);
+  border-width: 0.1875rem;
+}
+
+.etapa.cat-gatilho .etapa-no svg,
+.etapa.cat-ia .etapa-no svg {
+  stroke: var(--acento);
+}
+
+.etapa.cat-http .etapa-no,
+.etapa.cat-banco .etapa-no {
+  border-color: var(--dado);
+}
+
+/* No tema claro o amarelo não tem contraste como traço: o ícone fica em tinta e só a borda é amarela. */
+:root[data-tema="claro"] .etapa.cat-gatilho .etapa-no svg,
+:root[data-tema="claro"] .etapa.cat-ia .etapa-no svg {
+  stroke: var(--texto);
+}
+
+.etapa a:hover .etapa-no,
+.etapa a:focus-visible .etapa-no {
+  border-color: var(--foco);
+  transform: scale(1.06);
+}
+
+.etapa-corpo {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-radius: var(--raio-card);
+}
+
+.etapa a:hover .etapa-corpo {
+  border-color: var(--borda-ui);
+}
+
+.etapa-quando {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+.etapa-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-subtitulo);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.etapa-texto {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.etapa-estado,
+.lab-estado {
+  justify-self: start;
+  margin-block-start: 0.25rem;
+  padding: 0 var(--espaco-1);
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-selo);
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.estado-ativo {
+  border-color: var(--acento);
+}
+
+.estado-substituido {
+  border-color: var(--dado);
+}
+
+.estado-desligado {
+  color: var(--texto-2);
+  border-style: dashed;
+}
+
+@media (min-width: 48rem) {
+  .execucao {
+    --no: 4rem;
+    padding: var(--espaco-3);
+  }
+}
+
+/* "Rodando": o tracejado da ligação desce, como o dado passando de um nó para o outro. */
+@media (prefers-reduced-motion: no-preference) {
+  .etapa:not(:last-child)::after {
+    animation: dado-descendo 0.9s linear infinite;
+  }
+
+  .execucao-ok {
+    animation: execucao-pulso 2.4s var(--ease-entra) infinite;
+  }
+}
+
+@keyframes dado-descendo {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 0.75rem;
+  }
+}
+
+@keyframes execucao-pulso {
+  50% {
+    box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--dado) 0%, transparent);
+  }
+}
+
+/* ---------- Capítulos ---------- */
+.voltar-fluxo {
+  margin-block-start: var(--espaco-2);
+  font-size: var(--texto-pequeno);
+}
+
+/* ---------- Laboratório ---------- */
+.laboratorio {
+  display: grid;
+  gap: var(--espaco-2);
+  margin-block: var(--espaco-6) var(--espaco-4);
+  min-inline-size: 0;
+}
+
+.laboratorio .nota {
+  margin: 0;
+}
+
+.lab-abas {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+@media (min-width: 40rem) {
+  .lab-abas {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+}
+
+.lab-aba {
+  display: grid;
+  gap: 0.125rem;
+  min-block-size: var(--alvo);
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--superficie);
+  color: var(--texto);
+  border: var(--traco-fino) solid var(--borda);
+  border-inline-start: var(--traco-borda) solid var(--borda-ui);
+  text-decoration: none;
+  min-inline-size: 0;
+}
+
+.lab-aba[aria-current="true"] {
+  border-color: var(--acento);
+  border-inline-start-color: var(--acento);
+  background: var(--fundo);
+}
+
+.lab-aba:focus-visible {
+  outline: var(--foco-largura) solid var(--foco);
+  outline-offset: var(--foco-afastamento);
+}
+
+.lab-aba-titulo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lab-aba-meta {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+/* Só a aba aberta aparece; sem JavaScript, o <noscript> da página mostra todas. */
+/* `.laboratorio .lab-painel` (2 classes) vence o `.conteudo section { display: grid }` do layout. */
+.laboratorio .lab-painel {
+  display: none;
+  gap: var(--espaco-2);
+  min-inline-size: 0;
+  scroll-margin-block-start: var(--espaco-4);
+}
+
+.laboratorio .lab-painel.ativo {
+  display: grid;
+}
+
+.lab-cabeca {
+  display: grid;
+  gap: var(--espaco-1);
+  max-inline-size: 46rem;
+}
+
+.lab-cabeca h3 {
+  font-size: var(--texto-subtitulo);
+}
+
+.lab-cabeca p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1) var(--espaco-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+.lab-meta .lab-estado {
+  margin: 0;
+  color: var(--texto);
+}
+
+.lab-historia {
+  color: var(--texto-2);
+}
+
+/* No claro, amarelo sobre o papel dá 1,4:1: a aba aberta e o selo "ativo" usam a tinta (estado visível, WCAG 1.4.11).
+   No fim do arquivo: é o seletor mais específico das bordas (lint noDescendingSpecificity). */
+:root[data-tema="claro"] .lab-aba[aria-current="true"],
+:root[data-tema="claro"] .estado-ativo {
+  border-color: var(--texto);
+}

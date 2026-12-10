@@ -1,0 +1,47 @@
+---
+import GlifoSvg from "./GlifoSvg.astro";
+import type { Idioma } from "../config/site";
+import type { ItemLinhaDoTempo } from "../conteudo/esquemas";
+import { GLIFOS_LINHA } from "../conteudo/glifos-linha";
+import { ROTULOS } from "../conteudo/rotulos";
+import { capitulosDoHtml, dividirPorH2 } from "../lib/corpo";
+import "../styles/linha-case.css";
+
+// Case narrativo (2026-12-09): o corpo vem no slot (`<Content />`). Ordem: introdução → linha do tempo → capítulos.
+// Cada marco é um link para a âncora real do capítulo (o id que o Markdown gerou); cada capítulo termina com o
+// caminho de volta. Sem JavaScript: o movimento é CSS (linha-case.css), só sem prefers-reduced-motion.
+interface Props {
+  idioma: Idioma;
+  itens: ItemLinhaDoTempo[];
+}
+const { idioma, itens } = Astro.props;
+const r = ROTULOS[idioma];
+const html = await Astro.slots.render("default");
+const capitulos = capitulosDoHtml(html);
+const { intro, secoes } = dividirPorH2(html);
+const voltar = `<p class="voltar-linha"><a href="#linha-do-tempo">↑ ${r.voltarLinhaDoTempo}</a></p>`;
+const marcos = itens.map((m) => ({ ...m, alvo: capitulos[m.capitulo - 1]?.id }));
+---
+
+{intro.trim() !== "" && <div class="corpo" set:html={intro} />}
+<section class="linha-case-secao" aria-labelledby="linha-do-tempo">
+  <h2 id="linha-do-tempo">{r.linhaDoTempoCase}</h2>
+  <p class="nota">{r.linhaDoTempoDica}</p>
+  <nav class="capitulos" aria-labelledby="linha-do-tempo">
+    <ol class="linha-case">
+      {marcos.map((m) => (
+        <li class="marco-case">
+          <a href={m.alvo ? `#${m.alvo}` : undefined}>
+            <span class="marco-case-quando">{m.quando}</span>
+            <span class="marco-case-icone"><GlifoSvg glifo={GLIFOS_LINHA[m.icone]} /></span>
+            <span class="marco-case-corpo">
+              <span class="marco-case-titulo">{m.titulo}</span>
+              <span class="marco-case-texto">{m.texto}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</section>
+<div class="corpo corpo-capitulos" set:html={secoes.map((s) => s.titulo + s.corpo + voltar).join("")} />

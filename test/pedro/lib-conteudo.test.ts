@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEGRAUS } from "../../src/data/na-tv";
-import { dividirPorH2 } from "../../src-pedro/lib/corpo";
+import { capitulosDoHtml, dividirPorH2 } from "../../src-pedro/lib/corpo";
 import { ancoraDiario, provaDe } from "../../src-pedro/lib/evidencias";
 import { RAIZ } from "./conteudo-fs";
 
@@ -41,6 +41,20 @@ describe("dividirPorH2: seções do HTML renderizado", () => {
   it("sem introdução e sem h2", () => {
     expect(dividirPorH2("<h2>A</h2>x").intro).toBe("");
     expect(dividirPorH2("<p>só texto</p>")).toEqual({ intro: "<p>só texto</p>", secoes: [] });
+  });
+});
+
+describe("capitulosDoHtml: índice de capítulos do case narrativo", () => {
+  it("cada h2 com id vira {id, texto}, sem as tags internas e com as entidades decodificadas", () => {
+    const html = '<p>a</p><h2 id="nov2024-a-conta">Nov/2024: a <em>conta</em></h2><p>b</p><h2 id="o-que-a-eletrica-ensinou">O que a elétrica &amp; o quadro</h2>';
+    expect(capitulosDoHtml(html)).toEqual([
+      { id: "nov2024-a-conta", texto: "Nov/2024: a conta" },
+      { id: "o-que-a-eletrica-ensinou", texto: "O que a elétrica & o quadro" },
+    ]);
+  });
+
+  it("canário: h2 sem id fica fora (sem âncora não há link) e h3 não conta", () => {
+    expect(capitulosDoHtml('<h2>Sem id</h2><h3 id="x">Sub</h3>')).toEqual([]);
   });
 });
 

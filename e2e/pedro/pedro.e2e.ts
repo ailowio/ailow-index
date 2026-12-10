@@ -188,15 +188,28 @@ test('"autodidata" / "self-taught": no máximo 1 ocorrência no dist-pedro intei
   expect(total).toBeLessThanOrEqual(1);
 });
 
-test("cases: 5 na lista, e cada case tem as 8 seções na ordem, o selo de status e as evidências com prova", async ({ page }) => {
+/** `formato` do frontmatter do case em PT, lido do disco (fonte independente do build). */
+function formatoDoCase(slug: string): string | undefined {
+  const texto = readFileSync(join(import.meta.dirname, "..", "..", "content", "pedro", "cases", `${slug}.pt.md`), "utf8");
+  return /^formato:\s*"?([a-z]+)"?/m.exec(texto)?.[1];
+}
+
+// 2026-12-09 (decisões do Pedro): o case de gestão virou `narrativo` e o case 02 virou `fluxo`, com capítulos próprios.
+// As 8 seções fixas continuam obrigatórias para os cases sem `formato`; os outros pedem de 5 a 10 capítulos.
+test("cases: 5 na lista, e cada case tem as 8 seções na ordem (ou capítulos próprios), o selo de status e as evidências com prova", async ({ page }) => {
   await page.goto("/cases/");
   await expect(page.locator("main li.card h2 a")).toHaveCount(5);
   for (const slug of SLUGS) {
     await page.goto(`/cases/${slug}/`);
     const h2 = await page.locator("article .corpo h2").allInnerTexts();
-    expect(h2.map((t) => t.toLowerCase()), slug).toEqual(
-      ["Contexto", "Problema", "Restrições", "Decisões e trade-offs", "Arquitetura", "O que quebrou e como corrigi", "Resultado", "Stack"].map((t) => t.toLowerCase()),
-    );
+    if (formatoDoCase(slug) === undefined) {
+      expect(h2.map((t) => t.toLowerCase()), slug).toEqual(
+        ["Contexto", "Problema", "Restrições", "Decisões e trade-offs", "Arquitetura", "O que quebrou e como corrigi", "Resultado", "Stack"].map((t) => t.toLowerCase()),
+      );
+    } else {
+      expect(h2.length, slug).toBeGreaterThanOrEqual(5);
+      expect(h2.length, slug).toBeLessThanOrEqual(10);
+    }
     await expect(page.locator(".meta-case dt")).toHaveCount(4);
     expect(await page.locator("section.evidencias li").count(), slug).toBeGreaterThan(0);
   }

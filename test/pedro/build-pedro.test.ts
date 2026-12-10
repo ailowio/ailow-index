@@ -153,6 +153,32 @@ describe("build do subdomínio pedro", () => {
     }
   });
 
+  // 2026-12-09: o case narrativo ganha um índice de capítulos; cada link aponta para um h2 que existe na página.
+  it("case de gestão (PT e EN): índice de capítulos com âncoras que existem; os outros cases sem índice", () => {
+    for (const p of ["cases/gestao-aquisicao-relayout", "en/cases/gestao-aquisicao-relayout"]) {
+      const html = ler(p);
+      const nav = /<nav class="capitulos"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
+      const alvos = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1] as string);
+      expect(alvos.length, p).toBeGreaterThanOrEqual(5);
+      for (const id of alvos) expect(html, `${p} #${id}`).toContain(`<h2 id="${id}"`);
+      // Um ícone SVG decorativo por marco (o texto do marco é o rótulo).
+      const marcos = nav.match(/<li\b/g) ?? [];
+      expect(marcos.length, p).toBeGreaterThanOrEqual(6);
+      expect((nav.match(/<svg\b[^>]*aria-hidden="true"/g) ?? []).length, p).toBe(marcos.length);
+    }
+    expect(ler("cases/pulse-iot-industrial")).not.toContain('class="capitulos"');
+  });
+
+  // 2026-12-09: o minificador juntava `animation` + `animation-timeline` num atalho com a timeline dentro
+  // (`animation: linear both x view()`), que o Chrome rejeita inteiro: a animação da /trajetoria nunca rodou.
+  it("CSS do build: nenhum atalho `animation:` carrega timeline de rolagem (view(), scroll() ou nomeada)", () => {
+    const ruins = (html: string) => html.match(/animation:[^;}]*(?:view\(|scroll\(|\s--[a-z])/g) ?? [];
+    for (const f of htmls(outDir)) expect(ruins(readFileSync(f, "utf8")), f).toEqual([]);
+    expect(ruins("a{animation:linear both x view();}")).toHaveLength(1);
+    expect(ruins("a{animation:linear both x --linha;}")).toHaveLength(1);
+    expect(ruins("a{animation-name:x;animation-timeline:view()}")).toEqual([]);
+  });
+
   it("/diario só lista entradas confirmadas visíveis ao pedro e nenhuma pendente/fora", () => {
     const html = ler("diario");
     expect(html).toMatch(/class="pr-numero"/);
