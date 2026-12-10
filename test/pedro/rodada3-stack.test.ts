@@ -1,7 +1,17 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GRUPOS_STACK, esquemaEvidencias, esquemaStack } from "../../src-pedro/conteudo/esquemas";
 import { provaDe } from "../../src-pedro/lib/evidencias";
-import { entradasDoFeed, lerArquivo, lerJson, lerTexto } from "./conteudo-fs";
+import { RAIZ, entradasDoFeed, lerArquivo, lerJson, lerTexto } from "./conteudo-fs";
+
+const feedTexto = (): string => {
+  const dir = join(RAIZ, "src", "content", "prs");
+  return readdirSync(dir)
+    .filter((n) => n.endsWith(".md"))
+    .map((n) => readFileSync(join(dir, n), "utf8"))
+    .join("\n");
+};
 
 /**
  * Rodada 3, S2b (Q19, Q21, Q22, Q27): a stack tem de 3 itens por grupo e 5 no front-end, PT e EN com os mesmos itens,
@@ -61,6 +71,52 @@ describe("stack da rodada 3", () => {
     expect(tudo).toContain("Outline");
     expect(tudo).toContain("JAC");
     expect(tudo).not.toMatch(/Tio[zs]ão|Thai/i);
+  });
+});
+
+describe("stack ampliada (S8, Q21, D-R3-S8-01): teto de 40, 7 grupos, tudo com prova e sem o que não existe", () => {
+  it("de 30 a 40 itens, em 7 grupos, PT e EN com o mesmo número", () => {
+    expect(pt.length).toBeGreaterThanOrEqual(30);
+    expect(pt.length).toBeLessThanOrEqual(40);
+    expect(GRUPOS_STACK.pt).toHaveLength(7);
+    expect(en).toHaveLength(pt.length);
+  });
+
+  it("canário: 41 itens reprovam no esquema", () => {
+    const base = pt[0] as (typeof pt)[number];
+    expect(esquemaStack.safeParse(Array.from({ length: 41 }, () => base)).success).toBe(false);
+    expect(esquemaStack.safeParse(Array.from({ length: 40 }, () => base)).success).toBe(true);
+  });
+
+  it("não há nome de item repetido nem evidência apontando para entrada fora do diário", () => {
+    expect(new Set(pt.map((i) => i.nome)).size).toBe(pt.length);
+    expect(problemasDeProva(pt)).toEqual([]);
+  });
+
+  it("a bancada de vídeo e o harness entram na stack (Remotion, ffmpeg, AssemblyAI, MCP, hooks)", () => {
+    const nomes = pt.map((i) => i.nome).join(" | ");
+    for (const t of ["Remotion", "ffmpeg", "AssemblyAI", "MCP", "Hooks"]) expect(nomes).toContain(t);
+  });
+
+  it("Tiozão do Thai e WorkTrace não aparecem no conteúdo nem no diário (D-R3-S8-04)", () => {
+    const tudo = `${lerTexto("stack.pt.json")} ${lerTexto("stack.en.json")} ${lerTexto("evidence.json")} ${lerTexto("trajetoria.pt.md")} ${feedTexto()}`;
+    expect(tudo).not.toMatch(/Tio[zs]ão|Thai|WorkTrace/i);
+    expect(`${tudo} o site do Tiozão do Thai`).toMatch(/Tio[zs]ão|Thai|WorkTrace/i);
+  });
+
+  it("o #110 foi fundido no #24: não existe, e nenhuma evidência nem marco o cita", () => {
+    const numeros = entradasDoFeed().map((e) => e.numero);
+    expect(numeros).not.toContain(110);
+    expect(numeros).toContain(24);
+    const citacoes = `${lerTexto("evidence.json")} ${lerTexto("trajetoria.pt.md")} ${lerTexto("trajetoria.en.md")}`;
+    expect(citacoes).not.toContain("feed:#110");
+    expect(numeros).toEqual(expect.arrayContaining([111, 116, 117, 118]));
+  });
+
+  it("a JAC tem prova pública (o endereço da Vercel) e a segunda versão está no diário", () => {
+    const jac = readFileSync(join(RAIZ, "src", "content", "prs", "111-site-da-jac-planos-de-saude-em-nextjs.md"), "utf8");
+    expect(jac).toContain('publica: "https://jac-planos-saude.vercel.app"');
+    expect(visiveis.has(116)).toBe(true);
   });
 });
 

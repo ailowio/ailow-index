@@ -158,5 +158,149 @@
     "grupo": "Management and process",
     "como_uso": "Factory layout redone with Sebraetec (gorgurão ribbon from 110.41 m to 34.18 m of travel, move on Jul 19, 2025), new electrical work with ART and, on May 25, 2026, an old machine's control panel reorganized under NR-10 and NR-12 principles, with no formal report.",
     "problema": "Put sensors in a safe factory: the order I defend is electrical and mechanical safety, panel reliability, sensors and collection, and only then IIoT, the road to Pulse."
+  },
+  {
+    "nome": "Drizzle ORM, Better Auth and PostgreSQL 17 (JAC site)",
+    "nivel": "producao",
+    "evidencia": "site-jac-servidor-proprio",
+    "grupo": "Back end and data",
+    "como_uso": "On the JAC site: Drizzle ORM on PostgreSQL 17 with RLS, Better Auth login with no public sign-up (the administrator is created by a script), lead validation with Zod and a Web Push alert to the sales desk.",
+    "problema": "Capture the lead and alert the sales desk without leaving the management area open to the public: 48 commits from Sep 17 to Oct 3, 2026, version 0.37.1, and the production address responded on Dec 10, 2026."
+  },
+  {
+    "nome": "Node.js, Express and SQLite (gift site)",
+    "nivel": "com-apoio",
+    "evidencia": "site-presente-project-jessica",
+    "grupo": "Back end and data",
+    "como_uso": "Express server with SQLite behind a repository layer and a PIN-protected panel, in a gift site packaged in Docker, with the client in React and Vite.",
+    "problema": "Store the choices of a step-by-step menu without an external database: repository created on Aug 17, 2026, with a Dockerfile and a Swarm stack file."
+  },
+  {
+    "nome": "Expo and React Native (Mindpit)",
+    "nivel": "com-apoio",
+    "evidencia": "mindpit-app-notas-de-voz",
+    "grupo": "Front end",
+    "como_uso": "Voice-notes app in Expo SDK 55 and React Native 0.83, with Expo Router and Supabase; the audio goes through an Edge Function that hands the transcription to an n8n flow.",
+    "problema": "Record and transcribe speech on the phone: first commit on Apr 27, 2026, requirements v2.1 and a planned alpha phase; still in development, not launched."
+  },
+  {
+    "nome": "Framer Motion and interface animation",
+    "nivel": "com-apoio",
+    "evidencia": "site-banda-outline",
+    "grupo": "Front end",
+    "como_uso": "Framer Motion 11 in the animations of the Outline band site, with Tailwind 3, and the same library in the gift site.",
+    "problema": "Put a one-page site with a game and animation online: MVP on Dec 23, 2025, with 7 commits on the same day, 3 of them deploy fixes."
+  },
+  {
+    "nome": "React Hook Form, Zod and TanStack Query",
+    "nivel": "com-apoio",
+    "evidencia": "portal-cliente-v1",
+    "grupo": "Front end",
+    "como_uso": "Forms with React Hook Form and Zod 3 and remote data with TanStack Query 5 in the SGI customer portal; the JAC site validates the lead with Zod 4.",
+    "problema": "Validate what the customer types and show only what they may see: portal v1.0.0 on Jun 23, 2026, with login by company tax ID and secure views in the database; the repository has no automated tests."
+  },
+  {
+    "nome": "Vercel and Netlify (front-end hosting)",
+    "nivel": "com-apoio",
+    "evidencia": "site-jac-planos-saude",
+    "grupo": "Infrastructure and delivery",
+    "como_uso": "Vercel for the Next.js of the first version of the JAC site, published and responding; Netlify configured in the customer portal, with a serverless function for the quote (no proof of production use).",
+    "problema": "Publish a site without running a server: the first JAC version is from Mar 10, 2026 and the Vercel address returned HTTP 200 on Dec 10, 2026; later I moved the site to my own server."
+  },
+  {
+    "nome": "Lighthouse CI, axe and weight budget",
+    "nivel": "producao",
+    "evidencia": "site-lighthouse-ci-orcamento",
+    "grupo": "Infrastructure and delivery",
+    "como_uso": "Lighthouse CI with a minimum performance of 0.90 on mobile, axe in the E2E tests and a per-route weight budget (KiB gzipped) that fails the build, on this site and on the Ailow one.",
+    "problema": "Keep the site from getting slow or inaccessible with no one noticing: minimum score and weight per page are CI criteria, and raising a budget needs a recorded decision."
+  },
+  {
+    "nome": "SemVer, CHANGELOG, Conventional Commits and ADR",
+    "nivel": "producao",
+    "evidencia": "harness-hooks-licoes",
+    "grupo": "Infrastructure and delivery",
+    "como_uso": "SemVer versions with a CHANGELOG, Conventional Commits, small PRs and an ADR with alternatives for each structural decision, in Cloud, Pulse, the JAC site and this site.",
+    "problema": "Know what changed, when and why, without backdating history: the JAC site reached version 0.37.1 on Oct 2, 2026 and Cloud has ADRs numbered up to 23."
+  },
+  {
+    "nome": "Sensor input modules on the gateway bus",
+    "nivel": "com-apoio",
+    "evidencia": "pulse-firmware-v1-8",
+    "grupo": "IoT and firmware",
+    "como_uso": "Reading 8-input modules over the bus, with the manufacturer's protocol, added to the ESP32 gateway's native input.",
+    "problema": "Go from 17 to 25 sensor inputs on the same gateway: v1.8 was born on Aug 31, 2026 and, on Sep 2, 2026, reached 25 inputs, with a buffer of about 4 days without network."
+  },
+  {
+    "nome": "Hooks, skills and lesson log (harness)",
+    "nivel": "producao",
+    "evidencia": "harness-hooks-licoes",
+    "grupo": "AI and automation",
+    "como_uso": "Three Claude Code hooks (context at session start, a block on reading .env files and a reminder to log what was learned), onboarding skills and a script that checks the harness; every failure becomes a lesson with an action.",
+    "problema": "Keep the AI from repeating the same mistake: more than 60 lessons logged in the working copy and a file of at most 25 items loaded in every session."
+  },
+  {
+    "nome": "MCP (Model Context Protocol)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "AI and automation",
+    "como_uso": "In the video workbench, 7 MCP servers configured: 4 tested and working (see video by frames, Runway, HeyGen and Metricool), 1 with script editing pending (DaVinci Resolve) and 2 waiting for authorization (Apify and Firecrawl).",
+    "problema": "Give the AI tools with usage rules: check the credit before generating and confirm before publishing; Metricool passed a test with a story on Nov 18, 2026."
+  },
+  {
+    "nome": "XGBoost and Python (quoting with machine learning)",
+    "nivel": "com-apoio",
+    "evidencia": "agente-cotacionista-xgboost",
+    "grupo": "AI and automation",
+    "como_uso": "Python parser that normalizes about 120 thousand lines of old quotes, a Supabase schema, a Deno Edge Function for the calculation and an analysis script with XGBoost and a benchmark.",
+    "problema": "Quote packaging from history, not by eye: prototype from Mar 12, 2026; the record does not claim production use."
+  },
+  {
+    "nome": "Remotion (video as code)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Video and media",
+    "como_uso": "Programmatic video in React and TypeScript: a local vertical 1080 by 1920 (9:16) composition project with a rendered test frame; fits animated typography and charts when an editor would be overkill.",
+    "problema": "Make repeatable motion without opening an editor: the test was done when the workbench was set up (document of Oct 27, 2026); the free license covers teams of up to 3 people."
+  },
+  {
+    "nome": "ffmpeg, yt-dlp and video-vision MCP",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Video and media",
+    "como_uso": "ffmpeg 8.1 to cut, convert and extract frames; yt-dlp to download references; an MCP server that lets the AI see a video through frames and transcript.",
+    "problema": "Catalog and edit raw footage without watching everything by hand: the test extracting 5 frames and the YouTube download passed; the Instagram one failed for lack of browser cookies."
+  },
+  {
+    "nome": "AssemblyAI (audio transcription)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Video and media",
+    "como_uso": "Audio transcription by API, tied to the video workbench to catalog the archive and find lines; the key lives only in a local file ignored by Git.",
+    "problema": "Find the right passage in the archive without listening to everything: the transcription test passed when the workbench was set up (document of Oct 27, 2026)."
+  },
+  {
+    "nome": "HeyGen and Runway (avatar, clone and video generation)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Video and media",
+    "como_uso": "Accounts connected through MCP with OAuth: HeyGen for clone and avatar and Runway for video generation and editing, with a rule to check the credit before each generation.",
+    "problema": "Spend AI credit under control; the voice cloned on ElevenLabs is not ready yet and stays off this list."
+  },
+  {
+    "nome": "DaVinci Resolve (script-driven editing)",
+    "nivel": "estudou",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Video and media",
+    "como_uso": "Installed on the workbench, with the script bridge and an MCP server for the AI to edit the timeline; external control did not respond in the test and stayed pending.",
+    "problema": "Automate the final assembly: the block is on record (free version or scripting turned off) and the live test is still pending."
+  },
+  {
+    "nome": "Metricool (schedule and measure posts)",
+    "nivel": "com-apoio",
+    "evidencia": "bancada-video-ferramentas",
+    "grupo": "Video and media",
+    "como_uso": "Schedule posts and measure the brand profile through MCP, with a rule to confirm before publishing.",
+    "problema": "Publish and measure without opening the app: test with a story on Nov 18, 2026."
   }
 ]

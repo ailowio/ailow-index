@@ -9,7 +9,7 @@ import { CATEGORIAS } from "../../src/fluxos/esquema";
 
 export const IDIOMAS = ["pt", "en"] as const;
 export const STATUS = ["producao", "validacao", "prototipo", "descontinuado"] as const;
-export const AREAS = ["SGI", "IoT", "Cloud", "Agentes", "Gestao", "Midia", "Formacao", "Sites"] as const;
+export const AREAS = ["SGI", "IoT", "Cloud", "Agentes", "Gestao", "Midia", "Formacao", "Sites", "Apps"] as const;
 export const LETRAS = ["A", "B", "C", "D"] as const;
 export const COBERTURAS = ["forte", "parcial", "lacuna"] as const;
 export const NIVEIS = ["producao", "com-apoio", "estudou"] as const;
@@ -18,8 +18,8 @@ export const RESUMO_CASE_MAX = 220;
 export const ICONES_PROVA = ["cloud", "pulse", "sgi"] as const;
 /** Grupos da stack (Rodada 2, P03/P06), alinhados por posição: o índice de um idioma é o do outro. */
 export const GRUPOS_STACK = {
-  pt: ["Back-end e dados", "Front-end", "IoT e firmware", "IA e automação", "Infra e entrega", "Gestão e processo"],
-  en: ["Back end and data", "Front end", "IoT and firmware", "AI and automation", "Infrastructure and delivery", "Management and process"],
+  pt: ["Back-end e dados", "Front-end", "IoT e firmware", "IA e automação", "Infra e entrega", "Gestão e processo", "Vídeo e mídia"],
+  en: ["Back end and data", "Front end", "IoT and firmware", "AI and automation", "Infrastructure and delivery", "Management and process", "Video and media"],
 } as const;
 /** Prova pública dos certificados: a página de certificados do LinkedIn (D-R06); o site não publica código de credencial. */
 export const PROVA_CERTIFICADOS = "https://www.linkedin.com/in/pedro-fernand/details/certifications/";
@@ -289,7 +289,7 @@ export const esquemaStack = z
     }),
   )
   .min(10)
-  .max(20);
+  .max(40);
 
 /** 10 certificados do LinkedIn (P02): emissor e mês/ano, sem código de credencial (D-R06). */
 export const esquemaCertificados = z.strictObject({

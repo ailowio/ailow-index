@@ -41,10 +41,11 @@ test("CV: impressão sem foto e sem tabela", async ({ page }) => {
   await expect(page.locator("article.cv table")).toHaveCount(0);
 });
 
-test("Stack: 6 grupos, índice com âncoras e cartões completos", async ({ page }) => {
+// R3-S8 (D-R3-S8-02): 7 grupos (Vídeo e mídia entrou); a contagem acompanha GRUPOS_STACK.
+test("Stack: 7 grupos, índice com âncoras e cartões completos", async ({ page }) => {
   await page.goto("/stack/", { waitUntil: "networkidle" });
-  await expect(page.locator(".stack-grupo")).toHaveCount(6);
-  await expect(page.locator(".stack-indice a")).toHaveCount(6);
+  await expect(page.locator(".stack-grupo")).toHaveCount(7);
+  await expect(page.locator(".stack-indice a")).toHaveCount(7);
   for (const c of await page.locator(".stack-cartao").all()) {
     await expect(c.locator(".nivel")).toBeVisible();
     await expect(c.locator(".stack-prova")).toContainText(/Prova|Proof/);

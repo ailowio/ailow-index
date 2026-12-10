@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { GRUPOS_STACK } from "../../src-pedro/conteudo/esquemas";
 import { lerJson } from "./conteudo-fs";
 import { htmls } from "./varredura";
 
@@ -112,9 +113,12 @@ describe.each([
   { idioma: "en", rota: "en/stack" },
 ])("Stack $idioma", ({ rota }) => {
   const h = r.status === 0 ? html(rota) : "";
-  it("6 grupos com índice de âncoras", () => {
-    expect(conta(h, /class="stack-grupo"/g)).toBe(6);
-    expect(conta(h.match(/<nav class="stack-indice"[\s\S]*?<\/nav>/)?.[0] ?? "", /href="#grupo-\d"/g)).toBe(6);
+  // R3-S8 (D-R3-S8-02): a contagem fixa (6) virou "um grupo por entrada de GRUPOS_STACK" (agora 7, com Vídeo e mídia).
+  it("um grupo por GRUPOS_STACK, com índice de âncoras", () => {
+    const n = GRUPOS_STACK[idiomaDe(rota)].length;
+    expect(n).toBeGreaterThanOrEqual(7);
+    expect(conta(h, /class="stack-grupo"/g)).toBe(n);
+    expect(conta(h.match(/<nav class="stack-indice"[\s\S]*?<\/nav>/)?.[0] ?? "", /href="#grupo-\d"/g)).toBe(n);
   });
   it("cada cartão tem nível, como uso, problema e prova com link", () => {
     const cartoes = [...h.matchAll(/<li class="stack-cartao">([\s\S]*?)<\/li>/g)].map((m) => m[1] ?? "");
