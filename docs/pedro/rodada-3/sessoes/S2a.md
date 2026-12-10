@@ -1,6 +1,6 @@
 # S2a · CV (rodada 3), 2026-12-10
 
-Branch `feat/pedro-r3-s2a`, base `8dbb44a`, com `feat/pedro-rodada-3` integrada em `8822fc4` (S3) e `1d03da2` (D-R3-07/08). Tier A. Itens: Q09, Q10, Q11, Q12, Q14, Q20 (Q13: nada a mudar). Regras: ADR 006, 008 (V13), 010; L-0002, L-0005, L-0006, L-0012, L-0015, L-0017. Decisões: D-R3-S2a-01 a 05 em `docs/pedro/DECISOES.md`.
+Branch `feat/pedro-r3-s2a`, base `8dbb44a`, com `feat/pedro-rodada-3` integrada em `8822fc4` (S3), `1d03da2` (D-R3-07/08) e `543bd66` (S7, `b1388a3`). Fechada pela S2a-bis: commits `58405d2` (CV) e `fedef63` (decisões e relato). Tier A. Itens: Q09, Q10, Q11, Q12, Q14, Q20 (Q13: nada a mudar). Regras: ADR 006, 008 (V13), 010; L-0002, L-0005, L-0006, L-0012, L-0015, L-0017. Decisões: D-R3-S2a-01 a 05 em `docs/pedro/DECISOES.md`.
 
 ## Fontes usadas (só leitura)
 
@@ -67,6 +67,7 @@ Em `test/pedro/rodada3-cv.test.ts`: item sem prova / id inexistente / prova `spe
 
 - Vitest antes (base 8dbb44a, antes do merge da S3): 1211 testes, 7 falhando (todos de `cv-pdf.test.ts`, PDFs desatualizados pela S2b).
 - Fechamento (S2a-bis, sobre `1d03da2`, antes do merge da S7): `npm run verify` verde (lint 0 erro, `astro check`, Vitest **70 arquivos, 1252 testes**, build, peso); `cv-pdf.test.ts` verde sem regerar (PDFs já batiam com as fontes). E2E pedro (portas 4359/4360): **708 passaram, 2 pulados** (screenshots da S3, só com `S3_SCREENSHOTS=1`), 0 falha.
+- Depois do merge de `b1388a3` (S7, em `543bd66`; conflito só em `DECISOES.md`, as duas seções mantidas): as fontes do CV não mudaram e o `cv-pdf.test.ts` passou sem regerar. `npm run verify` verde, Vitest **71 arquivos, 1281 testes**; E2E pedro **739 passaram, 7 pulados** (screenshots da S3 e da S7 sob variável, e os testes de celular da S7 no projeto 1440), 0 falha. Portas 4359/4360 livres no fim.
 - Layout (L-0015): `/cv/`, `/en/cv/`, `/cv/fde/`, `/en/cv/iiot/` a 360 e 1440 px, temas escuro e claro: `scrollWidth = clientWidth` em todas e 0 elemento do `article.cv` passando da largura. Screenshots olhados (topo, números, 1º item, cursos).
 
 ## Pendências
@@ -75,3 +76,6 @@ Em `test/pedro/rodada3-cv.test.ts`: item sem prova / id inexistente / prova `spe
 - Nas páginas EN, as provas "Journal #NNN" apontam para `/diario#pr-NNN` (PT), como em todo o site (observado pela S3; fica para a S5/S9).
 - `test/pedro/preencher.test.ts` estourou 5 s uma vez com a máquina carregada (12 s) e passou sozinho; não tem relação com o CV.
 - Autorização de uso de imagem da UFC: o catálogo da bancada pede checar antes de postar; registrar com o Pedro.
+- Foto da home: recomendo a mesma do CV (ver Q12); decisão do Pedro ou de uma sessão da casca.
+- O `uso` do curso de n8n cita o servidor de 17/02/2025 e o PCP, mas a `prova` é o feed #2 (o curso); os outros fatos estão no feed #1 e no case de agentes. Aceitável; uma S9 pode trocar por link ao case.
+- PR, push e deploy ficam com o orquestrador e o Pedro.
