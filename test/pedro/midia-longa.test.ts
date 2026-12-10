@@ -115,6 +115,26 @@ describe("Dockerfile x manifesto (ADD --checksum)", () => {
     }
   });
 
+  it("as pastas de destino já existem (0755, dono 101) antes dos ADD: o --chmod=0644 do ADD tiraria o x da pasta que ele criasse", () => {
+    // CI do PR #58 (2026-12-10): o ADD criou /usr/share/nginx/pedro sem x e o nginx respondeu 403 em "/".
+    const linhas = dockerfile.split(/\r?\n/);
+    const iInstall = linhas.findIndex((l) => /install -d -o 101 -g 101 -m 0755/.test(l));
+    expect(iInstall, "sem install -d das pastas da mídia longa").toBeGreaterThan(-1);
+    const bloco = [];
+    for (let i = iInstall; i < linhas.length; i++) {
+      bloco.push(linhas[i]);
+      if (!linhas[i].trimEnd().endsWith("\\")) break;
+    }
+    const criadas = bloco.join(" ").split(/[\s\\]+/).filter((t) => t.startsWith("/usr/share/nginx/pedro"));
+    expect(criadas).toContain("/usr/share/nginx/pedro");
+    expect(criadas).toContain("/usr/share/nginx/pedro/midia-longa");
+    for (const a of adds(dockerfile)) {
+      const pasta = a.destino.slice(0, a.destino.lastIndexOf("/"));
+      expect(criadas, `${pasta} não é pré-criada`).toContain(pasta);
+      expect(iInstall + 1, a.destino).toBeLessThan(a.linha);
+    }
+  });
+
   it("comentário em linha própria: nenhuma linha ADD tem # no meio (L-0001)", () => {
     for (const l of dockerfile.split(/\r?\n/)) if (l.startsWith("ADD ")) expect(l).not.toContain("#");
   });

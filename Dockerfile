@@ -45,6 +45,18 @@ FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24 AS runtime
 # Root só neste passo; volta ao usuário nginx (uid 101) logo depois.
 USER root
 RUN apk upgrade --no-cache
+# Mídia longa (ADR 011): pastas pré-criadas com 0755 e dono 101 ANTES dos ADD. Se o ADD criasse a pasta, o --chmod=0644
+# valeria também para ela (sem x) e o nginx responderia 403 em todo o pedro (CI do PR #58, 2026-12-10).
+# test/pedro/midia-longa.test.ts reprova se faltar a pasta de algum ADD.
+RUN install -d -o 101 -g 101 -m 0755 /usr/share/nginx/pedro /usr/share/nginx/pedro/midia-longa \
+    /usr/share/nginx/pedro/midia-longa/a03-apresentacao \
+    /usr/share/nginx/pedro/midia-longa/ailow-projeto-final-master \
+    /usr/share/nginx/pedro/midia-longa/entrevista-p1-improvisar-sob-pressao \
+    /usr/share/nginx/pedro/midia-longa/entrevista-p2-teoria-na-pratica \
+    /usr/share/nginx/pedro/midia-longa/entrevista-p3-da-dor-ao-sistema \
+    /usr/share/nginx/pedro/midia-longa/tv-cidade-record \
+    /usr/share/nginx/pedro/midia-longa/tv-ufc-experiencias-inspiradoras \
+    /usr/share/nginx/pedro/midia-longa/tv-verdes-mares-globo
 USER 101
 COPY ops/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY ops/web/seguranca.conf /etc/nginx/ailow/seguranca.conf
