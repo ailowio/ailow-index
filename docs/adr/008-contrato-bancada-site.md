@@ -67,3 +67,7 @@ Contraponto registrado: sem git na bancada, não há histórico do pacote do lad
 - **Evidência:** `test/midia/pacote.test.ts` (tetos e canários em 91 s e acima de 10 MB) e `test/midia-publicada.test.ts` (nenhum arquivo importado acima do teto).
 - **Contraponto:** mais bytes por visita ao tocar o vídeo (o `.mp4` só é pedido depois do toque, `preload="none"`). O orçamento de peso por página não conta vídeo; contou o pôster (ver `scripts/orcamentos-peso-pedro.json`).
 - **Importados nesta data:** `reel-do-talao-a-5-toques`, `reel-venda-em-5-toques`, `reel-50-usuarios-numa-fila`, `reel-o-deploy-falhou`, `e6-maquinas-contam-a-producao`. Fora, de propósito: pitch do edital (cita o nome do primeiro cliente e do dono), teaser P3 (dado em tela, V06), Tiozão e FDS Ubajara (cliente e projeto pessoal) e as peças longas (6 min, pedem YouTube).
+
+## Revisão em 2026-12-10: pacote longo (ADR 011)
+
+- **Decisão (orquestrador, rodada 3):** o contrato ganha o pacote longo (`hospedagem: "release"`, `formato`, `legenda.pt.vtt`/`legenda.en.vtt`) com tetos próprios (≤ 250 MB, ≤ 35 min, média ≤ 1,6 Mbps); o mp4 é anexo de release do GitHub e entra na imagem por `ADD --checksum`, nunca no git. Os tetos do pacote curto (90 s, 10 MB) não mudam. Detalhes, alternativas e riscos: [ADR 011](011-midia-longa-no-proprio-site.md).

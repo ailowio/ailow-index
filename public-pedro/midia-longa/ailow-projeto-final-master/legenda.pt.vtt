@@ -1,0 +1,397 @@
+WEBVTT
+
+00:00.352 --> 00:02.812
+Toda a venda dessa loja começava aqui.
+
+00:03.492 --> 00:06.152
+Talão, maquininha, sistema no computador.
+
+00:06.492 --> 00:09.052
+Três ferramentas por venda. Hoje ela sai
+
+00:09.552 --> 00:12.332
+do celular em cinco toques. Sete dias de
+
+00:12.832 --> 00:15.352
+código. 36 pull requests. No ar.
+
+00:15.732 --> 00:18.812
+Este é o Ailow Cloud. Eu sou o Pedro.
+
+00:19.192 --> 00:21.332
+Este é o meu projeto final do curso Full
+
+00:21.832 --> 00:24.492
+Cycle nível A. Primeiro, o que a avaliação
+
+00:24.992 --> 00:28.478
+pede. Depois, o making of completo. O caso
+
+00:28.978 --> 00:31.278
+real é a Marcant Moda Íntima, do Marcos,
+
+00:31.478 --> 00:33.818
+meu primeiro cliente. Um box no Centro
+
+00:34.318 --> 00:36.718
+Fashion, em Fortaleza. 29 de outubro.
+
+00:37.178 --> 00:39.418
+Passei a tarde na loja, vendo uma venda
+
+00:39.918 --> 00:42.798
+acontecer de verdade. Talão, maquininha,
+
+00:42.978 --> 00:45.538
+computador e os preços anotados numa folha
+
+00:46.038 --> 00:48.138
+na parede. Ninguém sabia o estoque, o que
+
+00:48.638 --> 00:51.138
+repor, nem quanto entrou e saiu. Então o
+
+00:51.638 --> 00:53.726
+desafio virou uma frase. Vender pelo
+
+00:54.226 --> 00:56.626
+celular, com estoque e caixa juntos, em
+
+00:57.126 --> 00:59.466
+até oito toques. O primeiro rascunho da
+
+00:59.966 --> 01:01.926
+tela foi feito no papel, ali na loja.
+
+01:02.886 --> 01:05.146
+Escolhi o nível A e tratei como produção
+
+01:05.646 --> 01:08.126
+de verdade, dado de cliente, dinheiro e
+
+01:08.626 --> 01:10.886
+mais de um usuário. Cada critério do curso
+
+01:11.386 --> 01:13.166
+tem prova clicável no repositório público.
+
+01:13.526 --> 01:15.506
+O texto-guia diz onde está cada um.
+
+01:16.171 --> 01:19.051
+Agora, o app no ar, num Android de
+
+01:19.551 --> 01:21.651
+verdade. O dono entra uma vez por
+
+01:22.151 --> 01:24.051
+aparelho, com e-mail e senha. Depois,
+
+01:24.371 --> 01:26.691
+cada pessoa toca no próprio nome e digita
+
+01:27.191 --> 01:29.711
+o seu PIN. Na venda, eu toco em vendas,
+
+01:29.931 --> 01:32.531
+escolho a peça e fecho. Digito o celular
+
+01:33.031 --> 01:35.971
+da cliente, escolho o Pix e finalizo. 5
+
+01:36.471 --> 01:39.111
+toques. O limite é 8, e quem conta é o
+
+01:39.611 --> 01:41.828
+teste automatizado, no navegador. O
+
+01:42.328 --> 01:43.968
+comprovante vai pelo WhatsApp, sem
+
+01:44.468 --> 01:47.068
+integração paga. Produto em passos curtos,
+
+01:47.228 --> 01:49.608
+com os tamanhos e as cores da loja. Cada
+
+01:50.108 --> 01:51.848
+variação ganha o próprio código e uma
+
+01:52.348 --> 01:54.928
+etiqueta com QR. O estoque só muda com um
+
+01:55.428 --> 01:57.308
+motivo. Receber um pedido dá entrada no
+
+01:57.808 --> 01:59.688
+estoque e lança as parcelas, numa operação
+
+02:00.188 --> 02:03.428
+só. Cliente com aviso de LGPD, financeiro
+
+02:03.928 --> 02:05.428
+com relatório do dia, ponto que não
+
+02:05.928 --> 02:07.908
+duplica, e o voltar do Android que nunca
+
+02:08.408 --> 02:11.367
+fecha o app. Uma decisão técnica, com um
+
+02:11.867 --> 02:14.607
+número. No teste de carga, 50 usuários
+
+02:15.107 --> 02:16.647
+vendendo ao mesmo tempo travavam numa
+
+02:17.147 --> 02:19.627
+fila, o número da venda. Aqueles números
+
+02:20.127 --> 02:22.127
+estranhos de uma loja de testes são o robô
+
+02:22.627 --> 02:25.307
+do k6. A decisão, no ADR 9,
+
+02:25.767 --> 02:28.227
+gravar tudo primeiro e pegar o número só
+
+02:28.727 --> 02:31.990
+no último instante. O p95 da venda caiu de
+
+02:32.490 --> 02:35.730
+1,8 segundo para 300 milissegundos. Em
+
+02:36.230 --> 02:39.790
+produção, com 50 usuários, 352 dentro
+
+02:40.290 --> 02:42.690
+da meta de 500. E o que mais faria
+
+02:43.190 --> 02:45.030
+diferença agora? Ver o Marcos usando
+
+02:45.530 --> 02:47.850
+sozinho, no balcão. Isso é o que a
+
+02:48.350 --> 02:50.610
+avaliação pede. Agora, como eu construí,
+
+02:50.930 --> 02:54.108
+passo a passo? O trabalho começou antes do
+
+02:54.608 --> 02:57.048
+código. 26 de outubro, a primeira conversa
+
+02:57.548 --> 03:00.268
+com o Marcos. 29, a tarde na loja e uma
+
+03:00.768 --> 03:03.008
+reunião de quase uma hora e meia. 10 de
+
+03:03.508 --> 03:05.508
+novembro. O último módulo do curso foi
+
+03:06.008 --> 03:07.528
+liberado no Moodle e o desenvolvimento
+
+03:08.028 --> 03:10.348
+começou. O plano foi dividido em sessões,
+
+03:10.788 --> 03:12.408
+cada uma com um escopo fechado,
+
+03:12.648 --> 03:14.888
+entregável e um portão onde eu aprovo.
+
+03:15.388 --> 03:17.668
+Cada sessão virou um pull request. Não
+
+03:18.168 --> 03:20.168
+usei board, a unidade de trabalho foi o
+
+03:20.668 --> 03:23.624
+PR. O Design System nasceu da cor do A da
+
+03:24.124 --> 03:25.964
+logo, com contraste medido em código nos
+
+03:26.464 --> 03:29.244
+dois temas, telas para 360 pixels e
+
+03:29.744 --> 03:32.370
+cadastros em passos. Por dentro, é um
+
+03:32.870 --> 03:35.290
+monólito modular, e cada loja só enxerga
+
+03:35.790 --> 03:38.310
+os próprios dados. Cada módulo grava só
+
+03:38.810 --> 03:40.690
+nas próprias tabelas. A venda chama a
+
+03:41.190 --> 03:42.970
+interface do financeiro, não escreve nele.
+
+03:43.270 --> 03:46.450
+ADR 5. E uma loja não enxerga a outra
+
+03:46.950 --> 03:48.990
+porque o próprio Postgres garante, com Row
+
+03:49.490 --> 03:51.130
+Level Security forçada em toda a tabela.
+
+03:51.590 --> 03:55.410
+ADR 2. No total, 17 decisões registradas,
+
+03:55.590 --> 03:58.465
+com as alternativas descartadas. 10 de
+
+03:58.965 --> 04:00.845
+novembro, fundação, isolamento por
+
+04:01.345 --> 04:04.625
+empresa, docker e o CI já reprovando. 11,
+
+04:05.045 --> 04:07.985
+acesso, financeiro, produtos, etiquetas,
+
+04:08.285 --> 04:11.145
+clientes e a venda. 12, compras,
+
+04:11.445 --> 04:14.685
+ponto e a semana da qualidade. À noite, a
+
+04:15.185 --> 04:17.205
+infraestrutura e a versão 1.0 no ar.
+
+04:17.665 --> 04:20.065
+Depois, duas rodadas de ajuste fino no
+
+04:20.565 --> 04:23.045
+celular, nos pull requests 34 e 35.
+
+04:23.500 --> 04:26.900
+16 de novembro, versão 1.1 no ar,
+
+04:27.400 --> 04:30.460
+153 commits, todos no padrão conventional
+
+04:30.960 --> 04:33.800
+commits. Nenhum código entra na main sem
+
+04:34.300 --> 04:36.940
+passar por 11 jobs. Testes com Postgres de
+
+04:37.440 --> 04:39.200
+verdade, contrato da API com
+
+04:39.700 --> 04:43.160
+Schemathesis, 3.485 casos e zero
+
+04:43.660 --> 04:46.500
+falhas, k6 em três estágios e varredura de
+
+04:47.000 --> 04:49.160
+segredos, código, dependências e imagem.
+
+04:49.760 --> 04:52.420
+E o teste de que eu mais gosto, um teste
+
+04:52.920 --> 04:56.122
+que O teste de ponta a ponta conta
+
+04:56.622 --> 04:58.862
+os toques da venda num navegador de 360
+
+04:59.362 --> 05:02.262
+por 640. Depois roda com limite de um
+
+05:02.762 --> 05:05.182
+toque e tem que falhar. Se passar, é o
+
+05:05.682 --> 05:07.622
+teste que está quebrado. Login com limite
+
+05:08.122 --> 05:10.182
+de tentativas, pin que bloqueia, segundo
+
+05:10.682 --> 05:12.382
+fator cifrado e sessão em cookie que o
+
+05:12.882 --> 05:15.282
+JavaScript não lê. Deploy só pelo
+
+05:15.782 --> 05:17.842
+pipeline, com aprovação manual, backup
+
+05:18.342 --> 05:20.462
+antes, três checagens de saúde e se
+
+05:20.962 --> 05:24.102
+falhar, volta sozinho. No dia 13, o deploy
+
+05:24.602 --> 05:27.482
+falhou de verdade. E foi bom. A reversão
+
+05:27.982 --> 05:30.542
+funcionou, a API voltou e nenhum dado se
+
+05:31.042 --> 05:32.802
+perdeu. Mas o script relatou errado.
+
+05:33.182 --> 05:35.942
+Virou registro no runbook, 3 testes novos
+
+05:36.442 --> 05:39.882
+e a correção no pull request 33. Usei IA
+
+05:40.382 --> 05:42.142
+como par de programação, dentro de um
+
+05:42.642 --> 05:45.330
+protocolo. Teste antes do código. Decisão
+
+05:45.830 --> 05:48.270
+estrutural vira ADR e o merge só eu
+
+05:48.770 --> 05:50.750
+aprovo. Este vídeo também foi feito assim.
+
+05:51.290 --> 05:53.810
+Voz e avatar são gerados por IA, a partir
+
+05:54.310 --> 05:57.030
+de mim. O código e as decisões são meus.
+
+05:57.390 --> 06:00.590
+Eu respondo por cada linha. O que ficou de
+
+06:01.090 --> 06:03.310
+fora? O teste do Marcos usando sozinho
+
+06:03.810 --> 06:06.010
+está pendente. Não usei board de projetos
+
+06:06.510 --> 06:07.990
+e falta amarrar cada requisito ao seu
+
+06:08.490 --> 06:10.590
+teste. Nota fiscal e recebíveis de cartão
+
+06:11.090 --> 06:12.490
+ficaram fora da primeira versão, por
+
+06:12.990 --> 06:15.799
+decisão. Um balcão pequeno merece software
+
+06:16.299 --> 06:18.979
+de verdade. O repositório é público, o app
+
+06:19.479 --> 06:21.719
+está no ar e o texto-guia mostra onde está
+
+06:22.219 --> 06:22.679
+cada critério.

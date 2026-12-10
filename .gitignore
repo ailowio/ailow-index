@@ -48,3 +48,6 @@ docs/pedro/.state/
 .private/
 # SPEC pedro: brief interno com dados pessoais e categorias confidenciais; fica local (DECISOES D-E05)
 docs/pedro/SPEC.md
+
+# Mídia longa (ADR 011): prévia local do mp4; o arquivo vem da release do GitHub (ADD --checksum), nunca do git
+public-pedro/midia-longa/*/video-720p.mp4

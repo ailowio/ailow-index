@@ -64,12 +64,15 @@ describe("public/midia (V06)", () => {
       "chao-2-sinal-chegou",
       "e6-maquinas-contam-a-producao",
       "fixado-00-o-que-eu-faco",
+      // Rodada 3 (S1, D-R3-02/D-R3-03): pitch e teaser P3 importados; lista de permissões, não expectativa de comportamento.
+      "pitch-ailow-cloud",
       "reel-50-usuarios-numa-fila",
       "reel-do-talao-a-5-toques",
       "reel-o-deploy-falhou",
       "reel-venda-em-5-toques",
       "teaser-p1-improvisar-sob-pressao",
       "teaser-p2-teoria-na-pratica",
+      "teaser-p3-da-dor-ao-sistema",
     ]);
   });
 

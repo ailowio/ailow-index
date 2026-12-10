@@ -1,7 +1,30 @@
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from "node:fs";
-import { basename, extname, join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import {
+  closeSync,
+  cpSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  readSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { lintConteudo } from "../changelog/bloqueio.ts";
-import { ARQUIVOS, EXTENSOES_PERMITIDAS, type NomeArquivo, type SitePacote, esquemaSite } from "./pacote.ts";
+import { caminhoServido, comPeca, esquemaManifestoLongo, manifestoVazio, urlDaRelease } from "./manifesto-longo.ts";
+import {
+  ARQUIVOS,
+  EXTENSOES_PERMITIDAS,
+  type NomeArquivo,
+  type SitePacote,
+  TETOS_LONGO,
+  esquemaSite,
+} from "./pacote.ts";
 
 /**
  * Validação e importação do pacote bancada → site (ADR 008 itens 2–3).
@@ -21,6 +44,42 @@ export interface ResultadoValidacao {
 }
 
 const ehNome = (n: string): n is NomeArquivo => Object.hasOwn(ARQUIVOS, n);
+
+/** Pacote longo = `hospedagem: "release"` no site.json (lido antes do esquema, só para escolher os tetos). */
+function ehPacoteLongo(raiz: string): boolean {
+  try {
+    const bruto = readFileSync(join(raiz, "site.json"), "utf8").replace(/^﻿/, "");
+    return (JSON.parse(bruto) as { hospedagem?: unknown }).hospedagem === "release";
+  } catch {
+    return false;
+  }
+}
+
+function lerInicio(arquivo: string, n: number): Buffer {
+  const fd = openSync(arquivo, "r");
+  try {
+    const b = Buffer.alloc(n);
+    const lidos = readSync(fd, b, 0, n, 0);
+    return b.subarray(0, lidos);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/** sha256 em blocos de 4 MiB (o mp4 longo não cabe folgado na memória de uma vez). */
+function sha256De(arquivo: string): string {
+  const h = createHash("sha256");
+  const fd = openSync(arquivo, "r");
+  try {
+    const bloco = Buffer.alloc(4 * 1024 * 1024);
+    for (let n = readSync(fd, bloco, 0, bloco.length, null); n > 0; n = readSync(fd, bloco, 0, bloco.length, null)) {
+      h.update(bloco.subarray(0, n));
+    }
+  } finally {
+    closeSync(fd);
+  }
+  return h.digest("hex");
+}
 
 /** Confere o cabeçalho do arquivo: extensão certa com conteúdo errado (binário renomeado) é recusada. */
 const CABECALHOS: Record<string, (b: Buffer) => boolean> = {
@@ -53,6 +112,8 @@ export function validarPacote(pasta: string, opcoes: OpcoesValidacao = {}): Resu
     return { erros: [`pasta do pacote não encontrada: ${pasta}`], arquivos: [] };
   }
 
+  const longo = ehPacoteLongo(raiz);
+
   // 1. Inventário: só nomes do contrato, extensões da lista, nada de subpasta nem link.
   const presentes = new Set<NomeArquivo>();
   for (const nome of readdirSync(raiz)) {
@@ -72,12 +133,16 @@ export function validarPacote(pasta: string, opcoes: OpcoesValidacao = {}): Resu
       if (regra.obrigatorio) erros.push(`${nome}: obrigatório e ausente`);
       continue;
     }
-    const bytes = readFileSync(join(raiz, nome));
-    if (bytes.length === 0) erros.push(`${nome}: arquivo vazio`);
-    if ("tetoBytes" in regra && bytes.length > regra.tetoBytes) {
-      erros.push(`${nome}: ${bytes.length} bytes passa do teto de ${regra.tetoBytes} bytes`);
+    // Só o tamanho e o começo do arquivo: o mp4 de um pacote longo chega a 250 MB.
+    const tamanho = statSync(join(raiz, nome)).size;
+    if (tamanho === 0) erros.push(`${nome}: arquivo vazio`);
+    const teto = nome === "video-720p.mp4" && longo ? TETOS_LONGO.videoBytes : "tetoBytes" in regra ? regra.tetoBytes : undefined;
+    if (teto !== undefined && tamanho > teto) {
+      erros.push(`${nome}: ${tamanho} bytes passa do teto de ${teto} bytes`);
     }
-    if (!CABECALHOS[extname(nome)]?.(bytes)) erros.push(`${nome}: cabeçalho não confere com a extensão`);
+    const ext = extname(nome);
+    const cabeca = ext === ".mp4" || ext === ".webp" || ext === ".png" ? lerInicio(join(raiz, nome), 16) : readFileSync(join(raiz, nome));
+    if (!CABECALHOS[ext]?.(cabeca)) erros.push(`${nome}: cabeçalho não confere com a extensão`);
   }
 
   // 3. site.json: schema, coerência com a pasta e com os arquivos, linter de conteúdo.
@@ -105,14 +170,32 @@ export function validarPacote(pasta: string, opcoes: OpcoesValidacao = {}): Resu
         const temVideo = presentes.has("video-720p.mp4");
         if (temVideo && site.youtube_id) erros.push("site.json: youtube_id junto com video-720p.mp4 (escolha um)");
         if (!temVideo && !site.youtube_id) erros.push("site.json: falta video-720p.mp4 ou youtube_id");
-        if (temVideo && !presentes.has("legenda.vtt")) erros.push("legenda.vtt: obrigatória quando há vídeo");
+        if (site.hospedagem === "release") {
+          if (!temVideo) erros.push("site.json: pacote longo exige video-720p.mp4");
+          if (!presentes.has("legenda.pt.vtt")) erros.push("legenda.pt.vtt: obrigatória em pacote longo");
+          if (presentes.has("legenda.vtt")) erros.push("legenda.vtt: nome do pacote curto; no longo use legenda.pt.vtt e legenda.en.vtt");
+          if (temVideo) {
+            const bytes = statSync(join(raiz, "video-720p.mp4")).size;
+            const bps = (bytes * 8) / site.duracao_s;
+            if (bps > TETOS_LONGO.bitrateMedioBps) {
+              erros.push(
+                `video-720p.mp4: bitrate médio ${Math.round(bps)} bps (${bytes} bytes em ${site.duracao_s} s) passa do teto de ${TETOS_LONGO.bitrateMedioBps} bps`,
+              );
+            }
+          }
+        } else {
+          if (temVideo && !presentes.has("legenda.vtt")) erros.push("legenda.vtt: obrigatória quando há vídeo");
+          for (const n of ["legenda.pt.vtt", "legenda.en.vtt"] as const) {
+            if (presentes.has(n)) erros.push(`${n}: só em pacote longo (hospedagem: "release")`);
+          }
+        }
       }
       for (const e of lintConteudo(textosDe(json).join("\n"), termos)) erros.push(`site.json: ${e}`);
     }
   }
 
   // 4. Legendas passam pelo mesmo linter.
-  for (const nome of ["legenda.vtt", "capitulos.vtt"] as const) {
+  for (const nome of ["legenda.vtt", "legenda.pt.vtt", "legenda.en.vtt", "capitulos.vtt"] as const) {
     if (!presentes.has(nome)) continue;
     for (const e of lintConteudo(readFileSync(join(raiz, nome), "utf8"), termos)) erros.push(`${nome}: ${e}`);
   }
@@ -125,6 +208,17 @@ export interface OpcoesImportacao extends OpcoesValidacao {
   destino: string;
   /** Troca um slug já importado (reimportação da mesma peça). */
   substituir?: boolean;
+  /** Pastas do pacote longo (ADR 011). Sem elas, um pacote longo é recusado. */
+  longo?: DestinosLongo;
+}
+
+export interface DestinosLongo {
+  /** Recebe `<slug>/` com pôster, legendas e a prévia local do mp4 (`public-pedro/midia-longa`). */
+  destino: string;
+  /** Conjunto de arquivos `<slug>.mp4` que o orquestrador sobe na release. */
+  releaseDir: string;
+  /** `src-pedro/conteudo/midia-longa.json`. */
+  manifesto: string;
 }
 
 export interface ResultadoImportacao {
@@ -136,6 +230,7 @@ export interface ResultadoImportacao {
 export function importarPacote(pasta: string, opcoes: OpcoesImportacao): ResultadoImportacao {
   const v = validarPacote(pasta, opcoes);
   if (v.erros.length || !v.site) return { erros: v.erros, copiados: [] };
+  if (v.site.hospedagem === "release") return importarLongo(resolve(pasta), v.site, v.arquivos, opcoes);
 
   const final = join(opcoes.destino, v.site.slug);
   if (existsSync(final) && !opcoes.substituir) {
@@ -156,4 +251,69 @@ export function importarPacote(pasta: string, opcoes: OpcoesImportacao): Resulta
     return { erros: [`falha ao copiar: ${(e as Error).message}`], copiados: [] };
   }
   return { erros: [], slug: v.site.slug, copiados: v.arquivos };
+}
+
+/**
+ * Pacote longo (ADR 011): pôster, legendas e a prévia do mp4 vão para `destino/<slug>/`; o mp4 também vai para o
+ * conjunto da release (`releaseDir/<slug>.mp4`); o manifesto recebe a peça com bytes e sha256 do arquivo importado.
+ */
+function importarLongo(pasta: string, site: SitePacote, arquivos: NomeArquivo[], opcoes: OpcoesImportacao): ResultadoImportacao {
+  const longo = opcoes.longo;
+  if (!longo) return { erros: [`${site.slug}: pacote longo exige as pastas de destino do longo (public-pedro/midia-longa, conjunto da release e manifesto)`], copiados: [] };
+
+  const final = join(longo.destino, site.slug);
+  if (existsSync(final) && !opcoes.substituir) {
+    return { erros: [`${site.slug} já existe em ${longo.destino} (use --substituir para trocar)`], copiados: [] };
+  }
+
+  const origemVideo = join(pasta, "video-720p.mp4");
+  const bytes = statSync(origemVideo).size;
+  const sha256 = sha256De(origemVideo);
+  const legendas = (["pt", "en"] as const)
+    .filter((i) => arquivos.includes(`legenda.${i}.vtt` as NomeArquivo))
+    .map((idioma) => ({ idioma, src: caminhoServido(site.slug, `legenda.${idioma}.vtt`) }));
+  const lido = existsSync(longo.manifesto)
+    ? esquemaManifestoLongo.parse(JSON.parse(readFileSync(longo.manifesto, "utf8")))
+    : manifestoVazio();
+  let manifesto: ReturnType<typeof comPeca>;
+  try {
+    manifesto = comPeca(lido, {
+      slug: site.slug,
+      titulo: site.titulo,
+      tipo: site.tipo,
+      formato: site.formato as "16:9" | "9:16",
+      duracao_s: site.duracao_s,
+      data: site.data,
+      aprovado_em: site.aprovado_em,
+      bytes,
+      sha256,
+      url: urlDaRelease(site.slug),
+      src: caminhoServido(site.slug, "video-720p.mp4"),
+      poster: caminhoServido(site.slug, "poster.webp"),
+      legendas,
+      fatos: site.fatos,
+    });
+  } catch (e) {
+    return { erros: [`manifesto: ${(e as Error).message}`], copiados: [] };
+  }
+
+  const temporaria = join(longo.destino, `.${site.slug}.importando`);
+  try {
+    mkdirSync(longo.destino, { recursive: true });
+    rmSync(temporaria, { recursive: true, force: true });
+    mkdirSync(temporaria);
+    for (const nome of arquivos) {
+      if (nome !== "site.json") cpSync(join(pasta, nome), join(temporaria, nome));
+    }
+    mkdirSync(longo.releaseDir, { recursive: true });
+    cpSync(origemVideo, join(longo.releaseDir, `${site.slug}.mp4`));
+    if (existsSync(final)) rmSync(final, { recursive: true });
+    renameSync(temporaria, final);
+    mkdirSync(dirname(longo.manifesto), { recursive: true });
+    writeFileSync(longo.manifesto, `${JSON.stringify(manifesto, null, 2)}\n`);
+  } catch (e) {
+    rmSync(temporaria, { recursive: true, force: true });
+    return { erros: [`falha ao copiar: ${(e as Error).message}`], copiados: [] };
+  }
+  return { erros: [], slug: site.slug, copiados: arquivos.filter((n) => n !== "site.json") };
 }

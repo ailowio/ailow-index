@@ -140,6 +140,7 @@ export const ADRS: readonly { numero: string; titulo: string; arquivo: string }[
   { numero: "008", titulo: "Contrato bancada → site", arquivo: "008-contrato-bancada-site.md" },
   { numero: "009", titulo: "Lighthouse CI com orçamento de celular", arquivo: "009-lighthouse-ci-orcamento-mobile.md" },
   { numero: "010", titulo: "Subdomínio pessoal como segundo build", arquivo: "010-subdominio-pedro.md" },
+  { numero: "011", titulo: "Mídia longa no próprio site", arquivo: "011-midia-longa-no-proprio-site.md" },
 ];
 
 export const TOPO = {
