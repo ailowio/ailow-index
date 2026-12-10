@@ -299,3 +299,37 @@ Relato completo: `docs/pedro/rodada-3/sessoes/S7.md`. Testes: `test/pedro/r3-mid
 ### D-R3-S7-08 — Sumário no celular
 
 - Sumário em 2 colunas, nome curto ("Na TV", "Palestra"), título "Sumário" só para leitor de tela (nomeia o `<nav>`), intervalos de 24 px na página no celular e introdução de 1 linha: o primeiro vídeo começa em ~710 px em 390 x 844 (antes da compactação, 821). O E2E exige < 724 px (pelo menos 120 px do vídeo na 1ª tela).
+
+## Rodada 3, sessão S6: animações da trajetória (2026-12-10)
+
+Relato completo: `docs/pedro/rodada-3/sessoes/S6.md`. Testes: `e2e/pedro/r3-s6-trajetoria-animada.e2e.ts` e `test/pedro/r3-s6-numeros-marco.test.ts`. Só apresentação: texto e fatos dos marcos intocados.
+
+### D-R3-S6-01 — Fim do "zero JS" e do "texto nunca muda de opacidade" na /trajetoria (revê D-R40)
+
+- O Pedro pediu marcos que entram com transição (Q26). Os cartões de fora da tela agora começam com `opacity: 0` e `translateY(2rem)` e entram ao aparecer. Isso revê a D-R40 em dois pontos: a página ganha um script inline próprio (~0,5 KB cru) e o texto do cartão muda de opacidade durante a entrada.
+- O que se mantém: sem JS, nada fica escondido. A classe `.anima`, da qual dependem os estados escondidos, só é posta pelo script. Com `prefers-reduced-motion: reduce`, o script não roda e todo o CSS de movimento fica dentro de `no-preference`. Na impressão, os estados escondidos ficam dentro de `@media screen`.
+- Teste antigo `rodada2-paginas-b.e2e.ts` ("sem JavaScript próprio e o movimento some…"): **não foi alterado** e continua verde. Ele só conta `script[src]` (continua 0, porque o script é inline e entra na CSP por hash via `scripts/csp.mjs`) e exige `animation-name: none` com reduced-motion (continua valendo). O nome do teste ("sem JavaScript próprio") ficou impreciso; a regra nova está no E2E da S6.
+
+### D-R3-S6-02 — Entrada por IntersectionObserver, não por `animation-timeline: view()`
+
+- Alternativas: (a) cartão com opacity ligada à rolagem (`view()`, só CSS); (b) IntersectionObserver que marca `.visto` e dispara uma transição de 700 ms (escolhida).
+- Motivo: em (a), o cartão parado na borda de baixo da tela fica semitransparente enquanto ninguém rola. O axe (E2E nos 2 temas e no Lighthouse) mede o contraste do texto misturado com a opacidade e reprovaria. Além disso, o estado final depende de quanto se rolou. Em (b), o estado é binário: escondido fora da tela (o axe ignora `opacity: 0`) ou totalmente visível.
+- Os cartões que já estão na tela no carregamento recebem `.visto` antes de `.anima` existir, então nada pisca e a 1ª dobra não perde LCP. Foco por teclado num marco ainda não visto mostra o marco na hora (`:focus-within`, transição 0 s).
+- `view()` continua onde não há texto: o marcador (desde a rodada 2) e a linha cheia (D-R3-S6-03). No navegador sem suporte a `view()` (Firefox hoje), fica o trilho estático e a entrada por IntersectionObserver.
+
+### D-R3-S6-03 — Linha que se desenha com a rolagem
+
+- `::after` da lista, por cima do trilho e atrás dos cartões (`isolation: isolate`, `z-index: -1`). Anima só `transform: scaleY` com `view-timeline-name: --linha-marcos`. O intervalo é `cover 30vh` a `cover calc(100% - 70vh)`, de modo que a ponta da linha acompanha 70% da altura da janela e chega ao fim quando o último marco chega lá. O E2E exige escala < 0,9 no topo e > 0,99 no fim da página.
+- Só propriedades longas (`animation-name`, `animation-timeline`, `animation-range-start/end`): o teste do build contra o atalho com timeline continua valendo.
+- Cor: amarelo (`--acento`) no tema escuro. No claro, `--texto` (tinta), porque amarelo sobre estúdio dá 1,4:1 e a linha não apareceria.
+
+### D-R3-S6-04 — Destaque do marco mais recente
+
+- O marco mais recente é calculado (maior `data`; as datas são ISO parciais e a ordem de texto é a de data), não fixado em 09/12. Recebe o selo "Mais recente" / "Latest" (rótulo de interface em `rotulos.ts`, não é fato novo), a borda na cor da linha cheia, um marcador maior e um halo fixo.
+- Ao entrar, o halo pulsa 2 ciclos de 1,6 s (< 5 s, WCAG 2.2.2) e volta ao estado parado sem salto.
+
+### D-R3-S6-05 — Realce dos números com prova, sem contador
+
+- As quantidades soltas ("27", "111", "20", "48") ganham `<span class="marco-num">`: cor de dado (par `--dado`/`--superficie` já aprovado) e peso 600 (fonte já pré-carregada). Quando o cartão entra, o número sobe no lugar (só transform).
+- A regra está em `src-pedro/lib/numeros-marco.ts`, com teste e canário. Datas, versões, normas, anos e "26 a 29" ficam de fora, e juntar os trechos devolve o texto original.
+- Contador (0 → 27) descartado: troca o texto do DOM (o leitor de tela lê números intermediários, e sem JS o valor ficaria errado ou exigiria duplicar o texto). O realce mostra o número certo desde o primeiro quadro.
