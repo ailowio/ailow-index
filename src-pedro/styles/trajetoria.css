@@ -175,7 +175,9 @@
 
 /* Entrada dos cartões, do realce e do pulso: só com JS (`.anima`), movimento permitido e na tela. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .linha-tempo.anima > .marco {
+  /* A transição vale só para quem ENTRA (`.visto`): ao ligar `.anima`, o marco fora da tela some na hora, em vez de
+     esmaecer 700 ms (no CI o E2E pegou o último marco ainda com opacidade 0,006). */
+  .linha-tempo.anima > .marco.visto {
     transition-property: opacity, transform;
     transition-duration: 700ms;
     transition-timing-function: var(--ease-entra);
