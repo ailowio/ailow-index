@@ -4,6 +4,15 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-10
+
+### Corrigido
+- pedro.ailow.com.br: a JetBrains Mono (datas, chips, meta dos cases) passa a ser pré-carregada como a Barlow. Sem isso, a troca de fonte empurrava o corpo do case: CLS de 0,278 em `/cases/pulse-iot-industrial` no Lighthouse 13.8, ≤ 0,049 depois (24 execuções). Teste no build com canário.
+
+### Segurança
+- `@lhci/cli` 0.16.1 → 0.17.0 (devDependency do job `lighthouse`): sai a cadeia `glob`/`rimraf` vulnerável (alerta #3 do Dependabot, GHSA-c6wh-w8c3-cv3g). Apex e pedro passam nas metas com o Lighthouse 13.8.
+- Exceção EX-05 em `docs/excecoes.md` para o `css-what` < 8.1.0 dentro do `svgo` do Astro (alerta #6): não há versão corrigida na cadeia e ele só roda no build; revisão em 2027-01-10.
+
 ## [1.21.0] - 2026-12-09
 
 ### Adicionado

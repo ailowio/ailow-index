@@ -1,6 +1,6 @@
 {
   "name": "ailow-index",
-  "version": "1.21.0",
+  "version": "1.21.1",
   "private": true,
   "type": "module",
   "description": "Site institucional da Ailow (ailow.com.br) com o portfólio do Pedro em formato de changelog.",
@@ -32,7 +32,7 @@
     "@astrojs/markdown-satteri": "0.4.10",
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@lhci/cli": "0.16.1",
+    "@lhci/cli": "0.17.0",
     "@playwright/test": "1.65.2",
     "@types/node": "22.20.7",
     "astro": "7.4.14",
