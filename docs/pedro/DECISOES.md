@@ -388,3 +388,43 @@ Relato completo: `docs/pedro/rodada-3/sessoes/S6.md`. Testes: `e2e/pedro/r3-s6-t
 - As quantidades soltas ("27", "111", "20", "48") ganham `<span class="marco-num">`: cor de dado (par `--dado`/`--superficie` já aprovado) e peso 600 (fonte já pré-carregada). Quando o cartão entra, o número sobe no lugar (só transform).
 - A regra está em `src-pedro/lib/numeros-marco.ts`, com teste e canário. Datas, versões, normas, anos e "26 a 29" ficam de fora, e juntar os trechos devolve o texto original.
 - Contador (0 → 27) descartado: troca o texto do DOM (o leitor de tela lê números intermediários, e sem JS o valor ficaria errado ou exigiria duplicar o texto). O realce mostra o número certo desde o primeiro quadro.
+
+## Rodada 3, sessão S5: diário (2026-12-10)
+
+Relato completo: `docs/pedro/rodada-3/sessoes/S5.md`. Testes: `test/pedro/r3-diario.test.ts` e `e2e/pedro/r3-diario.e2e.ts`.
+
+### D-R3-S5-01 — Não renumerar o diário (Q29, D-R3-04)
+
+- **Incoerência medida:** no disco, os números 1 a 118 têm 2 lacunas sem arquivo (#087, nunca publicado; #110, fundido no #24 pela S8) e 6 entradas que não aparecem por estarem `pendente` (#038, #083, #084, #098, #099, #106). A data nunca decresce com o número (`validarFeed` barra). O que pesava na leitura não era a ordem dos números, e sim 110 entradas de 14 frentes numa lista só, sem resumo nem atalho.
+- **Decisão (orquestrador, autonomia delegada):** não renumerar. O número publicado é o link permanente (`/diario#pr-NNN`) do CV, da stack, dos cases e das evidências (ADR 002). A organização por tema e por mês (D-R3-S5-02) resolve o pedido sem quebrar link. Conferido: os PDFs do CV não trazem o número (o CSS de impressão tira os links de prova; nenhuma URI do diário nos 6 PDFs).
+- **Alternativa descartada: renumerar + redirecionamentos.** Exigiria revisar o ADR 002, gerar um mapa antigo → novo e reescrever todas as citações. O mapa não salva os links já distribuídos: o fragmento `#pr-NNN` nunca chega ao servidor, então o nginx não consegue redirecioná-lo; só um script na página poderia remapear, e um número antigo reaproveitado por outra entrada mandaria o leitor, em silêncio, a outra entrega (pior que um 404).
+
+### D-R3-S5-02 — Temas do diário (Q24)
+
+- Tema = a frente (escopo) do título de cada entrada, agrupada nas áreas das evidências (`AREAS`): SGI (`sgi`), IoT e Pulse (`iot`, `pulse`), Ailow Cloud (`cloud`), Agentes e automação (`n8n`, `ia`), Gestão e negócio (`negocio`, `brand`), Mídia e palestras (`talk`, `video`), Formação (`learn`), Sites e apps (`side`) e Engenharia e este site (`infra`, `harness`, `site`). Fonte única: `src-pedro/lib/diario.ts` (`TEMAS_DIARIO`).
+- Sites e Apps (2 áreas) viraram um tema: são 6 entradas; 2 botões não ajudam o filtro. A engenharia não tem área de evidência e ganhou um tema próprio.
+- Frente nova sem tema derruba o build (`temaDoTitulo` lança erro); o teste confere que cada frente de `ESCOPOS` cai em exatamente um tema.
+
+### D-R3-S5-03 — Frente nova `site` no feed
+
+- As entregas do próprio site pessoal não cabiam nas frentes existentes (`infra` é o CI do apex, #088; `side` são sites de terceiros). `ESCOPOS` ganhou `site` (ADR 002, revisão de 2026-12-10). Toda entrada `site` é `visibilidade: [pedro]`, `canonical: pedro` como as vizinhas #117 e #118: o feed, as labels e as contagens do ailow.com.br não mudam, e nenhum link do apex leva ao subdomínio (regra 6).
+
+### D-R3-S5-04 — Entradas novas #119 a #127 (Q17, Q23, Q25, Q28)
+
+- Conferidas antes as #108 a #118 (S2b e S8): cobrem o Cloud na loja piloto e o leitor de QR, a JAC, os inventários do SGI e do Pulse, a interface pública do Pulse, o front do Cloud/Pulse, a bancada e o harness. Faltavam as entregas do próprio site. Uma entrada por entrega: #119 app instalável (PWA, Voltar, fundo), #120 monograma PF e idioma ao lado do tema, #121 A03 na home (com a frase e a formação), #122 mídia longa no próprio site (ADR 011), #123 página de mídia com 20 vídeos e fotos do Sindigráfica, #124 CV reestruturado, #125 stack com 38 itens (as #117/#118 tratam da bancada e do harness, não da página da stack), #126 fluxos do n8n ajustados à tela, #127 o próprio diário reorganizado.
+- **Fora:** a animação da trajetória (S6, em andamento; o orquestrador acrescenta a #128). A modernização dos cases técnicos (S2b) não ganhou entrada própria: os fatos novos dos cases já estão nas #108 a #115.
+- **Prova:** pública, o PR #58 (o PR da rodada 3, aberto, repositório público). Cada número citado no texto foi conferido no relato da sessão ou no código desta branch (ex.: "Range 206": `scripts/smoke-imagem.mjs` exige 206 + `Content-Range`, e o job `imagem` do CI do PR #58 passou no commit `ad22e75`, visto com `gh pr checks 58`). Nada diz "no ar" nem "em produção": o deploy ainda não aconteceu (teste).
+- **`estado: open`**: o PR #58 está aberto. A página do diário não mostra o estado; o teste aceita `open` ou `merged`, para o fechamento poder trocar no merge sem mexer no teste.
+- **Teste antigo alterado (regra equivalente):** `test/v09-diario.test.ts` (`toHaveLength(110)` → `119`) e `test/fixtures/v09-feed-main.json` (+119 a 127), como a própria descrição do fixture prescreve. A lista continua comparada inteira e na ordem; o total de arquivos do `v11-correcoes-feed.test.ts` segue derivado do fixture.
+
+### D-R3-S5-05 — Provas das páginas EN vão ao diário EN
+
+- `ancoraDiario` e `provaDe` ganharam o idioma (padrão `pt`, os testes antigos seguem iguais); `LinkProva` passa o da página. O mesmo erro existia na prova "dado da trajetória" (`/trajetoria` nas páginas EN), corrigido junto (`/en/trajetoria`).
+- Teste novo e geral: nenhum `<a>` de uma página EN leva a uma rota HTML PT (nem o contrário), fora o seletor de idioma. Antes da correção, 379 links reprovavam (canário real, revertido).
+
+### D-R3-S5-06 — Página do diário
+
+- Ordem: resumo executivo (texto curto + 4 números, todos contados do feed no build: entregas, temas, período, entradas do mês mais recente; cada número é link para o sumário ou a seção) → sumário (por tema e por mês, com contagem) → filtros → seções por mês (h2) com as entradas (h3), cada uma com tema, data e **a prova** → índice por tema (todas as entradas, link para a âncora). A página antes não mostrava a prova, embora a descrição dissesse; o texto da prova privada vai como está no repositório (já público e passado no linter).
+- Filtros: tema por botões com `aria-pressed` (um só ativo), período por `<select>` (ano inteiro ou mês), `role="status"`/`aria-live="polite"` com "Mostrando N de T entradas". Sem JS o bloco nasce `hidden` e tudo fica visível. Âncora para uma entrada escondida pelo filtro (sumário, índice, link de outra página) limpa os filtros e rola até ela.
+- EN: rótulos em inglês; o texto das entradas e das provas continua em português com `lang="pt-BR"` (D-R41), e os rótulos em inglês dentro dele levam `lang="en"`.
+- **Peso:** `/diario` 30,10 → 43,54 KiB e `/en/diario` 30,21 → 43,81 (orçamento de 60 intocado); JS 0,76 → 1,23 de 2 KiB.

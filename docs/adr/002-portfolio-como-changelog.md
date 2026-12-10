@@ -56,3 +56,13 @@ nome de cliente sem autorização. A discovery (§8) lista o que não pode apare
 - **Riscos e mitigação:** número de PR mudar depois de publicado → teste de ordem e append-only.
 - **Como saberemos que deu certo:** testes da S02 com canário por gate; fixture `pendente` fora do `dist/`.
 - **Revisão em:** fim da S04.
+
+## Revisão 2026-12-10 (rodada 3 do subdomínio, sessão S5)
+
+- **A numeração continua append-only.** O Pedro liberou renumerar o diário (fala de 10/12, Q29). Não renumerado:
+  o número é o link permanente (`/diario#pr-NNN`) citado no CV, na stack, nos cases e nas evidências, e o fragmento
+  (`#pr-NNN`) nunca chega ao servidor, então nenhum redirecionamento do nginx consegue mapear um número antigo para
+  o novo; um número reaproveitado mandaria o leitor, em silêncio, para outra entrega. A leitura por tema e por data
+  vem da página (resumo, sumário, filtros), não do número. Detalhe em `docs/pedro/DECISOES.md` (D-R3-S5-01).
+- **Frente nova `site`** em `ESCOPOS`: as entregas do próprio site pessoal do Pedro (o subdomínio, ADR 010). Entradas
+  dessa frente são `visibilidade: [pedro]`; o feed do ailow.com.br não muda (D-R3-S5-03).
