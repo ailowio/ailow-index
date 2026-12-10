@@ -449,11 +449,59 @@
     "titulo": "LINA: agente de atendimento no WhatsApp com RAG (n8n, Evolution API, Chatwoot)",
     "area": "Agentes",
     "stack": ["n8n", "Evolution API", "Chatwoot", "Google Drive", "RAG"],
-    "status": "prototipo",
+    "status": "descontinuado",
     "prova": "feed:#7",
     "metrica": "cerca de 14 fluxos criados de 21/05 a 26/06/2025; o registro cobre a construção, não o volume de atendimentos (feed #7)",
     "familias": ["A", "D"],
     "forca_evidencia": 2
+  },
+  {
+    "id": "vps-servidor-proprio",
+    "data": "2025-02-17",
+    "titulo": "Primeira VPS contratada, com n8n instalado",
+    "area": "Agentes",
+    "stack": ["VPS Linux", "n8n"],
+    "status": "producao",
+    "prova": "feed:#1",
+    "metrica": "VPS contratada em 17/02/2025, data do e-mail de confirmação de pagamento (feed #1)",
+    "familias": ["D", "A"],
+    "forca_evidencia": 3
+  },
+  {
+    "id": "n8n-conta-azul-api",
+    "data": "2025-03",
+    "titulo": "Primeira API conectada no n8n: Conta Azul",
+    "area": "Agentes",
+    "stack": ["n8n", "Conta Azul API", "OAuth 2.0"],
+    "status": "producao",
+    "prova": "feed:#3",
+    "metrica": "primeiro fluxo com a API do Conta Azul criado em 20/03/2025 (feed #3)",
+    "familias": ["D", "A"],
+    "forca_evidencia": 2
+  },
+  {
+    "id": "n8n-pcp-asana",
+    "data": "2026-01",
+    "titulo": "Primeiro PCP da Copel: pedido do Conta Azul vira tarefa no Asana",
+    "area": "Agentes",
+    "stack": ["n8n", "Asana", "Conta Azul API"],
+    "status": "descontinuado",
+    "prova": "feed:#29",
+    "metrica": "fluxo de lançamento no Asana criado em 08/01/2026 (feed #29); depois substituído pelo SGI",
+    "familias": ["D", "C"],
+    "forca_evidencia": 2
+  },
+  {
+    "id": "n8n-transcritor-audio",
+    "data": "2025-10",
+    "titulo": "Transcritor de áudio por fluxo, em uso diário",
+    "area": "Agentes",
+    "stack": ["n8n", "Telegram"],
+    "status": "producao",
+    "prova": "feed:#18",
+    "metrica": "criado em 10/10/2025 e mantido ativo (feed #18)",
+    "familias": ["D"],
+    "forca_evidencia": 3
   },
   {
     "id": "agentes-administrativos-pcp-n8n",
@@ -546,10 +594,10 @@
     "area": "Gestao",
     "stack": [],
     "status": "producao",
-    "prova": "dado:src/data/trajetoria.ts",
-    "metrica": "Concorrente adquirida em 11/2024, com decisão apoiada num estudo de viabilidade.",
+    "prova": "feed:#107",
+    "metrica": "compra em 11/2024 dos ativos, da equipe e do aluguel da operação no Eusébio, com capital próprio; estudo de viabilidade de 25/11/2024 com produção e custo por família de máquina, fluxo de caixa de 2025 e critério VPL maior que zero; valores fora do site (feed #107)",
     "familias": ["C", "A"],
-    "forca_evidencia": 2
+    "forca_evidencia": 3
   },
   {
     "id": "gestao-relayout-sebrae-senai",
@@ -559,9 +607,45 @@
     "stack": [],
     "status": "producao",
     "prova": "feed:#48",
-    "metrica": "duas consultorias do Sebraetec: layout industrial e gestão de processos; os dois galpões trocam de função (feed #48 e src/data/trajetoria.ts)",
+    "metrica": "duas consultorias do Sebraetec, executadas pelo SENAI com subsídio de 70%: layout industrial e gestão de processos; mudança das máquinas a partir de 19/07/2025, com um galpão vizinho de apoio; visita do Sebrae e do SENAI em 01/06/2026 (feed #48 e #107)",
     "familias": ["C", "B", "A"],
     "forca_evidencia": 4
+  },
+  {
+    "id": "gestao-layout-deslocamento",
+    "data": "2025-05",
+    "titulo": "Layout do Sebraetec: menos deslocamento de material na fábrica",
+    "area": "Gestao",
+    "stack": [],
+    "status": "producao",
+    "prova": "feed:#107",
+    "metrica": "relatório final assinado em 19/05/2025: gorgurão de 110,41 m para 34,18 m e cordão PP de 82,64 m para 42,64 m de deslocamento (feed #107)",
+    "familias": ["C", "B", "A"],
+    "forca_evidencia": 3
+  },
+  {
+    "id": "gestao-reforma-eletrica-art",
+    "data": "2025-07",
+    "titulo": "Instalação elétrica da fábrica refeita, com ART",
+    "area": "Gestao",
+    "stack": [],
+    "status": "producao",
+    "prova": "feed:#107",
+    "metrica": "baixa tensão (ART com início em 01/07/2025) e malha de aterramento (ART de 04/08 a 10/12/2025); laudo de aterramento de 03/09/2025 com 2,46 Ω, dentro da norma (feed #107)",
+    "familias": ["B", "A"],
+    "forca_evidencia": 3
+  },
+  {
+    "id": "gestao-processos-sebraetec",
+    "data": "2025-11",
+    "titulo": "Consultoria de processos do Sebraetec, a origem do SGI",
+    "area": "Gestao",
+    "stack": [],
+    "status": "producao",
+    "prova": "feed:#107",
+    "metrica": "relatório final assinado em 14/11/2025: SIPOC, processos atuais e futuros, POPs e a recomendação de digitalizar registros e monitorar máquinas; primeiro commit do SGI em 11/12/2025 (feed #107)",
+    "familias": ["C", "A", "B"],
+    "forca_evidencia": 3
   },
   {
     "id": "gestao-nr10-nr12-quadro-de-comando",

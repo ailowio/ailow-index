@@ -11,40 +11,91 @@ import "../styles/explorar.css";
 
 interface Props {
   fluxo: Fluxo;
+  /**
+   * 2026-12-09 (case 02 do subdomínio pessoal): a mesma página pode ter vários exploradores. `idioma` troca os
+   * controles (o conteúdo do fluxo é só em PT e fica marcado lang="pt-BR" na EN); `sufixo` deixa o id do padrão de
+   * pontos único; `script: false` omite o script (a página põe um só, no último explorador: ele liga todos).
+   */
+  idioma?: "pt" | "en";
+  sufixo?: string;
+  script?: boolean;
 }
 
-const { fluxo } = Astro.props;
+const { fluxo, idioma = "pt", sufixo = "", script: comScript = true } = Astro.props;
 const caixa = caixaDoCanvas(fluxo.nos);
 const porId = new Map(fluxo.nos.map((n) => [n.id, n]));
 // Ordem de leitura: de cima para baixo e da esquerda para a direita (como se lê o canvas).
 const ordem = [...fluxo.nos].sort((a, b) => a.x - b.x || a.y - b.y);
+const idPontos = sufixo ? `pontos-${sufixo}` : "pontos";
+const langConteudo = idioma === "en" ? "pt-BR" : undefined;
+const T = {
+  pt: {
+    controles: "Controles do fluxo",
+    afastar: "Afastar",
+    aproximar: "Aproximar",
+    ajustar: "Ajustar à tela",
+    rodar: "Ver rodando",
+    tela: `Desenho do fluxo ${fluxo.titulo}: arraste ou role para navegar`,
+    passos: `${fluxo.nos.length} passos, toque em um para ver o que faz`,
+    fechar: "Fechar",
+    lista: `Ver como lista (${fluxo.nos.length} passos)`,
+  },
+  en: {
+    controles: "Flow controls",
+    afastar: "Zoom out",
+    aproximar: "Zoom in",
+    ajustar: "Fit to screen",
+    rodar: "See it run",
+    tela: `Drawing of the flow ${fluxo.titulo}: drag or scroll to move around`,
+    passos: `${fluxo.nos.length} steps, tap one to see what it does`,
+    fechar: "Close",
+    lista: `See as a list (${fluxo.nos.length} steps)`,
+  },
+}[idioma];
+const CATEGORIA_EN: Record<keyof typeof NOMES_CATEGORIA, string> = {
+  gatilho: "trigger",
+  ia: "AI",
+  modelo: "AI model",
+  memoria: "memory",
+  ferramenta: "tool",
+  banco: "database",
+  http: "integration",
+  decisao: "decision",
+  codigo: "data and code",
+  mensagem: "message",
+  espera: "wait",
+  outro: "step",
+};
+const nomeCategoria = (c: keyof typeof NOMES_CATEGORIA) => (idioma === "en" ? CATEGORIA_EN[c] : NOMES_CATEGORIA[c]);
 
-const script = `(function(){var r=document.querySelector("[data-explorador]");if(!r)return;var t=r.querySelector(".tela"),s=r.querySelector("svg.canvas"),p=r.querySelector(".painel-no"),z=1,W=+s.getAttribute("width"),H=+s.getAttribute("height"),a=null;function Z(v){z=Math.min(2.5,Math.max(.4,v));s.style.width=W*z+"px";s.style.height=H*z+"px"}function F(){if(a){a.classList.remove("ativo");a.setAttribute("aria-pressed","false")}a=null;p.hidden=true}function A(n){if(a)a.classList.remove("ativo");a=n;n.classList.add("ativo");n.setAttribute("aria-pressed","true");p.querySelector("h3").textContent=n.dataset.rotulo;p.querySelector(".oqf").textContent=n.dataset.oqf;p.querySelector(".tec").textContent=n.dataset.cat+" · n8n: "+n.dataset.tec;p.hidden=false}s.addEventListener("click",function(e){var n=e.target.closest(".no");if(n)A(n)});s.addEventListener("keydown",function(e){var n=e.target.closest(".no");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();A(n)}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){var n=a;F();if(n)n.focus()}});p.querySelector("[data-fechar]").addEventListener("click",F);r.querySelector("[data-mais]").addEventListener("click",function(){Z(z*1.25)});r.querySelector("[data-menos]").addEventListener("click",function(){Z(z/1.25)});r.querySelector("[data-ajustar]").addEventListener("click",function(){Z(t.clientWidth/W)});var b=r.querySelector("[data-rodar]");b.addEventListener("click",function(){var on=s.classList.toggle("rodando");b.setAttribute("aria-pressed",on?"true":"false")});var d=null;t.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.target.closest(".no"))return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,u:t.scrollTop};t.classList.add("arrastando")});addEventListener("pointermove",function(e){if(!d)return;t.scrollLeft=d.l-(e.clientX-d.x);t.scrollTop=d.u-(e.clientY-d.y)});addEventListener("pointerup",function(){d=null;t.classList.remove("arrastando")})})()`;
+// Liga todo explorador ainda não ligado (data-pronto): com um ou com vários na página, o comportamento é o mesmo.
+const script = `(function(){document.querySelectorAll("[data-explorador]:not([data-pronto])").forEach(function(r){r.setAttribute("data-pronto","");var t=r.querySelector(".tela"),s=r.querySelector("svg.canvas"),p=r.querySelector(".painel-no"),z=1,W=+s.getAttribute("width"),H=+s.getAttribute("height"),a=null;function Z(v){z=Math.min(2.5,Math.max(.4,v));s.style.width=W*z+"px";s.style.height=H*z+"px"}function F(){if(a){a.classList.remove("ativo");a.setAttribute("aria-pressed","false")}a=null;p.hidden=true}function A(n){if(a)a.classList.remove("ativo");a=n;n.classList.add("ativo");n.setAttribute("aria-pressed","true");p.querySelector("h3").textContent=n.dataset.rotulo;p.querySelector(".oqf").textContent=n.dataset.oqf;p.querySelector(".tec").textContent=n.dataset.cat+" · n8n: "+n.dataset.tec;p.hidden=false}s.addEventListener("click",function(e){var n=e.target.closest(".no");if(n)A(n)});s.addEventListener("keydown",function(e){var n=e.target.closest(".no");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();A(n)}});addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){var n=a;F();if(n)n.focus()}});p.querySelector("[data-fechar]").addEventListener("click",F);r.querySelector("[data-mais]").addEventListener("click",function(){Z(z*1.25)});r.querySelector("[data-menos]").addEventListener("click",function(){Z(z/1.25)});r.querySelector("[data-ajustar]").addEventListener("click",function(){Z(t.clientWidth/W)});var b=r.querySelector("[data-rodar]");b.addEventListener("click",function(){var on=s.classList.toggle("rodando");b.setAttribute("aria-pressed",on?"true":"false")});var d=null;t.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.target.closest(".no"))return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,u:t.scrollTop};t.classList.add("arrastando")});addEventListener("pointermove",function(e){if(!d)return;t.scrollLeft=d.l-(e.clientX-d.x);t.scrollTop=d.u-(e.clientY-d.y)});addEventListener("pointerup",function(){d=null;t.classList.remove("arrastando")})})})()`;
 ---
 
 <div class="explorador" data-explorador>
-  <div class="ferramentas" role="toolbar" aria-label="Controles do fluxo">
-    <button type="button" data-menos aria-label="Afastar">−</button>
-    <button type="button" data-mais aria-label="Aproximar">+</button>
-    <button type="button" data-ajustar>Ajustar à tela</button>
-    <button type="button" data-rodar aria-pressed="false">Ver rodando</button>
+  <div class="ferramentas" role="toolbar" aria-label={T.controles}>
+    <button type="button" data-menos aria-label={T.afastar}>−</button>
+    <button type="button" data-mais aria-label={T.aproximar}>+</button>
+    <button type="button" data-ajustar>{T.ajustar}</button>
+    <button type="button" data-rodar aria-pressed="false">{T.rodar}</button>
   </div>
 
-  <div class="tela" tabindex="0" aria-label={`Desenho do fluxo ${fluxo.titulo}: arraste ou role para navegar`}>
+  <div class="tela" tabindex="0" aria-label={T.tela}>
     <svg
       class="canvas"
       width={caixa.largura}
       height={caixa.altura}
       viewBox={`0 0 ${caixa.largura} ${caixa.altura}`}
       role="group"
-      aria-label={`${fluxo.nos.length} passos, toque em um para ver o que faz`}
+      aria-label={T.passos}
+      lang={langConteudo}
     >
       <defs>
-        <pattern id="pontos" width="20" height="20" patternUnits="userSpaceOnUse">
+        <pattern id={idPontos} width="20" height="20" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="1" class="ponto"></circle>
         </pattern>
       </defs>
-      <rect class="fundo-pontos" width={caixa.largura} height={caixa.altura} fill="url(#pontos)"></rect>
+      <rect class="fundo-pontos" width={caixa.largura} height={caixa.altura} fill={`url(#${idPontos})`}></rect>
       <g class="ligacoes" aria-hidden="true">
         {
           fluxo.ligacoes.map((l) => {
@@ -63,12 +114,12 @@ const script = `(function(){var r=document.querySelector("[data-explorador]");if
               data-rotulo={n.rotulo}
               data-oqf={n.oQueFaz}
               data-tec={n.tecnico}
-              data-cat={NOMES_CATEGORIA[n.categoria]}
+              data-cat={nomeCategoria(n.categoria)}
               transform={`translate(${n.x + MARGEM} ${n.y + MARGEM})`}
               tabindex="0"
               role="button"
               aria-pressed="false"
-              aria-label={`${n.rotulo} (${NOMES_CATEGORIA[n.categoria]})`}
+              aria-label={`${n.rotulo} (${nomeCategoria(n.categoria)})`}
             >
               <rect class="caixa" width={LADO} height={LADO} rx="12"></rect>
               <svg class="icone" x={LADO / 2 - 16} y={LADO / 2 - 16} width="32" height="32" viewBox="0 0 24 24" set:html={ICONES[n.categoria]} />
@@ -89,25 +140,25 @@ const script = `(function(){var r=document.querySelector("[data-explorador]");if
   </div>
 
   <aside class="painel-no" hidden aria-live="polite">
-    <h3></h3>
-    <p class="oqf"></p>
+    <h3 lang={langConteudo}></h3>
+    <p class="oqf" lang={langConteudo}></p>
     <p class="tec"></p>
-    <button type="button" class="fechar" data-fechar aria-label="Fechar">
+    <button type="button" class="fechar" data-fechar aria-label={T.fechar}>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
     </button>
   </aside>
 
   <details class="lista-nos">
-    <summary>Ver como lista ({fluxo.nos.length} passos)</summary>
-    <ol>
+    <summary>{T.lista}</summary>
+    <ol lang={langConteudo}>
       {
         ordem.map((n) => (
           <li>
-            <strong>{n.rotulo}</strong> <span class="cat">({NOMES_CATEGORIA[n.categoria]})</span>: {n.oQueFaz}
+            <strong>{n.rotulo}</strong> <span class="cat">({nomeCategoria(n.categoria)})</span>: {n.oQueFaz}
           </li>
         ))
       }
     </ol>
   </details>
 </div>
-<script is:inline set:html={script} />
+{comScript && <script is:inline set:html={script} />}

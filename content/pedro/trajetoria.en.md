@@ -19,7 +19,7 @@ marcos:
     titulo: "Acquisition of a competitor"
     texto: "Decided with a feasibility study built on what he learned in the MBA."
     evidencia: "gestao-aquisicao-concorrente"
-    prova: "dado:src/data/trajetoria.ts"
+    prova: "feed:#107"
   - data: "2025-04"
     titulo: "MBA in Business Management, at FGV"
     texto: "Taken from Feb 2024 to Apr 2025, according to LinkedIn."

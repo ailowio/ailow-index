@@ -1,0 +1,114 @@
+---
+import Fluxo from "../../src/components/Fluxo.astro";
+import { carregarFluxos } from "../../src/fluxos/carregar";
+import { ICONES } from "../../src/fluxos/icones";
+import type { Idioma } from "../config/site";
+import type { DocumentoCase, EtapaFluxo } from "../conteudo/esquemas";
+import { ROTULOS } from "../conteudo/rotulos";
+import { capitulosDoHtml, dividirPorH2 } from "../lib/corpo";
+import "../styles/case-fluxo.css";
+
+// Case em `formato: fluxo` (2026-12-09, case 02): introdução → documento → a história desenhada como um fluxo do n8n
+// (cada nó é um link para a âncora real do capítulo) → capítulos → laboratório com os fluxos reais de
+// src/data/fluxos (o mesmo Explorador do ailow.com.br, um por aba). Ver o fluxo da história não pede JavaScript;
+// o script só troca a aba do laboratório e liga os exploradores.
+interface Props {
+  idioma: Idioma;
+  etapas: EtapaFluxo[];
+  fluxos: string[];
+  documento?: DocumentoCase;
+}
+const { idioma, etapas, fluxos, documento } = Astro.props;
+const r = ROTULOS[idioma];
+const html = await Astro.slots.render("default");
+const capitulos = capitulosDoHtml(html);
+const { intro, secoes } = dividirPorH2(html);
+const voltar = `<p class="voltar-fluxo"><a href="#fluxo-da-historia">↑ ${r.voltarFluxo}</a></p>`;
+const nos = etapas.map((e) => ({ ...e, alvo: capitulos[e.capitulo - 1]?.id }));
+const todos = carregarFluxos();
+const lab = fluxos.map((slug) => {
+  const f = todos.find((x) => x.slug === slug);
+  if (!f) throw new Error(`fluxo inexistente em src/data/fluxos: ${slug}`);
+  return f;
+});
+const langConteudo = idioma === "en" ? "pt-BR" : undefined;
+const primeiro = nos[0];
+const ultimo = nos[nos.length - 1];
+
+const scriptLab = `(function(){var l=document.querySelector("[data-laboratorio]");if(!l)return;var abas=l.querySelectorAll("[data-aba]");function abrir(id,rolar){var p=document.getElementById(id);if(!p||!p.classList.contains("lab-painel"))return false;l.querySelectorAll(".lab-painel").forEach(function(x){x.classList.toggle("ativo",x===p)});abas.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});if(rolar)p.scrollIntoView({block:"start"});return true}abas.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("href").slice(1);abrir(id,false);history.replaceState(null,"","#"+id)})});function H(){var id=decodeURIComponent(location.hash.slice(1));if(id)abrir(id,true)}addEventListener("hashchange",H);H()})()`;
+---
+
+{intro.trim() !== "" && <div class="corpo" set:html={intro} />}
+
+{documento && (
+  <figure class="documento-case">
+    <div class="janela-doc">
+      <p class="janela-barra"><span class="janela-luzes" aria-hidden="true"></span>{r.documento}</p>
+      <img src={documento.src} width={documento.largura} height={documento.altura} alt={documento.alt} loading="lazy" decoding="async" />
+    </div>
+    <figcaption>{documento.legenda}</figcaption>
+  </figure>
+)}
+
+<section class="fluxo-historia" aria-labelledby="fluxo-da-historia">
+  <h2 id="fluxo-da-historia">{r.fluxoHistoria}</h2>
+  <p class="nota">{r.fluxoHistoriaDica}</p>
+  <div class="execucao">
+    <p class="execucao-barra">
+      <span class="execucao-ok" aria-hidden="true"></span>
+      <span>{etapas.length} {r.nos}</span>
+      {primeiro && ultimo && <span>{primeiro.quando} → {ultimo.quando}</span>}
+    </p>
+    <nav aria-labelledby="fluxo-da-historia">
+      <ol class="fluxo-case">
+        {nos.map((n) => (
+          <li class={`etapa cat-${n.categoria}`}>
+            <a href={n.alvo ? `#${n.alvo}` : undefined}>
+              <span class="etapa-no" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" set:html={ICONES[n.categoria]} />
+              </span>
+              <span class="etapa-corpo">
+                <span class="etapa-quando">{n.quando}</span>
+                <span class="etapa-titulo">{n.titulo}</span>
+                <span class="etapa-texto">{n.texto}</span>
+                {n.estado && <span class={`etapa-estado estado-${n.estado}`}>{r.estadoEtapa[n.estado]}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<div class="corpo corpo-capitulos" set:html={secoes.map((s) => s.titulo + s.corpo + voltar).join("")} />
+
+<section class="laboratorio" aria-labelledby="laboratorio" data-laboratorio>
+  <h2 id="laboratorio">{r.laboratorio}</h2>
+  <p class="nota">{r.laboratorioIntro}</p>
+  <nav class="lab-abas" aria-label={r.laboratorioAbas}>
+    {lab.map((f, i) => (
+      <a class="lab-aba" href={`#fluxo-${f.slug}`} data-aba aria-current={i === 0 ? "true" : undefined}>
+        <span class="lab-aba-titulo" lang={langConteudo}>{f.titulo}</span>
+        <span class="lab-aba-meta">{r.estadoFluxo[f.estado]} · {f.nos.length} {r.nos}</span>
+      </a>
+    ))}
+  </nav>
+  {lab.map((f, i) => (
+    <section id={`fluxo-${f.slug}`} class:list={["lab-painel", { ativo: i === 0 }]} aria-labelledby={`titulo-fluxo-${f.slug}`}>
+      <div class="lab-cabeca">
+        <h3 id={`titulo-fluxo-${f.slug}`} lang={langConteudo}>{f.titulo}</h3>
+        <p class="lab-meta">
+          <span class={`lab-estado estado-${f.estado}`}>{r.estadoFluxo[f.estado]}</span>
+          <span>{r.criado} {f.criado}</span>
+          <span>{f.nos.length} {r.nos}</span>
+        </p>
+        <p lang={langConteudo}>{f.resumo}</p>
+        <p class="lab-historia" lang={langConteudo}>{f.historia}</p>
+      </div>
+      <Fluxo fluxo={f} idioma={idioma} sufixo={f.slug} script={i === lab.length - 1} />
+    </section>
+  ))}
+</section>
+<noscript><style>.laboratorio .lab-painel{display:grid}</style></noscript>
+<script is:inline set:html={scriptLab} />

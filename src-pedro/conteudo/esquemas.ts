@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { CATEGORIAS } from "../../src/fluxos/esquema";
 
 /**
  * Formatos fechados do conteúdo do subdomínio (PLANO W4, D-P08). Os mesmos esquemas servem ao build
@@ -31,6 +32,34 @@ export const SECOES_CASE = {
   pt: ["Contexto", "Problema", "Restrições", "Decisões e trade-offs", "Arquitetura", "O que quebrou e como corrigi", "Resultado", "Stack"],
   en: ["Context", "Problem", "Constraints", "Decisions and trade-offs", "Architecture", "What broke and how I fixed it", "Result", "Stack"],
 } as const;
+
+/**
+ * 2026-12-09 (pedido do Pedro): um case pode trocar o template fixo por capítulos próprios, com `formato: narrativo`.
+ * Narrativo exige de 5 a 10 capítulos (H2) e uma linha do tempo cujos marcos apontam para os capítulos.
+ */
+export const FORMATOS_CASE = ["narrativo", "fluxo"] as const;
+export const CAPITULOS_NARRATIVO = { min: 5, max: 10 } as const;
+/**
+ * 2026-12-09 (áudio do Pedro, case 02): `formato: fluxo` conta a história como um fluxo do n8n. Cada etapa é um nó
+ * (ícone da categoria do Explorador) que abre um capítulo; `fluxos` traz os fluxos reais de `src/data/fluxos/` para
+ * explorar na página; `documento` é uma imagem de prova servida de `public-pedro/documentos/`.
+ */
+export const ETAPAS_FLUXO_MIN = 6;
+export const ESTADOS_ETAPA = ["ativo", "desligado", "substituido"] as const;
+export const LINHA_DO_TEMPO_MIN = 6;
+/** Glifos da linha do tempo do case (desenhados em `conteudo/glifos-linha.ts`). */
+export const ICONES_LINHA = [
+  "formacao",
+  "planilha",
+  "fabrica",
+  "pressao",
+  "planta",
+  "caminhao",
+  "raio",
+  "fluxo",
+  "codigo",
+  "quadro",
+] as const;
 
 /** H2 do CV (mesma ordem nas duas línguas; chaves usadas por `cv/variantes.json`). */
 export const SECOES_CV = ["resumo", "competencias", "experiencia", "formacao"] as const;
@@ -94,7 +123,50 @@ export const esquemaCase = z.strictObject({
   evidencias: z.array(idEvidencia).min(1),
   familias: z.array(z.enum(LETRAS)).min(1),
   resumo: z.string().min(1).max(RESUMO_CASE_MAX, `resumo com mais de ${RESUMO_CASE_MAX} caracteres`),
+  formato: z.enum(FORMATOS_CASE).optional(),
+  /** Só no formato narrativo: `capitulo` é a posição (1 = primeiro H2) do capítulo que o marco abre. */
+  linha_do_tempo: z
+    .array(
+      z.strictObject({
+        quando: z.string().min(1).max(24),
+        titulo: z.string().min(1).max(60),
+        texto: z.string().min(1).max(160),
+        icone: z.enum(ICONES_LINHA),
+        capitulo: z.number().int().min(1),
+      }),
+    )
+    .optional(),
+  /** Só no formato fluxo: os nós da história, em ordem; `capitulo` = posição do H2 que o nó abre. */
+  etapas: z
+    .array(
+      z.strictObject({
+        quando: z.string().min(1).max(24),
+        titulo: z.string().min(1).max(48),
+        texto: z.string().min(1).max(140),
+        categoria: z.enum(CATEGORIAS),
+        capitulo: z.number().int().min(1),
+        estado: z.enum(ESTADOS_ETAPA).optional(),
+      }),
+    )
+    .optional(),
+  /** Só no formato fluxo: slugs de `src/data/fluxos/*.json`, na ordem das abas (a primeira abre aberta). */
+  fluxos: z
+    .array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/))
+    .min(1)
+    .optional(),
+  documento: z
+    .strictObject({
+      src: z.string().regex(/^\/documentos\/[a-z0-9]+(-[a-z0-9]+)*\.webp$/),
+      largura: z.number().int().positive(),
+      altura: z.number().int().positive(),
+      alt: z.string().min(1).max(240),
+      legenda: z.string().min(1).max(240),
+    })
+    .optional(),
 });
+export type ItemLinhaDoTempo = NonNullable<z.infer<typeof esquemaCase>["linha_do_tempo"]>[number];
+export type EtapaFluxo = NonNullable<z.infer<typeof esquemaCase>["etapas"]>[number];
+export type DocumentoCase = NonNullable<z.infer<typeof esquemaCase>["documento"]>;
 
 export const esquemaPara = z.strictObject({
   familia,
