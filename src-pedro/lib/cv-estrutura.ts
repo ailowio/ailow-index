@@ -11,9 +11,13 @@ export interface ItemExperiencia {
   resultado: string;
   /** Caminho do case ("/cases/x" ou "/en/cases/x") e o slug dele; ausente se o item não cita case. */
   caso?: { href: string; slug: string };
+  /** Rodada 3 (Q11): ids de evidência citados depois do case (" · ev:id"); a página os liga à prova de cada um. */
+  provas?: string[];
 }
 export interface Cargo {
   titulo: string;
+  /** Rodada 3 (Q11): parágrafo de contexto do cargo (o texto do H3 que não é item de lista); ausente se não houver. */
+  contexto?: string;
   itens: ItemExperiencia[];
 }
 export interface GrupoCompetencias {
@@ -51,13 +55,19 @@ const linhasDeLista = (corpo: string): string[] =>
     .filter((l) => l.startsWith("- "))
     .map((l) => l.slice(2).trim());
 
-/** Um item de experiência: três passos rotulados em negrito e, no fim, "([case](/…))". */
+/**
+ * Um item de experiência: três passos rotulados em negrito e, no fim, "([case](/…))". Rodada 3: dentro do mesmo
+ * parêntese podem vir provas, "([case](/cases/x) · ev:id-a · ev:id-b)", com ids de `evidence.json`.
+ */
 export function lerItemExperiencia(linha: string, idioma: Idioma): ItemExperiencia {
   let texto = linha.trim();
   let caso: ItemExperiencia["caso"];
-  const c = /\s*\(\[case\]\((\/(?:en\/)?cases\/([a-z0-9-]+))\)\)\.?\s*$/.exec(texto);
+  let provas: string[] | undefined;
+  const c = /\s*\(\[case\]\((\/(?:en\/)?cases\/([a-z0-9-]+))\)((?: · ev:[a-z0-9]+(?:-[a-z0-9]+)*)*)\)\.?\s*$/.exec(texto);
   if (c) {
     caso = { href: c[1] as string, slug: c[2] as string };
+    const ids = (c[3] ?? "").split(" · ev:").slice(1);
+    if (ids.length) provas = ids;
     texto = texto.slice(0, c.index).trim();
   }
   const partes = texto.split(/\*\*([^*]+?):\*\*/);
@@ -70,8 +80,18 @@ export function lerItemExperiencia(linha: string, idioma: Idioma): ItemExperienc
   if (!problema || !fiz || !resultado) throw new Error(`item de experiência com passo vazio: ${linha.slice(0, 60)}`);
   const item: ItemExperiencia = { problema, fiz, resultado };
   if (caso) item.caso = caso;
+  if (provas) item.provas = provas;
   return item;
 }
+
+/** Texto do H3 de um cargo que não é item de lista: o contexto (parágrafos unidos por espaço). */
+const contextoDe = (corpo: string): string | undefined => {
+  const linhas = corpo
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("- "));
+  return linhas.length ? linhas.join(" ") : undefined;
+};
 
 export function lerCvEstrutura(md: string, idioma: Idioma): CvEstrutura {
   const h2 = dividirNivel(md, 2);
@@ -83,10 +103,12 @@ export function lerCvEstrutura(md: string, idioma: Idioma): CvEstrutura {
   return {
     resumo: resumo.corpo.split(/\n\s*\n/).map((p) => p.trim()),
     competencias: dividirNivel(competencias.corpo, 3).map((g) => ({ titulo: g.titulo, itens: g.corpo.split(" · ").map((s) => s.trim()).filter(Boolean) })),
-    experiencia: dividirNivel(experiencia.corpo, 3).map((c) => ({
-      titulo: c.titulo,
-      itens: linhasDeLista(c.corpo).map((l) => lerItemExperiencia(l, idioma)),
-    })),
+    experiencia: dividirNivel(experiencia.corpo, 3).map((c) => {
+      const cargo: Cargo = { titulo: c.titulo, itens: linhasDeLista(c.corpo).map((l) => lerItemExperiencia(l, idioma)) };
+      const contexto = contextoDe(c.corpo);
+      if (contexto) cargo.contexto = contexto;
+      return cargo;
+    }),
     formacao: linhasDeLista(formacao.corpo),
     midia: linhasDeLista(midia.corpo),
     idiomas: linhasDeLista(idiomas.corpo),
@@ -94,11 +116,12 @@ export function lerCvEstrutura(md: string, idioma: Idioma): CvEstrutura {
 }
 
 /**
- * Número em destaque do resultado (P04): versão, tempo em ms, porcentagem ou contagem com unidade; sem isso, a primeira
- * data completa. Devolve null quando o texto não tem número que sirva (não se inventa destaque).
+ * Número em destaque do resultado (P04): versão, tempo em ms, porcentagem, distância em metros (rodada 3) ou contagem
+ * com unidade; sem isso, a primeira data completa. Devolve null quando o texto não tem número que sirva (não se inventa
+ * destaque).
  */
 const NUMERO =
-  /(\d+(?:[.,]\d+)?(?: a \d+(?:[.,]\d+)?|–\d+(?:[.,]\d+)?)? ?(?:ms|%)|v\d+(?:\.\d+)+|\d+ (?:cenários|módulos|máquinas|funções|Edge Functions|semanas|horas|dias|versões|scenarios|modules|machines|functions|weeks|hours|days|releases)|\d{2}\/\d{2}\/\d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4})/;
+  /(\d+(?:[.,]\d+)?(?: a \d+(?:[.,]\d+)?|–\d+(?:[.,]\d+)?)? ?(?:ms|%|m(?![A-Za-zÀ-ÿ]))|v\d+(?:\.\d+)+|\d+ (?:cenários|módulos|máquinas|funções|Edge Functions|semanas|horas|dias|versões|scenarios|modules|machines|functions|weeks|hours|days|releases)|\d{2}\/\d{2}\/\d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4})/;
 
 export function destacarNumero(texto: string): { antes: string; numero: string; depois: string } | null {
   const m = NUMERO.exec(texto);

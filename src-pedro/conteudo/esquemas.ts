@@ -63,6 +63,11 @@ export const ICONES_LINHA = [
 
 /** H2 do CV (mesma ordem nas duas línguas; chaves usadas por `cv/variantes.json`). */
 export const SECOES_CV = ["resumo", "competencias", "experiencia", "formacao"] as const;
+/**
+ * Rodada 3 (Q10): ordem de leitura do contratante no CV base: quem sou e números → experiência → competências →
+ * formação. As variantes usam a mesma (`cv/variantes.json`).
+ */
+export const ORDEM_CV = ["resumo", "experiencia", "competencias", "formacao"] as const;
 
 const slugCase = z.enum([
   "sgi-financeiro-nfe-conciliacao",
@@ -246,19 +251,60 @@ export const esquemaStack = z
   .min(10)
   .max(20);
 
-/** 10 certificados do LinkedIn (P02): emissor e mês/ano, sem código de credencial (D-R06). */
+const textoBilingue = z.strictObject({ pt: z.string().min(1), en: z.string().min(1) });
+
+/**
+ * 10 certificados do LinkedIn (P02): emissor e mês/ano, sem código de credencial (D-R06). Rodada 3 (Q20): `uso` diz,
+ * em uma frase, onde o curso entrou no trabalho ou o que ficou dele, só quando uma fonte do site diz isso; `prova` é a
+ * fonte dessa frase (a entrada do diário, no formato das evidências).
+ */
 export const esquemaCertificados = z.strictObject({
   prova: z.literal(PROVA_CERTIFICADOS),
   itens: z
     .array(
       z.strictObject({
         id: idEvidencia,
-        nome: z.strictObject({ pt: z.string().min(1), en: z.string().min(1) }),
+        nome: textoBilingue,
         emissor: z.string().min(1),
         emissao: z.string().regex(/^\d{4}-\d{2}$/, "AAAA-MM"),
+        uso: textoBilingue.optional(),
+        prova: z.string().regex(PROVA, "prova: feed:#NNN, https://…, dado:src/data/… ou spec:§N").optional(),
       }),
     )
     .length(10),
+});
+
+/**
+ * Rodada 3 (Q20): cursos e capacitações que não são certificados do LinkedIn (os do diário e os do harness de cursos,
+ * `D:/apps/harness/SOURCE.md` e `metodologias/INDEX.md`). `fonte` diz de onde veio o fato; `situacao` é só o que a fonte
+ * escreve (concluído, matriculado, acesso de aluno).
+ */
+export const esquemaCapacitacoes = z.strictObject({
+  itens: z
+    .array(
+      z.strictObject({
+        id: idEvidencia,
+        nome: textoBilingue,
+        instituicao: z.string().min(1),
+        quando: textoBilingue,
+        situacao: textoBilingue,
+        uso: textoBilingue.optional(),
+        prova: z.string().regex(PROVA, "prova: feed:#NNN, https://…, dado:src/data/… ou spec:§N").optional(),
+        fonte: z.string().regex(/^(feed:#\d{1,3}|harness:\S+)$/, "fonte: feed:#NNN ou harness:<arquivo>"),
+      }),
+    )
+    .min(1),
+});
+
+/**
+ * Rodada 3 (Q10): os números em destaque no topo do CV, logo abaixo do "quem sou". Cada um aponta para a evidência
+ * cuja métrica traz o número (o teste confere que o número não é escrito à mão).
+ */
+export const esquemaDestaquesCv = z.strictObject({
+  itens: z
+    .array(z.strictObject({ numero: textoBilingue, texto: textoBilingue, evidencia: idEvidencia }))
+    .min(4)
+    .max(8),
 });
 
 export const esquemaVariantes = z.record(

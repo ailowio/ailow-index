@@ -57,12 +57,15 @@ describe("T08: paridade de rotas PT e EN", () => {
 });
 
 describe.each([
-  { idioma: "pt", rota: "cv", h2: ["Resumo", "Competências", "Experiência", "Formação, certificados e idiomas"] },
-  { idioma: "en", rota: "en/cv", h2: ["Summary", "Skills", "Experience", "Education, certificates and languages"] },
+  // Rodada 3 (S2a, Q10): ordem do contratante (experiência antes de competências) e a seção final com as capacitações
+  // (D-R3-S2a-05 em docs/pedro/DECISOES.md).
+  { idioma: "pt", rota: "cv", h2: ["Resumo", "Experiência", "Competências", "Formação, capacitações e idiomas"] },
+  { idioma: "en", rota: "en/cv", h2: ["Summary", "Experience", "Skills", "Education, training and languages"] },
 ])("CV base $idioma", ({ rota, h2 }) => {
   const h = r.status === 0 ? html(rota) : "";
   it("cabeçalho com foto de dimensões declaradas, PDF, LinkedIn e e-mail", () => {
-    expect(h).toMatch(/<img class="cv-foto"[^>]*src="\/pedro-foto\/pedro-480\.webp"[^>]*width="480"[^>]*height="480"/);
+    // Rodada 3 (S2a, Q12): foto nova do CV, mesmas dimensões declaradas (D-R3-S2a-05).
+    expect(h).toMatch(/<img class="cv-foto"[^>]*src="\/pedro-foto\/pedro-cv-480\.webp"[^>]*width="480"[^>]*height="480"/);
     expect(h).toContain("data-cv-pdf");
     expect(h).toContain("https://www.linkedin.com/in/pedro-fernand/");
     expect(h).toContain('href="mailto:');
