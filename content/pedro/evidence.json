@@ -686,7 +686,7 @@
   {
     "id": "midia-tv-record",
     "data": "2025-10",
-    "titulo": "Reportagem na TV Record sobre a Feira do Empreendedor, do Sebrae",
+    "titulo": "Reportagem na TV Cidade Record sobre a Feira do Empreendedor, do Sebrae",
     "area": "Midia",
     "stack": [],
     "status": "producao",
@@ -739,7 +739,7 @@
     "stack": [],
     "status": "producao",
     "prova": "feed:#5",
-    "metrica": "cursado de fevereiro de 2024 a abril de 2025, conforme o LinkedIn (feed #5); a trajetória do site e a SPEC citam 2023 (divergência a resolver pelo Pedro)",
+    "metrica": "concluído: cursado de fevereiro de 2024 a abril de 2025, conforme o LinkedIn (feed #5)",
     "familias": ["A", "C", "D"],
     "forca_evidencia": 1
   },

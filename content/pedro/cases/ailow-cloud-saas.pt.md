@@ -1,6 +1,6 @@
 ---
 titulo: "Ailow Cloud: SaaS multiempresa, do discovery ao deploy"
-cliente: "Loja piloto do Cloud (varejo de moda íntima)"
+cliente: "Loja piloto do Cloud (comércio de moda íntima)"
 periodo: "out/2026 a dez/2026"
 status: "producao"
 stack: ["React", "Vite", "PWA", "WebAssembly", "Fastify", "Zod", "OpenAPI 3.1", "Postgres", "RLS", "Mantine", "Docker Swarm", "Traefik", "nginx", "GitHub Actions", "gitleaks", "Semgrep", "Trivy", "k6", "Schemathesis", "Spectral", "Playwright", "Prometheus"]
@@ -19,7 +19,7 @@ Em 09/12/2026 o Cloud foi implantado de forma definitiva na loja piloto (Marcant
 
 ## Problema
 
-Tirar um produto do papel com um cliente que não é técnico e mantê-lo evoluindo na velocidade em que ele pede. O discovery foram cerca de 111 minutos de conversa gravada e uma visita à loja em 29/10/2026; o primeiro rascunho da tela de venda foi feito no papel, na loja, junto com o cliente. Dali saíram a síntese, as jornadas e o PRD.
+Na loja piloto, cada venda passava por três ferramentas: o talão, a maquininha e o sistema no computador. O dono não é técnico e pede as mudanças por áudio, com vários módulos na mesma mensagem: o sistema tinha de nascer do zero, chegar ao celular do balcão e continuar evoluindo na velocidade desses pedidos, sem que a pressa misturasse o código das frentes em paralelo. O discovery foram cerca de 111 minutos de conversa gravada e uma visita à loja em 29/10/2026; o primeiro rascunho da tela de venda foi feito no papel, na loja, junto com o cliente. Dali saíram a síntese, as jornadas e o PRD.
 
 ## Restrições
 

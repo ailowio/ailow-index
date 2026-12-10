@@ -1,6 +1,6 @@
 ---
 titulo: "SGI: the factory's own ERP, from NF-e to bank reconciliation and the query agent"
-cliente: "Copel (graphic and textile manufacturer)"
+cliente: "Copel (printing and textile manufacturer)"
 periodo: "Dec 2025 to Dec 2026"
 status: "producao"
 stack: ["React", "TypeScript", "Vite", "Ant Design", "Tailwind", "Radix", "TanStack Query", "Supabase", "Postgres", "Deno", "Edge Functions", "NF-e", "Brasil NFe", "Asaas", "Chatwoot", "OpenAI", "Playwright", "Vitest", "GitHub Actions"]
@@ -13,7 +13,7 @@ resumo: "A factory's own ERP: v1.0.0 three weeks after the first commit, in-hous
 
 ## Context
 
-SGI is the management system of Copel (a graphic and textile manufacturer), Ailow's customer zero. The first commit is from Dec 11, 2025, from a Lovable template with navigation and a dashboard; v1.0.0 was tagged on Dec 31, 2025, and the first idea of the system came from the process report of Nov 14, 2025 (see the [management case](/en/cases/gestao-aquisicao-relayout)). From July 2026 the system was migrated module by module to v2, in Ant Design: ten modules in October (seven of them between Oct 9 and 20, 2026) and 12 in the README inventory of Nov 27, 2026, plus the SGI Agent. I am the product owner; part of the code is written by AI subagents, one task at a time, and I review each one before the next.
+SGI is the management system of Copel (a printing and textile manufacturer), Ailow's customer zero. The first commit is from Dec 11, 2025, from a Lovable template with navigation and a dashboard; v1.0.0 was tagged on Dec 31, 2025, and the first idea of the system came from the process report of Nov 14, 2025 (see the [management case](/en/cases/gestao-aquisicao-relayout)). From July 2026 the system was migrated module by module to v2, in Ant Design: ten modules in October (seven of them between Oct 9 and 20, 2026) and 12 in the README inventory of Nov 27, 2026, plus the SGI Agent. I am the product owner; part of the code is written by AI subagents, one task at a time, and I review each one before the next.
 
 The last state I checked in the repository is Nov 27, 2026; what happened after that is not in this case.
 

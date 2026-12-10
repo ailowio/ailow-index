@@ -88,7 +88,7 @@ Proof: [certificates on LinkedIn](https://www.linkedin.com/in/pedro-fernand/deta
 
 ### Media and talks
 
-- Talk at Sindigráfica-CE (Apr 29, 2026); TV Verdes Mares interview (Feb 12, 2026); TV Record report (Oct 3, 2025); the Experiências Inspiradoras program, from UFC (Sep 5, 2025).
+- Talk at Sindigráfica-CE (Apr 29, 2026); TV Verdes Mares interview (Feb 12, 2026); TV Cidade Record report (Oct 3, 2025); the Experiências Inspiradoras program, from UFC (Sep 5, 2025).
 
 ### Languages
 

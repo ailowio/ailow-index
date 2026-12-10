@@ -1,6 +1,6 @@
 ---
 titulo: "Ailow Cloud: multi-company SaaS, from discovery to deploy"
-cliente: "Cloud pilot store (intimate apparel retail)"
+cliente: "Cloud pilot store (intimate apparel shop)"
 periodo: "Oct 2026 to Dec 2026"
 status: "producao"
 stack: ["React", "Vite", "PWA", "WebAssembly", "Fastify", "Zod", "OpenAPI 3.1", "Postgres", "RLS", "Mantine", "Docker Swarm", "Traefik", "nginx", "GitHub Actions", "gitleaks", "Semgrep", "Trivy", "k6", "Schemathesis", "Spectral", "Playwright", "Prometheus"]
@@ -19,7 +19,7 @@ On Dec 9, 2026 Cloud was permanently deployed at the pilot store (Marcant), on t
 
 ## Problem
 
-Get a product off the ground with a non-technical customer and keep it evolving at the speed the customer asks for. Discovery was about 111 minutes of recorded conversation and a store visit on Oct 29, 2026; the first draft of the sales screen was made on paper, in the store, together with the customer. From that came the synthesis, the journeys and the PRD.
+At the pilot store, every sale went through three tools: the paper sales pad, the card machine and the system on the computer. The owner is not technical and asks for changes by voice message, with several modules in the same message: the system had to be built from scratch, reach the phone at the counter and keep evolving at the speed of those requests, without the rush mixing the code of the parallel work streams. Discovery was about 111 minutes of recorded conversation and a store visit on Oct 29, 2026; the first draft of the sales screen was made on paper, in the store, together with the customer. From that came the synthesis, the journeys and the PRD.
 
 ## Constraints
 

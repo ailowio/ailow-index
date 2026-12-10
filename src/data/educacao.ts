@@ -48,7 +48,7 @@ export const PALCOS: Palco[] = [
   {
     id: "record",
     tipo: "Reportagem",
-    titulo: "TV Record",
+    titulo: "TV Cidade Record",
     texto: "Participação na reportagem sobre a Feira do Empreendedor, do Sebrae, em 3 de outubro de 2025.",
     prs: [14],
   },
