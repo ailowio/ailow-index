@@ -22,11 +22,15 @@ async function fixarTema(page: Page, t: (typeof TEMAS)[number]) {
   }, t);
 }
 
-test("home PT e EN: quadro 16:9 de verdade, foto como pôster cobrindo o quadro, rótulo sobre ele e selo de play decorativo", async ({ page }) => {
+// Rodada 3 (Q06, D-R3-S3-02): a exceção D-R04 acabou. O quadro deixou de ser a foto com selo de play decorativo e
+// virou o <video> da apresentação A03, com o pôster próprio. A regra equivalente: 16:9 de verdade no próprio vídeo,
+// largura da coluna, razão vinda do CSS (sem CLS), pôster local cobrindo o quadro, rótulo (título e duração) dentro
+// do quadro e nenhum selo de play falso.
+test("home PT e EN: vídeo 16:9 de verdade, pôster local cobrindo o quadro, rótulo sobre ele e nenhum selo de play falso", async ({ page }) => {
   const largura = page.viewportSize()?.width ?? 0;
-  for (const [rota, rotulo] of [["/", "Apresentação em vídeo"], ["/en/", "Video introduction"]] as const) {
+  for (const [rota, rotulo] of [["/", "Apresentação"], ["/en/", "Introduction"]] as const) {
     await page.goto(rota);
-    const quadro = page.locator(".quadro-video");
+    const quadro = page.locator(".quadro-video video");
     await expect(quadro, rota).toHaveCount(1);
     const q = (await quadro.boundingBox()) as { x: number; y: number; width: number; height: number };
     expect(Math.abs(q.width / q.height - 16 / 9), rota).toBeLessThan(0.02);
@@ -40,21 +44,20 @@ test("home PT e EN: quadro 16:9 de verdade, foto como pôster cobrindo o quadro,
       expect(q.width, rota).toBeLessThanOrEqual(769);
       expect(q.width, rota).toBeGreaterThanOrEqual(700);
     }
-    // Sem CLS: a razão vem do CSS, não da imagem.
+    // Sem CLS: a razão vem do CSS (e do width/height declarados), não do pôster.
     expect(await quadro.evaluate((e) => getComputedStyle(e).aspectRatio), rota).toBe("16 / 9");
-    // A foto cobre o quadro inteiro (não é mais um quadrado ao lado do rótulo).
-    const img = (await quadro.locator("img").boundingBox()) as { width: number; height: number };
-    expect(img.width, rota).toBeGreaterThanOrEqual(q.width * 0.95);
-    expect(img.height, rota).toBeGreaterThanOrEqual(q.height * 0.95);
-    expect(await quadro.locator("img").evaluate((e) => getComputedStyle(e).objectFit), rota).toBe("cover");
-    // Rótulo dentro do quadro; selo de play só decorativo.
-    const cap = (await quadro.locator("figcaption").boundingBox()) as { x: number; y: number; width: number; height: number };
-    await expect(quadro.locator("figcaption"), rota).toHaveText(rotulo);
+    // O pôster é local e o próprio vídeo ocupa o quadro inteiro.
+    expect(await quadro.getAttribute("poster"), rota).toMatch(/^\/midia-longa\/[a-z0-9-]+\/poster\.webp$/);
+    const moldura = (await page.locator(".quadro-video").boundingBox()) as { width: number; height: number };
+    expect(q.width, rota).toBeGreaterThanOrEqual(moldura.width * 0.95);
+    // Rótulo dentro do quadro; nenhum selo de play decorativo (o player tem o seu).
+    const cap = (await page.locator(".quadro-video figcaption").boundingBox()) as { x: number; y: number; width: number; height: number };
+    await expect(page.locator(".quadro-video figcaption"), rota).toContainText(rotulo);
     expect(cap.y, rota).toBeGreaterThanOrEqual(q.y - 1);
     expect(cap.y + cap.height, rota).toBeLessThanOrEqual(q.y + q.height + 1);
     expect(cap.x + cap.width, rota).toBeLessThanOrEqual(q.x + q.width + 1);
-    await expect(quadro.locator(".quadro-play[aria-hidden='true']"), rota).toHaveCount(1);
-    await expect(page.locator("video"), rota).toHaveCount(0);
+    await expect(page.locator(".quadro-play"), rota).toHaveCount(0);
+    await expect(page.locator("video"), rota).toHaveCount(1);
   }
 });
 

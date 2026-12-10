@@ -1,6 +1,6 @@
 ---
 nome: "Pedro Fernandes"
-headline: "Product builder: I take software and AI from idea to production, in industry and retail"
+headline: "Product builder: I take software and AI from idea to production in industry and commerce"
 localizacao: "Fortaleza-CE"
 linkedin: "https://www.linkedin.com/in/pedro-fernand/"
 email: "pedrovictorfer@gmail.com"
@@ -9,7 +9,7 @@ site: "https://pedro.ailow.com.br"
 
 ## Summary
 
-Founder of Ailow (Oct 2025–present) and managing partner of Copel, my family's company, since 2015. I take software and AI products from idea to production, in industry and retail: Ailow Cloud, a multi-company SaaS for store owners, with v1.0.0 in production on Nov 13, 2026; Ailow Pulse, which counts machine production, with machine-card p95 cut from 400–480 ms to 155–222 ms; and SGI, the factory's in-house ERP, with its own NF-e (Brazilian e-invoice). For each project I tell the problem, what I did and what broke along the way. I am looking for Forward Deployed Engineer and AI Solutions, Industrial IoT, automation and applied AI, and ERP product roles. English: upper-intermediate.
+Founder of Ailow (Oct 2025–present) and managing partner of Copel, my family's company, since 2015. I take software and AI products from idea to production in industry and commerce: Ailow Cloud, a multi-company SaaS for store owners, with v1.0.0 in production on Nov 13, 2026; Ailow Pulse, which counts machine production, with machine-card p95 cut from 400–480 ms to 155–222 ms; and SGI, the factory's in-house ERP, with its own NF-e (Brazilian e-invoice). For each project I tell the problem, what I did and what broke along the way. I am looking for Forward Deployed Engineer and AI Solutions, Industrial IoT, automation and applied AI, and ERP product roles. English: upper-intermediate.
 
 ## Skills
 

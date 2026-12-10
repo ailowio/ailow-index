@@ -8,6 +8,7 @@ import "../styles/pedro.css";
 import BotaoTema from "../../src/components/BotaoTema.astro";
 import Contato from "../components/Contato.astro";
 import GradeApps from "../components/GradeApps.astro";
+import Monograma from "../components/Monograma.astro";
 import SeletorIdioma from "../components/SeletorIdioma.astro";
 import { VERSAO } from "../../src/config/versao";
 import { metaRobots, PEDRO_PUBLIC_LAUNCH } from "../config/lancamento";
@@ -52,9 +53,26 @@ const caminhoPar =
   idioma === "en" ? Astro.url.pathname.replace(/^\/en(?=\/|$)/, "") || "/" : `/en${Astro.url.pathname === "/" ? "/" : Astro.url.pathname}`;
 const caminhoOutro = alternativas?.[outro] ?? caminhoPar;
 
-// Tema sem flash e botão de tema: os mesmos do site (a escolha fica no localStorage deste host).
-const scriptTema = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ailow-tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"}d.setAttribute("data-tema",t)})()`;
-const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(!b)return;var d=document.documentElement;function s(){b.setAttribute("aria-pressed",d.getAttribute("data-tema")==="claro"?"true":"false")}s();b.addEventListener("click",function(){var t=d.getAttribute("data-tema")==="claro"?"escuro":"claro";d.setAttribute("data-tema",t);try{localStorage.setItem("ailow-tema",t)}catch(e){}s()})})()`;
+// Q03: cor de fundo de cada tema, a mesma de src/styles/tokens.css (--grafite e --estudio; travado no teste). Vai no
+// <style> inline do <head> (pinta o fundo antes do CSS chegar: sem flash branco), no theme-color e no manifesto.
+const FUNDO = { escuro: "#111214", claro: "#eeeeeb" } as const;
+const estiloFundo = `html{background-color:${FUNDO.escuro};color-scheme:dark}html[data-tema="claro"]{background-color:${FUNDO.claro};color-scheme:light}`;
+
+// Tema sem flash e botão de tema: os mesmos do site (a escolha fica no localStorage deste host). Q03: o theme-color
+// (barra do sistema no app instalado) acompanha o tema escolhido, não só o do sistema operacional. A função `pfCor`
+// nasce uma vez no script do <head> e o do botão a reaproveita (orçamento de 2 KiB de JS por rota do pedro).
+const scriptTema = `(function(){var d=document.documentElement,t;window.pfCor=function(t){var v=t==="claro"?"${FUNDO.claro}":"${FUNDO.escuro}";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=v})};try{t=localStorage.getItem("ailow-tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"}d.setAttribute("data-tema",t);pfCor(t)})()`;
+const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(!b)return;var d=document.documentElement;function s(){b.setAttribute("aria-pressed",d.getAttribute("data-tema")==="claro"?"true":"false")}s();b.addEventListener("click",function(){var t=d.getAttribute("data-tema")==="claro"?"escuro":"claro";d.setAttribute("data-tema",t);try{localStorage.setItem("ailow-tema",t)}catch(e){}s();pfCor(t)})})()`;
+
+// Q01: service worker só de casca (public-pedro/sw.js), registrado só no build de produção (no `astro dev` ele
+// guardaria arquivos velhos). Q02 (UXM-03): no app instalado (standalone), o Voltar nunca sai do app. Depois do 1º
+// toque (o navegador ignora entradas de histórico criadas sem gesto), a entrada atual vira a "raiz" e ganha uma
+// entrada de reserva por cima; se o Voltar pousar na raiz, o app avança de novo para a reserva. Uma vez por sessão
+// (sessionStorage); fora do standalone (aba do navegador) nada muda. Provado em e2e/pedro/r3-casca-pwa.e2e.ts.
+// Escrito já compacto (o JS inline conta no orçamento de 2 KiB por rota): `/sw.js` na raiz tem escopo `/` por padrão.
+const scriptApp = `(function(){var n=navigator,h=history,E=addEventListener,R=removeEventListener,s,K="pf-voltar";if("serviceWorker"in n)E("load",function(){n.serviceWorker.register("/sw.js").catch(function(){})});if(!(matchMedia("(display-mode: standalone)").matches||n.standalone))return;E("popstate",function(e){e.state&&e.state.pfRaiz&&h.go(1)});try{s=sessionStorage;if(s[K])return}catch(e){return}function a(){R("pointerdown",a,!0);R("keydown",a,!0);if(s[K])return;s[K]=1;h.replaceState({pfRaiz:1},"");h.pushState({pfReserva:1},"")}E("pointerdown",a,!0);E("keydown",a,!0)})()`;
+// Um <script> só no fim do <body> (botão de tema + PWA): cada script inline é comprimido à parte no orçamento.
+const scriptFim = import.meta.env.PROD ? `${scriptBotao};${scriptApp}` : scriptBotao;
 ---
 
 <!doctype html>
@@ -62,6 +80,10 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content={FUNDO.escuro} media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={FUNDO.claro} media="(prefers-color-scheme: light)" />
+    <style is:inline set:html={estiloFundo} />
     {robots && <meta name="robots" content={robots} />}
     <meta name="description" content={descricaoPlana} />
     <title>{tituloPagina}</title>
@@ -83,6 +105,9 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
     <meta property="og:image:alt" content={OG_PEDRO.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     {pessoa && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdPessoa())} />}
     <script is:inline set:html={scriptTema} />
   </head>
@@ -90,7 +115,10 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
     <div class="tela">
       <a class="pular" href="#conteudo">{t.irParaConteudo}</a>
       <header class="cabecalho">
-        <a class="assinatura" href={`${base}/` || "/"} aria-label={`${SITE_PEDRO.nome}, ${t.inicio}`}>{SITE_PEDRO.nome}</a>
+        <a class="assinatura" href={`${base}/`} aria-label={`${SITE_PEDRO.nome}, ${t.inicio}`}>
+          <Monograma />
+          <span class="assinatura-nome">{SITE_PEDRO.nome}</span>
+        </a>
         <div class="cabecalho-acoes">
           <SeletorIdioma idioma={idioma} href={caminhoOutro} />
           <BotaoTema />
@@ -110,6 +138,6 @@ const scriptBotao = `(function(){var b=document.getElementById("botao-tema");if(
         </p>
       </footer>
     </div>
-    <script is:inline set:html={scriptBotao} />
+    <script is:inline set:html={scriptFim} />
   </body>
 </html>

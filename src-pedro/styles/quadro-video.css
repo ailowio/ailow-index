@@ -1,78 +1,64 @@
 /*
- * Quadro de vídeo da home (A02/A07/A09, exceção D-R04, ver QuadroVideo.astro): 16:9 de verdade, largura total da
- * coluna (até 48 rem). Sem vídeo, a foto é o pôster (cobre o quadro, foco no rosto), com um selo de play decorativo e
- * o rótulo sobre o quadro. `aspect-ratio` no CSS: o quadro reserva a altura antes da foto chegar (sem CLS).
+ * Vídeo principal da home (rodada 3, Q06/C01; ver QuadroVideo.astro): quadro 16:9 de verdade, na largura da coluna
+ * (até 48 rem), com a tarja de título e duração sobre o pôster (como a tarja de TV do site: chapéu amarelo, texto
+ * `sobre-acento`, contraste fixo em qualquer pôster). `aspect-ratio` + `width`/`height` no <video>: o quadro reserva
+ * a altura antes do pôster chegar (sem CLS).
  */
 
-.quadro-video {
+.apresentacao {
   position: relative;
   margin: 0;
   inline-size: 100%;
   max-inline-size: 48rem;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--superficie);
+  min-inline-size: 0;
+  background: var(--grafite);
   border: var(--traco-fino) solid var(--borda);
   border-block-end: var(--traco-borda) solid var(--acento);
 }
 
-.quadro-video img {
-  position: absolute;
-  inset: 0;
+/* O 16:9 é do próprio <video> (medido no E2E com folga de 1 px). */
+.apresentacao video {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  /* O rosto fica no terço de cima da foto quadrada: o corte 16:9 mantém essa faixa. */
-  object-position: 50% 22%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
 }
 
-/* Selo de play: só decorativo (não há vídeo ainda), por isso aria-hidden e sem evento. */
-.quadro-play {
+/* Tarja no canto de cima: não cobre os controles (embaixo) e não recebe toque (o toque vai para o vídeo). */
+.apresentacao-legenda {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  display: grid;
-  place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  transform: translate(-50%, -50%);
-  background: rgb(17 18 20 / 0.72);
-  border: var(--traco-borda) solid var(--acento);
-  color: var(--acento);
-  pointer-events: none;
-}
-
-.quadro-play svg {
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
-  fill: currentColor;
-}
-
-/* Rótulo como a tarja de TV do site: chapéu amarelo com texto `sobre-acento` (contraste fixo, qualquer foto). */
-.quadro-video figcaption {
-  position: absolute;
-  inset-block-end: 0;
+  inset-block-start: 0;
   inset-inline-start: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--espaco-1);
   max-inline-size: 100%;
-  padding: var(--espaco-1) var(--espaco-2);
+  padding: 0.25rem var(--espaco-1);
   background: var(--acento);
   color: var(--sobre-acento);
   font-family: var(--fonte-titulo);
   font-weight: 700;
-  font-size: clamp(0.9375rem, 4.4vw, var(--texto-subtitulo));
-  letter-spacing: 0.06em;
+  font-size: var(--texto-base);
   line-height: 1.1;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  pointer-events: none;
   /* Nunca parte a palavra ao meio (o body usa overflow-wrap: anywhere). */
   overflow-wrap: normal;
-  hyphens: none;
 }
 
-/* Quando o vídeo chegar: o player ocupa o quadro inteiro. */
-.quadro-video video {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  background: #000;
+.apresentacao-duracao {
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Depois do play a tarja sai da frente do vídeo. */
+.apresentacao.tocando .apresentacao-legenda {
+  display: none;
 }
