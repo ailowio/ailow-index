@@ -1,6 +1,6 @@
 ---
 nome: "Pedro Fernandes"
-headline: "Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo"
+headline: "Builder de produto: levo software e IA da ideia à produção na indústria e no comércio"
 localizacao: "Fortaleza-CE"
 linkedin: "https://www.linkedin.com/in/pedro-fernand/"
 email: "pedrovictorfer@gmail.com"
@@ -9,7 +9,7 @@ site: "https://pedro.ailow.com.br"
 
 ## Resumo
 
-Fundador da Ailow (out/2025–atual) e sócio-gestor da Copel, empresa da família, desde 2015. Levo produto de software e IA da ideia à produção, na indústria e no varejo: Ailow Cloud, SaaS multiempresa para lojistas, com v1.0.0 em produção em 13/11/2026; Ailow Pulse, que conta a produção das máquinas, com p95 dos cartões de 400 a 480 ms reduzido para 155 a 222 ms; e o SGI, ERP próprio da fábrica, com NF-e própria. Em cada projeto conto o problema, o que fiz e o que quebrou pelo caminho. Procuro funções de Forward Deployed Engineer e AI Solutions, Industrial IoT, automação e IA aplicada e produto de ERP. Inglês intermediário-avançado.
+Fundador da Ailow (out/2025–atual) e sócio-gestor da Copel, empresa da família, desde 2015. Levo produto de software e IA da ideia à produção na indústria e no comércio: Ailow Cloud, SaaS multiempresa para lojistas, com v1.0.0 em produção em 13/11/2026; Ailow Pulse, que conta a produção das máquinas, com p95 dos cartões de 400 a 480 ms reduzido para 155 a 222 ms; e o SGI, ERP próprio da fábrica, com NF-e própria. Em cada projeto conto o problema, o que fiz e o que quebrou pelo caminho. Procuro funções de Forward Deployed Engineer e AI Solutions, Industrial IoT, automação e IA aplicada e produto de ERP. Inglês intermediário-avançado.
 
 ## Competências
 

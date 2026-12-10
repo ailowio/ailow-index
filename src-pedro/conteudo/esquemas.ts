@@ -96,6 +96,8 @@ export type Evidencia = z.infer<typeof esquemaEvidencia>;
 export const esquemaHome = z.strictObject({
   headline: z.string().min(1),
   subheadline: z.string().min(1),
+  /** Rodada 3 (Q08): linha de formação logo abaixo do "Fundador da Ailow"; só fatos do CV (travado no teste). */
+  formacao: z.array(z.string().min(1)).min(1).max(4),
   revisao_pedro: revisao,
   provas: z
     .array(

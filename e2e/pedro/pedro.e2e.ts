@@ -148,7 +148,8 @@ test("sem rolagem horizontal em nenhuma rota (390 e 1440; tabelas do plano viram
 test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da dobra em 390 x 844 (L-0015)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo");
+  // Rodada 3 (Q07, D-R3-S3-02): "varejo" virou "comércio", a pedido do Pedro.
+  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção na indústria e no comércio");
   expect(((await page.locator("h1").textContent()) ?? "").toLowerCase()).not.toContain("chão de fábrica");
   const provas = page.locator("#titulo-provas ~ ul > li a[href^='/cases/']");
   await expect(provas).toHaveCount(3);

@@ -92,20 +92,24 @@ test("rodapé: v + versão do package.json em toda página PT e EN, com o link d
   }
 });
 
-test("home: quadro de vídeo 16:9 como primeiro bloco, acima do h1, sem player nem terceiros", async ({ page }) => {
-  for (const [rota, rotulo] of [["/", "Apresentação em vídeo"], ["/en/", "Video introduction"]] as const) {
+// Rodada 3 (Q06, D-R3-S3-02): o placeholder da exceção D-R04 (foto, rótulo, sem player) virou o vídeo A03. A regra
+// continua (16:9, primeiro bloco, acima do h1); "sem player" passou a "um <video preload=none>" (o resto do vídeo é
+// medido em r3-casca-pwa.e2e.ts).
+test("home: vídeo 16:9 como primeiro bloco, acima do h1, com player local sem pré-carga", async ({ page }) => {
+  for (const [rota, rotulo] of [["/", "Apresentação"], ["/en/", "Introduction"]] as const) {
     await page.goto(rota);
-    const quadro = page.locator(".quadro-video");
+    const quadro = page.locator(".quadro-video video");
     await expect(quadro, rota).toHaveCount(1);
-    await expect(quadro, rota).toContainText(rotulo);
+    await expect(page.locator(".apresentacao-legenda"), rota).toContainText(rotulo);
     const q = await quadro.boundingBox();
     const h1 = await page.locator("h1").boundingBox();
     expect(q, rota).not.toBeNull();
     expect(Math.abs((q?.width ?? 0) / (q?.height ?? 1) - 16 / 9), rota).toBeLessThan(0.02);
     expect((q?.y ?? 0) + (q?.height ?? 0), rota).toBeLessThanOrEqual(h1?.y ?? 0);
-    await expect(page.locator("video"), rota).toHaveCount(0);
+    await expect(page.locator("video"), rota).toHaveCount(1);
+    await expect(page.locator("video"), rota).toHaveAttribute("preload", "none");
     // primeiro bloco do conteúdo
-    expect(await page.locator("main > *").first().evaluate((e) => e.classList.contains("quadro-video")), rota).toBe(true);
+    expect(await page.locator("main > *").first().evaluate((e) => e.classList.contains("apresentacao")), rota).toBe(true);
   }
 });
 
