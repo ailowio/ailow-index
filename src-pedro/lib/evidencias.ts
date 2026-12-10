@@ -1,3 +1,4 @@
+import type { Idioma } from "../config/site";
 import type { Evidencia } from "../conteudo/esquemas";
 
 /** Funções puras sobre evidências (a única fonte de fatos e números do conteúdo, W2/W3). */
@@ -11,21 +12,28 @@ export interface LinkProva {
   href?: string;
 }
 
-/** Âncora de uma entrada do diário do subdomínio (a mesma de `pages/diario.astro`). */
-export const ancoraDiario = (numero: number): string => `/diario#pr-${String(numero).padStart(3, "0")}`;
+/** Prefixo das rotas do idioma (o EN mora em /en, D-P09). */
+const prefixo = (idioma: Idioma) => (idioma === "en" ? "/en" : "");
 
 /**
- * Para onde a prova de uma evidência aponta. `feed:#NNN` só vira link se a entrada aparece no `/diario` do
- * subdomínio (`visiveis`); `dado:` aponta para a página que mostra o dado; `spec:` não tem página (fato informado).
+ * Âncora de uma entrada do diário do subdomínio (a mesma de `pages/diario.astro` e `pages/en/diario.astro`).
+ * Rodada 3, S5: a página EN aponta para o diário EN (antes ia para o PT).
  */
-export function provaDe(prova: string, visiveis: ReadonlySet<number>): LinkProva {
+export const ancoraDiario = (numero: number, idioma: Idioma = "pt"): string =>
+  `${prefixo(idioma)}/diario#pr-${String(numero).padStart(3, "0")}`;
+
+/**
+ * Para onde a prova de uma evidência aponta, no idioma da página. `feed:#NNN` só vira link se a entrada aparece no
+ * `/diario` do subdomínio (`visiveis`); `dado:` aponta para a página que mostra o dado; `spec:` não tem página.
+ */
+export function provaDe(prova: string, visiveis: ReadonlySet<number>, idioma: Idioma = "pt"): LinkProva {
   const feed = /^feed:#(\d+)$/.exec(prova);
   if (feed) {
     const numero = Number(feed[1]);
-    return visiveis.has(numero) ? { tipo: "feed", numero, href: ancoraDiario(numero) } : { tipo: "feed", numero };
+    return visiveis.has(numero) ? { tipo: "feed", numero, href: ancoraDiario(numero, idioma) } : { tipo: "feed", numero };
   }
   if (prova.startsWith("https://")) return { tipo: "publica", href: prova };
-  if (prova.startsWith("dado:src/data/trajetoria")) return { tipo: "dado", href: "/trajetoria" };
+  if (prova.startsWith("dado:src/data/trajetoria")) return { tipo: "dado", href: `${prefixo(idioma)}/trajetoria` };
   if (prova.startsWith("dado:")) return { tipo: "dado" };
   return { tipo: "spec" };
 }

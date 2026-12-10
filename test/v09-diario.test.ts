@@ -121,7 +121,8 @@ describe("a contagem do feed não muda (comparada com a main)", () => {
     // 2026-12-09: +1 (#107, fontes do case de gestão narrativo), fixture atualizado no mesmo PR.
     // 2026-12-10 (rodada 3, S2b): +8 (#108 a #115: implantação do Cloud, leitor de QR, Outline, JAC, inventários do SGI e do Pulse, interface do Pulse, front do Cloud), fixture atualizado no mesmo PR.
     // 2026-12-10 (rodada 3, S8): o #110 (Outline, nunca publicado) foi fundido no #24 e saiu; +3 (#116 a #118): 108 - 1 + 3 = 110.
-    expect(publicadas).toHaveLength(110);
+    // 2026-12-10 (rodada 3, S5, D-R3-S5-04): +9 (#119 a #127, entregas do próprio site na rodada 3), fixture atualizado no mesmo PR.
+    expect(publicadas).toHaveLength(119);
   });
 });
 
