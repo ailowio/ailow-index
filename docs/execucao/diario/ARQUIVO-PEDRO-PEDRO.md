@@ -1,0 +1,7 @@
+### PEDRO — pedro.ailow.com.br + Fase 0 do index — 2026-12-07/08 — Claude Opus 5.5 (executora) + subagentes Sonnet
+Leu: SPEC `docs/pedro/SPEC.md` (local), plano e recon da sessão planejadora (`docs/pedro/PLANO.md`, `00-recon.md`), 20 vídeos de carreira pela bancada (`docs/pedro/fontes/`), digests mascarados das sessões desde o deploy de 24/11 (só em `.private/`).
+Feito: subdomínio `pedro.ailow.com.br` como 2º build Astro na mesma imagem (ADR 010; nginx por Host, router Traefik só por acréscimo), não indexável (meta, `X-Robots-Tag`, robots, flag `PEDRO_PUBLIC_LAUNCH=false`); home, 5 cases, 4 páginas por família de vaga, stack, CV (HTML + PDF PT/EN e por família), trajetória, mídia, diário (visão pedro), EN com selo de revisão; `visibilidade`/`canonical` no feed; 21 entradas novas (085–106, 18 confirmadas). Versão 1.18.0.
+Decisões: `docs/pedro/DECISOES.md` (D-P01..13 da planejadora; D-E01..07 da executora); perguntas e pendências em `docs/pedro/PERGUNTAS.md` e `PENDENCIAS.md`.
+Testes antigos alterados (registro D-E02/D-E06): fixture V09 + totais (`v09-diario.test.ts`, `v11-correcoes-feed.test.ts`), E2E do feed do apex com a regra de visibilidade (`pedro-feed.e2e.ts`, `v09-diario.e2e.ts`).
+Números: Vitest 805 → 1016; E2E da suíte completa 1512 passed (antes das páginas finais) e projetos pedro 408 passed no fim; Lighthouse pedro 1/1/1 (desempenho, acessibilidade, boas práticas) nas 4 rotas.
+Pendências: Approve do deploy (Pedro), PR `feat/ailow-separacao` sem merge, PD01–PD03.

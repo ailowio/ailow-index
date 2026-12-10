@@ -7,14 +7,6 @@ Entradas antigas: `diario/ARQUIVO-*.md` (ler só sob demanda).
 Feito: · Números (antes -> depois): · Decisões: · Pendências para a próxima: · Verificação:
 -->
 
-### PEDRO — pedro.ailow.com.br + Fase 0 do index — 2026-12-07/08 — Claude Opus 5.5 (executora) + subagentes Sonnet
-Leu: SPEC `docs/pedro/SPEC.md` (local), plano e recon da sessão planejadora (`docs/pedro/PLANO.md`, `00-recon.md`), 20 vídeos de carreira pela bancada (`docs/pedro/fontes/`), digests mascarados das sessões desde o deploy de 24/11 (só em `.private/`).
-Feito: subdomínio `pedro.ailow.com.br` como 2º build Astro na mesma imagem (ADR 010; nginx por Host, router Traefik só por acréscimo), não indexável (meta, `X-Robots-Tag`, robots, flag `PEDRO_PUBLIC_LAUNCH=false`); home, 5 cases, 4 páginas por família de vaga, stack, CV (HTML + PDF PT/EN e por família), trajetória, mídia, diário (visão pedro), EN com selo de revisão; `visibilidade`/`canonical` no feed; 21 entradas novas (085–106, 18 confirmadas). Versão 1.18.0.
-Decisões: `docs/pedro/DECISOES.md` (D-P01..13 da planejadora; D-E01..07 da executora); perguntas e pendências em `docs/pedro/PERGUNTAS.md` e `PENDENCIAS.md`.
-Testes antigos alterados (registro D-E02/D-E06): fixture V09 + totais (`v09-diario.test.ts`, `v11-correcoes-feed.test.ts`), E2E do feed do apex com a regra de visibilidade (`pedro-feed.e2e.ts`, `v09-diario.e2e.ts`).
-Números: Vitest 805 → 1016; E2E da suíte completa 1512 passed (antes das páginas finais) e projetos pedro 408 passed no fim; Lighthouse pedro 1/1/1 (desempenho, acessibilidade, boas práticas) nas 4 rotas.
-Pendências: Approve do deploy (Pedro), PR `feat/ailow-separacao` sem merge, PD01–PD03.
-
 ### Case de gestão narrativo + linha do tempo — 2026-12-09 — Claude Sonnet 5.5
 Leu: CLAUDE.md, PROTOCOLO, `.private/cases/gestao-aquisicao-relayout/` (prompt, inventário, transcrição), esquemas, testes de conteúdo, paridade e build do pedro.
 Feito (branch `docs/case-gestao-narrativo`, worktree `D:/apps/_wt-case-gestao`, sem commit): case de gestão em `formato: narrativo` (9 capítulos PT/EN) com linha do tempo de 10 marcos, ícones SVG de traço e animação CSS por rolagem (sem JS); feed #107 (só pedro, prova privada); 3 evidências novas e 2 reforçadas; marco da trajetória com a prova nova; PDFs do CV regenerados.
@@ -31,3 +23,11 @@ Testes antigos alterados (decisão do Pedro, áudio de 09/12): `conteudo.test.ts
 Canários (L-0006): seletor `.lab-painel` sem escopo (perdia para `.conteudo section`) deixou as 5 abas abertas e o E2E do laboratório reprovou; poucas etapas, capítulo/fluxo inexistente, fluxo repetido, documento ausente, categoria desconhecida e período sem início reprovam.
 Números: Vitest 1152 → 1157; `npm run verify` exit 0; peso `/cases/agentes-ia-operacao` JS 1,60/2 KiB, total 45,9/60 KiB. E2E: projetos pedro 570 + 6 passed depois das correções; suíte completa morta pelo sistema por falta de memória com 951 passed e 0 falhas (o CI roda a completa).
 Pendências do Pedro: data do PCP no Asana (relato 2025 × fluxos de 08/01/2026), aviso de Pix sem data/entrada no feed, caminhos da seção "próximos aprimoramentos" (não vieram).
+
+### PEDRO R3 — rodada 3 do pedro.ailow.com.br + v1.22.0 — 2026-12-10 — Claude Opus 5.5 (orquestrador) + subagentes Opus/Sonnet
+Leu: áudio "Aprimoramentos Pedro ailow" (transcrito, 42 itens em `docs/pedro/rodada-3/PLANO.md`), vídeo A03 v5 e legendas, lista de 14 peças da bancada, relatos das sessões.
+Feito (branch `feat/pedro-rodada-3`, PR #58; 9 sessões em worktrees próprias, integradas por merge local): S1 mídia longa no próprio site (ADR 011: release `midia-longa-2026-12-10` + `ADD --checksum`, Range 206 no smoke); S3 PWA, monograma PF, idioma junto do tema, A03 na home; S2a CV (3 cargos, 6 números com prova, capacitações, foto nova, PDFs); S2b casos técnicos até 10/12; S8 stack 20 → 38 itens e feed #116–#118 (#110 fundido no #24); S7 mídia com 20 vídeos e fotos do Sindigráfica; S4 fluxos do n8n ajustados à tela e seletor colado; S6 trajetória animada; S5 diário com resumo, sumário por tema/mês e filtros (#119–#127, sem renumerar, ADR 002 revisto); S9 QA, #128, menu 360 px, selo de IA P1–P3, consistência, Lighthouse CI com 6 rotas. Versão 1.22.0.
+Decisões: `docs/pedro/DECISOES.md` (D-R3-01..08 e D-R3-S1..S9).
+Números: Vitest 1211 → 1344; E2E completo 2039 passed, 0 falha; Lighthouse celular 1/1/1 em 6 rotas; feed publicado no pedro 108 → 120.
+Lições: L-0063 (ADD --chmod sem bit x → 403), L-0064 (contagens mudadas sem E2E), L-0002 recorrência 10.
+Pendências do Pedro: Approve do deploy; autorização da imagem da UFC; nome do dono da loja nas legendas; endereço comercial e internação do pai na legenda da UFC; quadro do ERP no P3; JAC 0.37.1 em produção; endereço do Outline; `selo_ia` nos `site.json` P1–P3 da bancada; "MBA 2023" na trajetória do apex; trechos ambíguos de legenda.
