@@ -105,3 +105,54 @@ Contagem: 39 (Q) + 3 (C) = **42 itens**, todos com sessão ou justificativa.
 | S6 · Trajetória | animações | Opus | S2b |
 | S9 · QA e olhar de contratante | varredura final, E2E, Lighthouse, peso, paridade EN | Sonnet | todas |
 | Fechamento | CHANGELOG/versão 1.22.0, PR, CI, merge, release da mídia, Deploy até o Approve | Opus (orquestrador) | S9 |
+
+## Status final do backlog (S9, 2026-12-10)
+
+Legenda: **feito** = no código desta branch, com o commit; **decisão** = atendido por uma decisão registrada (nada a construir); **pendência do Pedro** = só ele pode fazer ou confirmar. Um item feito pode ter uma ressalva do Pedro (coluna própria). Todo o site só vai ao ar com o Approve do deploy (Q36).
+
+| ID | Status | Onde (commit · arquivo · decisão) | Ressalva / pendência do Pedro |
+|---|---|---|---|
+| Q01 | feito | `46f6e4f` · `public-pedro/manifest.webmanifest`, `sw.js` · D-R3-S3 | — |
+| Q02 | feito | `46f6e4f` · `Base.astro` (Voltar no standalone) · D-R3-S3-03 | — |
+| Q03 | feito | `46f6e4f` · fundo inline e `theme-color` | — |
+| Q04 | feito | `46f6e4f` · `Monograma.astro`, `scripts/icones-pedro.mjs` | — |
+| Q05 | feito | `46f6e4f` · `.idioma` e `.botao-tema` na mesma regra | — |
+| Q06 | feito | `44175ed` (mídia longa, ADR 011) + `46f6e4f` (player) · `QuadroVideo.astro` | — |
+| Q07 | feito | `46f6e4f` (home e CV) + `b6585c9` (case do Cloud sem "varejo") · D-R3-S9-05 | — |
+| Q08 | feito | `46f6e4f` · `home.*.md` `formacao` | — |
+| Q09 | feito | `58405d2` + PDFs regerados em `abdecc9` e `b6585c9` · `public-pedro/cv/` | — |
+| Q10 | feito | `58405d2` · `content/pedro/cv.*.md`, `Cv.astro` | — |
+| Q11 | feito | `58405d2` · contexto do cargo de Fundador | — |
+| Q12 | feito | `58405d2` · `public-pedro/pedro-foto/pedro-cv-480.webp`; home sem troca (D-R3-S9-03) | autorizar o uso da imagem da UFC (a foto é um quadro do programa) |
+| Q13 | decisão | nada a mudar (LinkedIn e e-mail) | — |
+| Q14 | feito | todas as sessões + varredura da S9 (`b6585c9`, `dafbfda`) · D-R3-S9-05 | — |
+| Q15 | feito | `ca36abd` (ajuste à tela) + `52953bb` (teto 1:1) · D-R3-S4-01, D-R3-S9-06 | — |
+| Q16 | feito | `ca36abd` · `CaseFluxo.astro`, `case-fluxo.css` · D-R3-S4-02 | — |
+| Q17 | feito | `613e016`, `78af2ea`, `62ad037`, `195b447` · #108 a #128 | — |
+| Q18 | feito | `62ad037` · `src-pedro/lib/diario.ts`, `Diario.astro` | — |
+| Q19 | feito | `613e016` (cases de 10/12) + `b6585c9` (problema do Cloud) | — |
+| Q20 | feito | `58405d2` · `content/pedro/cv/capacitacoes.json` | — |
+| Q21 | feito | `613e016` + `78af2ea` · `stack.*.json` (38 itens) · D-R3-S8-01 | — |
+| Q22 | feito | `613e016` + `78af2ea` · Outline (#24), JAC (#111, #116); Tiozão fora (D-R3-S8-04) | endereço publicado do Outline; confirmar se a produção da JAC é a 0.37.1 |
+| Q23 | feito | `78af2ea` + `62ad037` · #116 a #118, #125 | — |
+| Q24 | feito | `62ad037` · D-R3-S5-02, D-R3-S5-06 | — |
+| Q25 | feito | `62ad037` + `195b447` · cobertura conferida na S9 (D-R3-S9-08) | — |
+| Q26 | feito | `ce7f50e` + `21fcafb` · `trajetoria.css` · D-R3-S6 | — |
+| Q27 | feito | `613e016` (marco de 09/12 e #108) | — |
+| Q28 | feito | `62ad037` + `195b447` (#128) | — |
+| Q29 | decisão | não renumerar · D-R3-S5-01 | — |
+| Q30 | feito | `44175ed` + `008a751` · 20 vídeos; FDS Ubajara e Tiozão fora | — |
+| Q31 | feito | `44175ed` + `008a751` · entrevistas completas com legenda | autorizar a imagem da UFC; a entrevista da UFC cita em fala endereço comercial e a internação do pai (público na origem): confirmar que pode ficar |
+| Q32 | feito | `008a751` · `public-pedro/fotos/sindigrafica/` | — |
+| Q33 | feito | `008a751` · sumário de 7 categorias | — |
+| Q34 | feito | `46f6e4f` · marca do cabeçalho leva à home (E2E) | — |
+| Q35 | feito | `46f6e4f` · home revisada; "Por onde começar" intocado (conferido na S9) | — |
+| Q36 | pendência do Pedro | fechamento do orquestrador até o job `implantar em producao` em `waiting` | **Approve do deploy** |
+| Q37 | decisão | modelos por sessão (Opus na UI, Sonnet no resto) | — |
+| Q38 | feito | `008a751` · D-R3-05 (master Moodle fora) | — |
+| Q39 | feito | S9 (`dafbfda`, `52953bb`, `44fc14a`, `b6585c9`) · `sessoes/S9.md` | — |
+| C01 | feito | `44175ed` + `46f6e4f` | — |
+| C02 | feito | `44175ed` + `008a751` · pitch (D-R3-02) e teaser P3 (D-R3-03) | primeiro nome do dono da loja nas legendas do pitch e do master; quadro do ERP desfocado no P3 (t ≈ 27–36 s) |
+| C03 | feito | lista do que só o Pedro faz: `sessoes/S9.md` | — |
+
+**Resumo:** 42 itens = **38 feitos** (4 com ressalva do Pedro: Q12, Q22, Q31, C02) + **3 decisões** (Q13, Q29, Q37) + **1 pendência do Pedro** (Q36, o Approve). Nenhum item sem status.

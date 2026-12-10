@@ -428,3 +428,59 @@ Relato completo: `docs/pedro/rodada-3/sessoes/S5.md`. Testes: `test/pedro/r3-dia
 - Filtros: tema por botões com `aria-pressed` (um só ativo), período por `<select>` (ano inteiro ou mês), `role="status"`/`aria-live="polite"` com "Mostrando N de T entradas". Sem JS o bloco nasce `hidden` e tudo fica visível. Âncora para uma entrada escondida pelo filtro (sumário, índice, link de outra página) limpa os filtros e rola até ela.
 - EN: rótulos em inglês; o texto das entradas e das provas continua em português com `lang="pt-BR"` (D-R41), e os rótulos em inglês dentro dele levam `lang="en"`.
 - **Peso:** `/diario` 30,10 → 43,54 KiB e `/en/diario` 30,21 → 43,81 (orçamento de 60 intocado); JS 0,76 → 1,23 de 2 KiB.
+
+## Rodada 3, sessão S9: QA final e revisão de contratante (2026-12-10)
+
+Relato completo: `docs/pedro/rodada-3/sessoes/S9.md`. Critério de cada decisão (o Pedro estava ausente): "vende o Pedro com fato com prova". Testes: `test/pedro/r3-s9.test.ts`, `e2e/pedro/r3-s9-menu.e2e.ts`, `e2e/r3-s9-explorador-escala.e2e.ts`.
+
+### D-R3-S9-01 — Entrada #128 e entradas da rodada como `merged`
+
+- A #128 registra as animações da trajetória (S6), no padrão das #119 a #127: frente `site`, `[pedro]`, `canonical: pedro`, `2026-12`, prova pública no PR #58, sem "no ar" nem "implantado". Os números citados (27 máquinas, 48 commits, 90% e 99% da escala, Lighthouse 1,00) vêm do S6.md e dos marcos.
+- As #119 a #128 passam a `estado: merged` antes do merge (pedido do orquestrador: o PR #58 é mergeado no fechamento; a página não mostra o estado).
+- **Testes antigos alterados (regra equivalente):** `test/v09-diario.test.ts` (120) e o fixture V09 (+128), como o próprio fixture prescreve; `test/pedro/r3-diario.test.ts` ("sem lacuna depois do #118" passa a esperar `[...NOVAS, 128]`: a lista continua inteira e sem lacuna). As regras da #128 estão no `r3-s9.test.ts`.
+
+### D-R3-S9-02 — Menu do topo sem palavra quebrada (L-0015)
+
+- Causa: `grid-template-columns: repeat(6, minmax(0, 1fr))` dava 54 px por coluna em 360 px; "TRAJETÓRIA" mede 55. Correção: `minmax(max-content, 1fr)` e `white-space: nowrap` no rótulo da faixa. Os 6 rótulos somam ~290 px em 320 px, sem rolagem interna.
+- Alternativas descartadas: diminuir a fonte (o rótulo de 12 px já é o menor legível do sistema) e abreviar "Trajetória" (rótulo de interface igual ao título da página).
+
+### D-R3-S9-03 — Foto da home: não trocar
+
+- Pelo screenshot (360 e 1440, 2 temas): a home não tem retrato nem avatar desde a S3. O único rosto na 1ª dobra é o pôster da A03 (quadro do próprio vídeo, que fica). O quadro da TV Verdes Mares (`pedro-480.webp`) não aparece em nenhuma página do pedro.ailow (só no cartão do apex e no OG do apex). Nada a trocar; o arquivo `public-pedro/pedro-foto/pedro-480.webp` ficou sem uso no subdomínio e foi mantido (remover não muda o que o visitante vê).
+
+### D-R3-S9-04 — Selo de IA pela evidência da bancada
+
+- **P1, P2 e P3: selo ligado.** O `site.json` dos pacotes diz `false`, mas o pacote de publicação da série (`serie-entrevistas/final/publicar/PUBLICAR.md`: "VO ElevenLabs em todos; clone HeyGen no P1 e P3") e o `ROTEIRO-MASTER.md` (VO0 a VO6 gerados no ElevenLabs, clipes H1/H2 no HeyGen) confirmam voz gerada nos 3. Na página vale o fato, não o campo.
+- **Teasers P1 a P3: sem selo.** A transcrição de cada teaser (`scratch/teaser/P?_qa_whisper.txt`) só tem fala real da entrevista, da professora e da repórter; nenhum texto de VO, e o clone só aparece sobre os VOs.
+- **A03: sem selo.** `site-apresentacao-a03/HANDOFF.md` §1: "Sem clone, sem voz sintética, sem HeyGen e sem ElevenLabs"; a narração são áudios do próprio Pedro; a dublagem EN (ElevenLabs) ficou bloqueada no pagamento e não foi usada (o site tem só a legenda EN).
+- **Testes antigos alterados (regra equivalente):** `test/pedro/r3-midia.test.ts` (longas com selo = Projeto Final + P1 a P3) e `e2e/pedro/r3-midia.e2e.ts` (13 selos, P1 a P3 com selo, A03 e teaser sem). Os curtos continuam presos ao `site.json` do pacote.
+- **Para o Pedro:** corrigir o `selo_ia` dos 3 `site.json` na bancada, para a próxima importação não divergir.
+
+### D-R3-S9-05 — Consistência
+
+- **"TV Cidade Record"** em todo lugar (nome da peça, do selo no vídeo e do registro na mídia; a bancada confirma "TV Cidade, emissora da Record em Fortaleza"): CV PT/EN, certificados, evidência `midia-tv-record` (o id não muda), feed #14 (o número não muda; só o texto) e, para o feed compartilhado não divergir, `/na-tv` e `/educacao` do ailow.com.br.
+- **Case do Cloud:** o Problema abre pela loja: "cada venda passava por três ferramentas: o talão, a maquininha e o sistema no computador", fato da peça aprovada pelo Pedro em 17/11/2026 ("Ailow Cloud: do talão a 5 toques", legenda na `/midia`). "varejo de moda íntima" vira "comércio de moda íntima" / "intimate apparel shop" (pedido do Pedro: nunca "varejo").
+- **MBA:** a evidência `formacao-fgv-mba` mostrava em público "a trajetória do site e a SPEC citam 2023 (divergência a resolver pelo Pedro)". A trajetória do pedro.ailow já diz abr/2025; a métrica passa a "concluído: fev/2024 a abr/2025, conforme o LinkedIn". **Não mexi** no marco "MBA, 2023" da `/trajetoria` do ailow.com.br: ele vem do áudio de 19/11/2026 (marca 04:03) e pode ser o ano da decisão (a série cita o telefonema de dez/2023); fica para o Pedro.
+- **Inglês:** Copel sempre "printing and textile manufacturer" (o case do SGI dizia "graphic"); "decided on the acquisition"; "has been running at a pilot store since".
+- Números conferidos entre home, CV, stack, cases, trajetória e diário: SGI (2.630.1, 99 funções, 600+ migrações, 12 módulos v2), Agente SGI (107 perguntas, 80,4% → 98,1%, 46% → 100%), Pulse (27 máquinas em 01/12/2026, p95 400–480 → 155–222 ms), Cloud (v1.0.0 em 13/11/2026, v1.9.0 a v1.13.0 em nove dias, 09/12/2026), fundação da Ailow (29/10/2025), MBA (abr/2025), 10 certificados. Nenhuma divergência além das corrigidas.
+
+### D-R3-S9-06 — Explorador: teto de escala 1:1
+
+- Medido: o Transcritor (888 px nativos) ficava 1,40x em 1280 px e 1,58x em 1440 no apex, com rótulos maiores que o texto da página; no case do pedro, ~1,02x. Com o teto, ele fica em 1:1 e centrado; os fluxos grandes não mudam (continuam encolhendo para caber).
+- Como: o svg ajustado precisa ficar sem `style` (é o seletor do estado ajustado), então a largura nativa vai numa variável (`--canvas-largura`) no `style` do quadro (`.tela`) e o CSS usa `max-inline-size: var(--canvas-largura)`. A CSP dos 2 sites já aceita `style` inline (`style-src 'unsafe-inline'`). Alternativa descartada: `attr(width px)` no CSS (suporte só no Chromium recente).
+
+### D-R3-S9-07 — Lighthouse CI
+
+- `lighthouserc.pedro.cjs` passa de 4 para 6 rotas (+ `/trajetoria/`, com script inline das animações, e `/diario/`, a maior página de texto e com filtros). Custo: 6 execuções a mais no job `lighthouse` (~1,5 min).
+
+### D-R3-S9-08 — Correções da S9 não ganham entrada no diário
+
+- O diário registra entregas; as correções desta sessão (menu, teto de escala, selo, nomes) são acabamento das entregas já registradas (#120, #126, #123, #124) e ficam no CHANGELOG da 1.22.0.
+
+### D-R3-S9-09 — Teste instável do laboratório do n8n
+
+- `e2e/pedro/case-fluxo.e2e.ts` lia as abas visíveis uma vez logo depois do clique, mas a troca acontece no `hashchange`: reprovou 2 vezes em 6 rodadas **sem** a mudança da S9 (medido revertendo o CSS), então é anterior a ela. O teste passa a usar `expect.poll` com a mesma expectativa. `r3-fluxo-ajustado.e2e.ts` ("entrar pelo endereço", 360 px) também reprovou 1 vez em ~10 rodadas isoladas; não alterado, relatado no S9.md.
+
+### D-R3-S9-10 — Versão 1.22.0
+
+- A última publicada é a 1.21.1 (`origin/main`, PR #57); a rodada 3 é minor (funcionalidade nova, nada quebra): **1.22.0**, com a seção do CHANGELOG por item visível e o `version` do `package.json` e do lock (o padrão das versões anteriores). Sem tag (o workflow Publicar faz no fechamento).
