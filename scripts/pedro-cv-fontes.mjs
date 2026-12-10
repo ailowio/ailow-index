@@ -19,7 +19,8 @@ function casesDaFamilia(raiz, familia) {
 
 /** Lista dos PDFs: arquivo (relativo à raiz do repo), rota do build e arquivos-fonte (relativos à raiz). */
 export function listarPdfs(raiz) {
-  const comuns = [VARIANTES, "content/pedro/evidence.json"];
+  // Rodada 3 (S2a): os certificados (com o `uso`), os cursos e os números do topo também entram no PDF.
+  const comuns = [VARIANTES, "content/pedro/evidence.json", "content/pedro/certificados.json", "content/pedro/cv/capacitacoes.json", "content/pedro/cv/destaques.json"];
   return [
     { id: "pt", arquivo: "public-pedro/cv/pedro-fernandes-cv-pt.pdf", rota: "/cv/", fontes: ["content/pedro/cv.pt.md", ...comuns] },
     { id: "en", arquivo: "public-pedro/cv/pedro-fernandes-cv-en.pdf", rota: "/en/cv/", fontes: ["content/pedro/cv.en.md", ...comuns] },

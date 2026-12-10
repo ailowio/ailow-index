@@ -3,7 +3,7 @@ familia: "produto"
 titulo: "Product Manager de ERP e back-office"
 por_que_eu:
   - "Domínio de ERP por dentro: NF-e própria (mais de 20 Edge Functions, agosto de 2026), financeiro v2, conciliação do extrato C6 e estoque com ledger de porta única (10 funções do banco conferidas)."
-  - "Discovery e evolução por rodadas com cliente real: 26 a 29/10/2026 na loja piloto do Cloud (cerca de 111 minutos de conversa) e 48 itens entregues em v1.11.0 a v1.13.0 a partir de pedidos de áudio."
+  - "Discovery e evolução por rodadas com cliente real: 26 a 29/10/2026 na loja piloto do Cloud (cerca de 111 minutos de conversa) e 48 itens entregues em v1.11.0 a v1.13.0 a partir de pedidos de áudio, e a implantação definitiva na loja em 09/12/2026."
   - "Ponte entre a operação e o time de tecnologia: sócio-gestor da fábrica desde 2015 e quem escreve, mede e decide o que entra no sistema, com as decisões registradas em ADR."
 requisitos:
   - requisito: "Domínio de ERP e back-office: financeiro, fiscal, estoque, produção (derivado da família; não confirmado em vaga)"

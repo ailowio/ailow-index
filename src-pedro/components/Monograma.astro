@@ -1,0 +1,20 @@
+---
+import { MONOGRAMA } from "./monograma";
+
+// Q04: monograma "PF" no ladrilho do sistema de ícones (fundo grafite nos 2 temas, traço amarelo, barra de acento
+// embaixo, como os ícones da grade). Decorativo: o nome ao lado é o rótulo do link da marca.
+---
+
+<span class="monograma" aria-hidden="true">
+  <svg
+    viewBox={MONOGRAMA.viewBox}
+    focusable="false"
+    fill="none"
+    stroke="currentColor"
+    stroke-width={MONOGRAMA.traco}
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  >
+    <path d={MONOGRAMA.tracos} />
+  </svg>
+</span>

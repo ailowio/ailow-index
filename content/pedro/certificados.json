@@ -1,15 +1,75 @@
 {
   "prova": "https://www.linkedin.com/in/pedro-fernand/details/certifications/",
   "itens": [
-    { "id": "fullcycle-engenharia-de-software", "nome": { "pt": "Formação FullCycle - Engenharia de Software", "en": "FullCycle Training - Software Engineering" }, "emissor": "Geração Tech", "emissao": "2026-11" },
-    { "id": "iel-mapeamento-processos-automacao", "nome": { "pt": "Mapeamento de Processos e Automação Inteligente", "en": "Process Mapping and Intelligent Automation" }, "emissor": "IEL - Instituto Euvaldo Lodi", "emissao": "2026-09" },
-    { "id": "iel-custos-formacao-precos", "nome": { "pt": "Custos e Formação de Preços", "en": "Costs and Pricing" }, "emissor": "IEL - Instituto Euvaldo Lodi", "emissao": "2026-07" },
-    { "id": "iel-times-comerciais", "nome": { "pt": "Desenvolvimento de Times Comerciais", "en": "Commercial Team Development" }, "emissor": "IEL - Instituto Euvaldo Lodi (IEL/CE)", "emissao": "2026-06" },
+    {
+      "id": "fullcycle-engenharia-de-software",
+      "nome": { "pt": "Formação FullCycle - Engenharia de Software", "en": "FullCycle Training - Software Engineering" },
+      "emissor": "Geração Tech",
+      "emissao": "2026-11",
+      "uso": {
+        "pt": "O Projeto Final foi o Ailow Cloud, entregue em 16/11/2026; o harness de engenharia que uso em todo projeto nasceu do curso.",
+        "en": "The final project was Ailow Cloud, delivered on Nov 16, 2026; the engineering harness I use in every project came from the course."
+      },
+      "prova": "feed:#82"
+    },
+    {
+      "id": "iel-mapeamento-processos-automacao",
+      "nome": { "pt": "Mapeamento de Processos e Automação Inteligente", "en": "Process Mapping and Intelligent Automation" },
+      "emissor": "IEL - Instituto Euvaldo Lodi",
+      "emissao": "2026-09",
+      "uso": {
+        "pt": "O que levei: processo que ninguém desenhou não se automatiza; BPMN e valor agregado antes do modelo de linguagem.",
+        "en": "What I took from it: a process nobody has drawn cannot be automated; BPMN and added value before the language model."
+      },
+      "prova": "feed:#67"
+    },
+    {
+      "id": "iel-custos-formacao-precos",
+      "nome": { "pt": "Custos e Formação de Preços", "en": "Costs and Pricing" },
+      "emissor": "IEL - Instituto Euvaldo Lodi",
+      "emissao": "2026-07",
+      "uso": {
+        "pt": "Tema: estrutura de custo, rateio, margem de contribuição, ponto de equilíbrio e critério de desconto.",
+        "en": "Topic: cost structure, allocation, contribution margin, break-even point and discount criteria."
+      },
+      "prova": "feed:#52"
+    },
+    {
+      "id": "iel-times-comerciais",
+      "nome": { "pt": "Desenvolvimento de Times Comerciais", "en": "Commercial Team Development" },
+      "emissor": "IEL - Instituto Euvaldo Lodi (IEL/CE)",
+      "emissao": "2026-06",
+      "uso": {
+        "pt": "Tema: o time comercial como processo, com rotina definida, e não como esforço individual.",
+        "en": "Topic: the sales team as a process, with a defined routine, not as individual effort."
+      },
+      "prova": "feed:#49"
+    },
     { "id": "sebrae-gestao-financeira-graficas", "nome": { "pt": "Gestão Financeira para Gráficas - Finanças Estratégicas", "en": "Financial Management for Print Shops - Strategic Finance" }, "emissor": "Sebrae", "emissao": "2025-07" },
     { "id": "fiec-gestao-agil-okr", "nome": { "pt": "Gestão Ágil com OKR", "en": "Agile Management with OKR" }, "emissor": "Sistema FIEC", "emissao": "2025-12" },
-    { "id": "sebrae-feira-empreendedor-siara-tech", "nome": { "pt": "Feira do Empreendedor e Siará Tech Summit 2025", "en": "Entrepreneur Fair and Siará Tech Summit 2025" }, "emissor": "Sebrae", "emissao": "2025-10" },
+    {
+      "id": "sebrae-feira-empreendedor-siara-tech",
+      "nome": { "pt": "Feira do Empreendedor e Siará Tech Summit 2025", "en": "Entrepreneur Fair and Siará Tech Summit 2025" },
+      "emissor": "Sebrae",
+      "emissao": "2025-10",
+      "uso": {
+        "pt": "A feira foi o tema da reportagem da TV Cidade Record em que apareço, de 03/10/2025.",
+        "en": "The fair was the subject of the TV Cidade Record report I appear in, from Oct 3, 2025."
+      },
+      "prova": "feed:#14"
+    },
     { "id": "fiec-workshop-nr1-riscos-psicossociais", "nome": { "pt": "Workshop NR-1 - Riscos Psicossociais", "en": "NR-1 Workshop - Psychosocial Risks" }, "emissor": "Sistema FIEC", "emissao": "2025-08" },
-    { "id": "fiec-ia-agilidade-graficas", "nome": { "pt": "A Aplicação da Inteligência Artificial para Agilidade nas Gráficas", "en": "Applying Artificial Intelligence to Agility in Print Shops" }, "emissor": "Sistema FIEC (IEL-CE)", "emissao": "2025-07" },
+    {
+      "id": "fiec-ia-agilidade-graficas",
+      "nome": { "pt": "A Aplicação da Inteligência Artificial para Agilidade nas Gráficas", "en": "Applying Artificial Intelligence to Agility in Print Shops" },
+      "emissor": "Sistema FIEC (IEL-CE)",
+      "emissao": "2025-07",
+      "uso": {
+        "pt": "Curso de 12 horas, de 23 a 30/06/2025, sobre usar a IA para dar agilidade a uma gráfica.",
+        "en": "A 12-hour course, from Jun 23 to 30, 2025, on using AI to make a print shop more agile."
+      },
+      "prova": "feed:#8"
+    },
     { "id": "fgv-ia-aplicada-negocios", "nome": { "pt": "Inteligência Artificial Aplicada aos Negócios", "en": "Artificial Intelligence Applied to Business" }, "emissor": "Fundação Getulio Vargas", "emissao": "2025-05" }
   ]
 }

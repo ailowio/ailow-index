@@ -1,0 +1,34 @@
+{
+  "itens": [
+    {
+      "numero": { "pt": "98,1%", "en": "98.1%" },
+      "texto": { "pt": "de acerto do Agente SGI em 107 perguntas conferidas por SQL (era 80,4%)", "en": "accuracy of the SGI Agent on 107 questions checked by SQL (it was 80.4%)" },
+      "evidencia": "agente-sgi-consulta-com-fonte"
+    },
+    {
+      "numero": { "pt": "155 a 222 ms", "en": "155–222 ms" },
+      "texto": { "pt": "de p95 nos cartões de máquina do Pulse (era 400 a 480 ms), sem mexer na meta", "en": "p95 on Pulse's machine cards (it was 400–480 ms), without touching the target" },
+      "evidencia": "pulse-read-model-p95"
+    },
+    {
+      "numero": { "pt": "09/12/2026", "en": "Dec 9, 2026" },
+      "texto": { "pt": "Ailow Cloud implantado de vez na loja piloto, no celular do dono e do operador", "en": "Ailow Cloud rolled out for good at the pilot store, on the owner's and the operator's phones" },
+      "evidencia": "cloud-implantacao-loja-piloto"
+    },
+    {
+      "numero": { "pt": "27 máquinas", "en": "27 machines" },
+      "texto": { "pt": "com sensor no Pulse, no chão de fábrica da Copel, em 01/12/2026", "en": "with a sensor on Pulse, on Copel's factory floor, on Dec 1, 2026" },
+      "evidencia": "pulse-piloto-novo-fabrica"
+    },
+    {
+      "numero": { "pt": "99 Edge Functions", "en": "99 Edge Functions" },
+      "texto": { "pt": "e mais de 600 migrações no SGI, o ERP que construí para a fábrica", "en": "and more than 600 migrations in SGI, the ERP I built for the factory" },
+      "evidencia": "sgi-repositorio-v2-630"
+    },
+    {
+      "numero": { "pt": "110,41 m → 34,18 m", "en": "110.41 m → 34.18 m" },
+      "texto": { "pt": "de deslocamento do gorgurão depois do novo layout da fábrica", "en": "of grosgrain travel after the factory's new layout" },
+      "evidencia": "gestao-layout-deslocamento"
+    }
+  ]
+}

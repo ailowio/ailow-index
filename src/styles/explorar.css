@@ -73,12 +73,22 @@
   border-color: var(--acento);
 }
 
+/*
+ * `display: block` e `max-inline-size: none`: a casca dos 2 sites também tem uma classe `.tela` (coluna flex com
+ * teto de largura); sem isto o desenho encolhia na altura e ficava centrado numa caixa larga (rodada 3, S4).
+ * O fundo de pontos é do quadro (não escala com o desenho): ajustado à tela, os pontos do SVG ficariam miúdos.
+ */
 .explorador .tela {
+  --tela-max: min(70dvh, 40rem);
+  display: block;
   overflow: auto;
-  max-block-size: min(70dvh, 40rem);
+  max-block-size: var(--tela-max);
   inline-size: 100%;
+  max-inline-size: none;
   border: var(--traco-fino) solid var(--borda);
-  background: var(--fundo);
+  background-color: var(--fundo);
+  background-image: radial-gradient(circle, var(--borda) 1px, transparent 1.5px);
+  background-size: 20px 20px;
   touch-action: pan-x pan-y pinch-zoom;
   cursor: grab;
 }
@@ -92,8 +102,37 @@
   max-inline-size: none;
 }
 
+/*
+ * Ajustado à tela (rodada 3, S4, Q15): sem `style`, o desenho ocupa a largura do quadro e o viewBox (meet) encaixa o
+ * fluxo inteiro, também quando a altura é que limita. O zoom grava largura e altura em px no `style` e sai deste
+ * estado; "Ajustar à tela" apaga o `style` e volta. Sem JavaScript o fluxo também abre inteiro.
+ */
+/* S9 (D-R3-S9-06): nunca acima de 1:1. Um fluxo pequeno (Transcritor, 888 px) ficava ~1,4x em 1280 px; o teto é a
+   largura nativa (a variável vem no `style` do quadro, não do svg, que precisa ficar sem `style` neste estado). */
+.explorador svg.canvas:not([style]) {
+  inline-size: 100%;
+  max-inline-size: var(--canvas-largura, none);
+  margin-inline: auto;
+  block-size: auto;
+  min-block-size: min(12rem, var(--tela-max) - 2 * var(--traco-fino));
+  max-block-size: calc(var(--tela-max) - 2 * var(--traco-fino));
+}
+
+.explorador svg.canvas:not([style]) .fundo-pontos {
+  display: none;
+}
+
 .canvas .ponto {
   fill: var(--borda);
+}
+
+/*
+ * Traço que não encolhe com o desenho (rodada 3, S4): ajustado à tela, um fluxo de 70 nós fica em escala ~0,04 no
+ * celular; com traço fixo em px, ligações e blocos continuam visíveis e o formato do fluxo se lê inteiro.
+ */
+.canvas .ligacao,
+.canvas .no .caixa {
+  vector-effect: non-scaling-stroke;
 }
 
 .canvas .ligacao {

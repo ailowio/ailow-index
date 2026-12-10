@@ -3,40 +3,57 @@ import type { Idioma } from "../config/site";
 import "../styles/quadro-video.css";
 
 /*
- * Quadro 16:9 da apresentação (A02/A07).
- * EXCEÇÃO D-R04 (PROTOCOLO §7): o CLAUDE.md proíbe "episódio de vídeo a produzir" em conteúdo público. Este quadro é
- * um placeholder pedido explicitamente pelo Pedro em 2026-12-08: foto como pôster, rótulo, sem player e sem prometer
- * data. O site segue noindex. REVISAR em 2026-12-15 ou quando o vídeo chegar pela bancada (ADR 008), o que vier antes.
- * Quando houver arquivo: passe `src` (arquivo local, nunca YouTube), `poster` e `track` (legenda .vtt) e o quadro
- * vira <video controls preload="none">; nenhum byte do vídeo é pedido antes do toque.
+ * Vídeo principal da home (rodada 3, Q06/C01): a apresentação A03 (8 min 27 s) no quadro 16:9 do topo, PT e EN.
+ * Encerra a exceção D-R04 (o placeholder com a foto, 2026-12-08 a 2026-12-10; ver docs/pedro/DECISOES.md).
+ * Arquivos da mídia longa (D-R3-01, sessão S1): pôster e legendas no git, o .mp4 entra na imagem pelo Dockerfile.
+ * Padrão do VideoLocal: `preload="none"` + pôster, nenhum byte do vídeo antes do toque (ADR 005, provado no E2E);
+ * `width`/`height` declarados e `aspect-ratio` no CSS (sem CLS). Nunca YouTube. As duas legendas vão no player e a
+ * do idioma da página vem ligada (`default`).
+ * Título e duração ficam numa tarja sobre o pôster (não somam altura: os CTAs seguem acima da dobra em 390 x 844) e
+ * somem quando o vídeo começa (script mínimo abaixo; sem JS a tarja fica, sem bloquear os controles).
  */
 interface Props {
   idioma: Idioma;
-  /** Vídeo local (ex.: /midia/apresentacao.mp4). Sem ele, só o pôster. */
-  src?: string;
-  /** Pôster local. */
-  poster?: string;
-  /** Legenda WebVTT local (obrigatória quando houver `src`). */
-  track?: string;
 }
-const { idioma, src, poster = "/pedro-foto/pedro-480.webp", track } = Astro.props;
-const rotulo = idioma === "en" ? "Video introduction" : "Apresentação em vídeo";
-const alt = "Pedro Fernandes";
+const { idioma } = Astro.props;
+
+const BASE = "/midia-longa/a03-apresentacao";
+const VIDEO = {
+  src: `${BASE}/video-720p.mp4`,
+  poster: `${BASE}/poster.webp`,
+  largura: 1280,
+  altura: 720,
+  duracaoIso: "PT8M27S",
+  legendas: [
+    { idioma: "pt" as const, src: `${BASE}/legenda.pt.vtt`, srclang: "pt-BR", rotulo: "Português" },
+    { idioma: "en" as const, src: `${BASE}/legenda.en.vtt`, srclang: "en", rotulo: "English" },
+  ],
+};
+const TEXTO = {
+  pt: { titulo: "Apresentação", duracao: "8 min 27 s" },
+  en: { titulo: "Introduction", duracao: "8 min 27 s" },
+}[idioma];
+const scriptTocando = `(function(){document.querySelectorAll(".apresentacao video").forEach(function(v){v.addEventListener("play",function(){v.closest(".apresentacao").classList.add("tocando")},{once:true})})})()`;
 ---
 
-<figure class="quadro-video">
-  {src ? (
-    <video controls preload="none" poster={poster} playsinline>
-      <source src={src} />
-      {track && <track kind="captions" src={track} srclang={idioma === "en" ? "en" : "pt-BR"} label={idioma === "en" ? "English" : "Português"} default />}
-    </video>
-  ) : (
-    <>
-      <img src={poster} alt={alt} width="480" height="480" decoding="async" />
-      <span class="quadro-play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z" /></svg>
-      </span>
-      <figcaption>{rotulo}</figcaption>
-    </>
-  )}
+<figure class="apresentacao quadro-video" aria-labelledby="titulo-apresentacao">
+  <video
+    controls
+    preload="none"
+    playsinline
+    poster={VIDEO.poster}
+    width={VIDEO.largura}
+    height={VIDEO.altura}
+    aria-labelledby="titulo-apresentacao"
+  >
+    <source src={VIDEO.src} type="video/mp4" />
+    {VIDEO.legendas.map((l) => (
+      <track kind="subtitles" src={l.src} srclang={l.srclang} label={l.rotulo} default={l.idioma === idioma} />
+    ))}
+  </video>
+  <figcaption class="apresentacao-legenda" id="titulo-apresentacao">
+    <span class="apresentacao-titulo">{TEXTO.titulo}</span>
+    <time class="apresentacao-duracao" datetime={VIDEO.duracaoIso}>{TEXTO.duracao}</time>
+  </figcaption>
 </figure>
+<script is:inline set:html={scriptTocando} />

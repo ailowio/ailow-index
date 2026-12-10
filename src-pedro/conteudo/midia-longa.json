@@ -1,0 +1,178 @@
+{
+  "versao": 1,
+  "release": "midia-longa-2026-12-10",
+  "pecas": [
+    {
+      "slug": "a03-apresentacao",
+      "titulo": "Apresentação do Pedro Fernandes",
+      "tipo": "apresentacao",
+      "formato": "16:9",
+      "duracao_s": 507.43,
+      "data": "2026-12-10",
+      "aprovado_em": "2026-12-10",
+      "bytes": 26478839,
+      "sha256": "e311f23228a8967da6fd1d22ce733c01c9c33df0420d6c6d2f729933499572a5",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/a03-apresentacao.mp4",
+      "src": "/midia-longa/a03-apresentacao/video-720p.mp4",
+      "poster": "/midia-longa/a03-apresentacao/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/a03-apresentacao/legenda.pt.vtt"
+        },
+        {
+          "idioma": "en",
+          "src": "/midia-longa/a03-apresentacao/legenda.en.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "ailow-projeto-final-master",
+      "titulo": "Ailow Cloud: o projeto final completo",
+      "tipo": "institucional",
+      "formato": "16:9",
+      "duracao_s": 384.47,
+      "data": "2026-11-17",
+      "aprovado_em": "2026-11-17",
+      "bytes": 16882740,
+      "sha256": "68b39c6dfa9ae2cc0b4412bf59771551767127051f398012173fb7f57b0a98e5",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/ailow-projeto-final-master.mp4",
+      "src": "/midia-longa/ailow-projeto-final-master/video-720p.mp4",
+      "poster": "/midia-longa/ailow-projeto-final-master/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/ailow-projeto-final-master/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "entrevista-p1-improvisar-sob-pressao",
+      "titulo": "Improvisar sob pressão: a entrevista",
+      "tipo": "entrevista",
+      "formato": "9:16",
+      "duracao_s": 433.41,
+      "data": "2026-11-17",
+      "aprovado_em": "2026-11-17",
+      "bytes": 63009424,
+      "sha256": "447cf38649fdab2df52640741af87256d10bdd7a3140e4cb37e4179acdd38155",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/entrevista-p1-improvisar-sob-pressao.mp4",
+      "src": "/midia-longa/entrevista-p1-improvisar-sob-pressao/video-720p.mp4",
+      "poster": "/midia-longa/entrevista-p1-improvisar-sob-pressao/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/entrevista-p1-improvisar-sob-pressao/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "entrevista-p2-teoria-na-pratica",
+      "titulo": "Teoria na prática: a entrevista",
+      "tipo": "entrevista",
+      "formato": "9:16",
+      "duracao_s": 265.1,
+      "data": "2026-11-17",
+      "aprovado_em": "2026-11-17",
+      "bytes": 35851972,
+      "sha256": "ca19bca9b9fb1d14c2e6a52c8573581503e9fc8fa888bbd092adef65707f004a",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/entrevista-p2-teoria-na-pratica.mp4",
+      "src": "/midia-longa/entrevista-p2-teoria-na-pratica/video-720p.mp4",
+      "poster": "/midia-longa/entrevista-p2-teoria-na-pratica/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/entrevista-p2-teoria-na-pratica/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "entrevista-p3-da-dor-ao-sistema",
+      "titulo": "Da dor ao sistema: a entrevista",
+      "tipo": "entrevista",
+      "formato": "9:16",
+      "duracao_s": 206.9,
+      "data": "2026-11-18",
+      "aprovado_em": "2026-11-18",
+      "bytes": 25417431,
+      "sha256": "9dc6be953189335c6c12b28ca17e36ba923b7b85304e44c5140f379f9eaaaef3",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/entrevista-p3-da-dor-ao-sistema.mp4",
+      "src": "/midia-longa/entrevista-p3-da-dor-ao-sistema/video-720p.mp4",
+      "poster": "/midia-longa/entrevista-p3-da-dor-ao-sistema/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/entrevista-p3-da-dor-ao-sistema/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "tv-cidade-record",
+      "titulo": "TV Cidade Record: entrevista completa",
+      "tipo": "entrevista",
+      "formato": "16:9",
+      "duracao_s": 164.7,
+      "data": "2025-10-03",
+      "aprovado_em": "2026-11-18",
+      "bytes": 20076241,
+      "sha256": "8e2fe94d64f0104ebe92630cbd2cd658cbbb316c6155c04e803406940ffa3eac",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/tv-cidade-record.mp4",
+      "src": "/midia-longa/tv-cidade-record/video-720p.mp4",
+      "poster": "/midia-longa/tv-cidade-record/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/tv-cidade-record/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "tv-ufc-experiencias-inspiradoras",
+      "titulo": "UFC, Experiências Inspiradoras: entrevista completa",
+      "tipo": "entrevista",
+      "formato": "16:9",
+      "duracao_s": 1929.49,
+      "data": "2025-09-05",
+      "aprovado_em": "2026-11-18",
+      "bytes": 176358783,
+      "sha256": "28cb28ba6dbe89c4c3d275ef4fb3c97edc1ddd3af2c8f7394ec618893cc82f05",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/tv-ufc-experiencias-inspiradoras.mp4",
+      "src": "/midia-longa/tv-ufc-experiencias-inspiradoras/video-720p.mp4",
+      "poster": "/midia-longa/tv-ufc-experiencias-inspiradoras/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/tv-ufc-experiencias-inspiradoras/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    },
+    {
+      "slug": "tv-verdes-mares-globo",
+      "titulo": "TV Verdes Mares (Globo): entrevista completa",
+      "tipo": "entrevista",
+      "formato": "16:9",
+      "duracao_s": 198.5,
+      "data": "2026-02-12",
+      "aprovado_em": "2026-11-18",
+      "bytes": 17426912,
+      "sha256": "0469a75213513f3ed5f286c204f6a681fbf0f039c0fef55646198a9a6cd4302d",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/tv-verdes-mares-globo.mp4",
+      "src": "/midia-longa/tv-verdes-mares-globo/video-720p.mp4",
+      "poster": "/midia-longa/tv-verdes-mares-globo/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/tv-verdes-mares-globo/legenda.pt.vtt"
+        }
+      ],
+      "fatos": []
+    }
+  ]
+}

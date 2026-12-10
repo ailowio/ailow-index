@@ -9,7 +9,7 @@ import Texto from "../Texto.astro";
 import { GLIFOS_PROVA, type IconeProva } from "../../config/apps";
 import { alternativasDe } from "../../config/rotas";
 import type { Idioma } from "../../config/site";
-import { evidenciaPorId } from "../../conteudo/dados";
+import { certificados, evidenciaPorId } from "../../conteudo/dados";
 import { ROTULOS } from "../../conteudo/rotulos";
 import { UI } from "../../conteudo/ui";
 import Base from "../../layouts/Base.astro";
@@ -30,15 +30,24 @@ const provas = dados.provas.map((p) => {
   if (!e) throw new Error(`evidência inexistente: ${p.evidencia}`);
   return { ...p, prova: e.prova, glifo: GLIFOS_PROVA[p.icone as IconeProva] };
 });
+
+// Q08 (rodada 3): formação logo abaixo do "Fundador da Ailow". Os itens vêm do conteúdo (fatos do CV, travados no
+// teste); a contagem de certificados vem de certificados.json (nunca escrita à mão).
+const formacao = [
+  ...dados.formacao,
+  idioma === "en" ? `${certificados.itens.length} certificates` : `${certificados.itens.length} certificados`,
+];
+const rotuloFormacao = idioma === "en" ? "Education" : "Formação";
 ---
 
 <Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa semContato semFaixa>
-  <!-- A02/A07: o quadro de vídeo é o primeiro bloco (exceção D-R04, ver QuadroVideo). -->
+  <!-- Q06 (rodada 3): o vídeo principal (apresentação A03) é o primeiro bloco, acima do h1. -->
   <QuadroVideo idioma={idioma} />
 
   <section class="topo-home" aria-labelledby="titulo-home">
     <h1 id="titulo-home"><Texto texto={dados.headline} /></h1>
     <p class="subheadline"><Texto texto={dados.subheadline} /></p>
+    <p class="formacao"><span class="formacao-rotulo">{rotuloFormacao}</span> {formacao.join(" · ")}</p>
   </section>
 
   <!-- CTAs acima da dobra em 390 px (P05/P14; medido no E2E): CV, LinkedIn e e-mail logo depois da apresentação. -->

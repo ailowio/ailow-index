@@ -2,7 +2,7 @@
 // e `public/entrevistas/` (pacote da bancada, ADR 008), usada pelo ailow.com.br. O subdomínio a leva para o dist-pedro
 // no build, SEM duplicar no git, e SÓ o que o conteúdo (`content/pedro/midia.*.md`) cita. No `astro dev`, um
 // middleware serve os mesmos arquivos (com Range, que o <video> pede).
-import { cpSync, createReadStream, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { cpSync, createReadStream, existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,6 +47,25 @@ export function copiarMidia(raiz, destino) {
   return lista.map((a) => a.url);
 }
 
+/**
+ * Mídia longa (ADR 011): `public-pedro/midia-longa/<slug>/video-720p.mp4` é só a prévia local (fora do git e da
+ * imagem). Em produção o mp4 vem do `ADD --checksum` do Dockerfile; o build não pode levá-lo ao dist-pedro (o
+ * `COPY --from=build` do dist por cima dobraria o peso da imagem). Pôster e legendas ficam. Devolve o que removeu.
+ */
+export function removerPreviasLongas(destino) {
+  const pasta = join(destino, "midia-longa");
+  if (!existsSync(pasta)) return [];
+  const removidos = [];
+  for (const slug of readdirSync(pasta)) {
+    const mp4 = join(pasta, slug, "video-720p.mp4");
+    if (existsSync(mp4)) {
+      rmSync(mp4);
+      removidos.push(`/midia-longa/${slug}/video-720p.mp4`);
+    }
+  }
+  return removidos;
+}
+
 /** Middleware do dev: serve só as URLs da lista, com suporte a Range. */
 export function servirMidia(raiz) {
   const porUrl = new Map(arquivosDeMidia(raiz).map((a) => [a.url, a.origem]));
@@ -89,6 +108,8 @@ export function midiaPedro() {
       "astro:build:done": ({ dir, logger }) => {
         const copiados = copiarMidia(raiz, resolve(fileURLToPath(dir)));
         logger.info(`mídia do pacote da bancada copiada para o dist: ${copiados.length} arquivos`);
+        const previas = removerPreviasLongas(resolve(fileURLToPath(dir)));
+        if (previas.length) logger.info(`prévias locais da mídia longa fora do dist: ${previas.length} mp4`);
       },
     },
   };

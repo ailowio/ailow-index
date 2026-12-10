@@ -198,10 +198,11 @@ describe("para: famílias, stack e variantes do CV", () => {
     for (const rel of para) expect(lerArquivo(rel).dados.familia).toBe(rel.split("/")[1]?.split(".")[0]);
   });
 
-  it("stack.pt.json: de 10 a 20 itens com nível e evidência", () => {
+  // R3-S8 (D-R3-S8-01): teto subiu de 20 para 40 (decisão do orquestrador); a prova por item vem de rodada3-stack.test.ts.
+  it("stack.pt.json: de 10 a 40 itens com nível e evidência", () => {
     const stack = esquemaStack.parse(lerJson("stack.pt.json"));
     expect(stack.length).toBeGreaterThanOrEqual(10);
-    expect(stack.length).toBeLessThanOrEqual(20);
+    expect(stack.length).toBeLessThanOrEqual(40);
   });
 
   it("cv/variantes.json: 4 variantes, ordem de seções válida, mesmos fatos (só ordem e ênfase)", () => {

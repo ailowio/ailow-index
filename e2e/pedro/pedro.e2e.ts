@@ -148,7 +148,8 @@ test("sem rolagem horizontal em nenhuma rota (390 e 1440; tabelas do plano viram
 test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da dobra em 390 x 844 (L-0015)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção, na indústria e no varejo");
+  // Rodada 3 (Q07, D-R3-S3-02): "varejo" virou "comércio", a pedido do Pedro.
+  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção na indústria e no comércio");
   expect(((await page.locator("h1").textContent()) ?? "").toLowerCase()).not.toContain("chão de fábrica");
   const provas = page.locator("#titulo-provas ~ ul > li a[href^='/cases/']");
   await expect(provas).toHaveCount(3);
@@ -225,9 +226,13 @@ test("para: cada família lista requisitos com cobertura, os cases e o plano do 
   }
 });
 
-test("stack: 18 itens (D-R11) em cartões com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
+// Rodada 3 (D-R3-08): a contagem fixa (18, D-R11) virou "um cartão por item de content/pedro/stack.pt.json"; a
+// faixa 10–40 continua travada no Vitest (test/pedro/rodada3-stack.test.ts e o esquema).
+test("stack: um cartão por item da stack, com nível e prova; lista completa tem todas as ferramentas do site", async ({ page }) => {
   await page.goto("/stack/");
-  await expect(page.locator(".stack-cartao")).toHaveCount(18);
+  const itens = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "content", "pedro", "stack.pt.json"), "utf8")) as unknown[]).length;
+  expect(itens).toBeGreaterThanOrEqual(10);
+  await expect(page.locator(".stack-cartao")).toHaveCount(itens);
   await expect(page.locator(".stack-cartao a[href^='/diario#pr-']").first()).toBeVisible();
   await page.goto("/stack/todas/");
   const total = (JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "src", "data", "ferramentas.json"), "utf8")) as unknown[]).length;
@@ -252,11 +257,13 @@ test("mídia: sem requisição a terceiros e sem iframe antes do toque (ADR 005)
   if (await page.locator(".fachada-youtube").count()) expect(html).not.toContain("youtube-nocookie.com/embed");
 });
 
-test("cv: coluna única na ordem do P04, foto só na tela (some no papel), e variantes recortam ao foco (D-R13)", async ({ page }) => {
+// Rodada 3 (S2a, Q10/Q12): ordem do contratante (experiência antes de competências) e a foto também no papel
+// (D-R3-S2a-05 em docs/pedro/DECISOES.md).
+test("cv: coluna única na ordem do contratante, uma foto, e variantes recortam ao foco (D-R13)", async ({ page }) => {
   await page.goto("/cv/");
-  const ordem = ["resumo", "competencias", "experiencia", "formacao"];
+  const ordem = ["resumo", "experiencia", "competencias", "formacao"];
   expect(await page.locator("article.cv .cv-secao").evaluateAll((els) => els.map((e) => e.getAttribute("data-secao")))).toEqual(ordem);
-  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Competências", "Experiência", "Formação, certificados e idiomas"]);
+  expect(await page.locator("article.cv h2").allTextContents()).toEqual(["Resumo", "Experiência", "Competências", "Formação, capacitações e idiomas"]);
   await expect(page.locator("article.cv table")).toHaveCount(0);
   await expect(page.locator("article.cv img")).toHaveCount(1);
   const itens = await page.locator("article.cv .cv-item").count();

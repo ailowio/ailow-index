@@ -23,6 +23,17 @@ export const ROTULOS_B = {
     descMidia: "Na TV, palestras e vídeos do Pedro, com a prova de cada registro.",
     legenda: "Português",
     legendaLang: "pt-BR",
+    // Rodada 3, S7 (Q33): sumário, metadados de cada peça e selo de IA.
+    sumario: "Sumário",
+    contagem: (videos: number, fotos: number) =>
+      videos > 0 ? `${videos} ${videos === 1 ? "vídeo" : "vídeos"}` : `${fotos} ${fotos === 1 ? "foto" : "fotos"}`,
+    legendasDe: (temIngles: boolean) => (temIngles ? "legendas em português e inglês" : "legendas em português"),
+    seloIa: "voz/avatar por IA",
+    seloIaTitulo: "Partes deste vídeo usam voz ou avatar gerados por IA",
+    duracao: "Duração",
+    trechosSerie: "Trechos editados das entrevistas, em episódios:",
+    fotosNota: "Fotos: quadros dos vídeos gravados no evento.",
+    voltarSumario: "Voltar ao sumário",
   },
   en: {
     trajetoriaIntro: "Milestones, oldest to newest, each with its proof.",
@@ -45,5 +56,15 @@ export const ROTULOS_B = {
     descMidia: "Pedro on TV, in talks and in videos, with the proof of each record.",
     legenda: "Português",
     legendaLang: "pt-BR",
+    sumario: "Contents",
+    contagem: (videos: number, fotos: number) =>
+      videos > 0 ? `${videos} ${videos === 1 ? "video" : "videos"}` : `${fotos} ${fotos === 1 ? "photo" : "photos"}`,
+    legendasDe: (temIngles: boolean) => (temIngles ? "English and Portuguese captions" : "Portuguese captions"),
+    seloIa: "AI voice/avatar",
+    seloIaTitulo: "Parts of this video use an AI-generated voice or avatar",
+    duracao: "Length",
+    trechosSerie: "Edited excerpts from the interviews, as episodes:",
+    fotosNota: "Photos: frames from videos recorded at the event.",
+    voltarSumario: "Back to contents",
   },
 } as const satisfies Record<Idioma, unknown>;

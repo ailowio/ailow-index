@@ -34,17 +34,20 @@ test("CV: foto com width/height e sem deslocamento, 10 certificados visíveis co
   await expect(page.locator('.cv-prova a[href$="/details/certifications/"]')).toBeVisible();
 });
 
-test("CV: impressão sem foto e sem tabela", async ({ page }) => {
+// Rodada 3 (S2a, Q12): o Pedro pediu a foto no CV, página e PDF; no papel ela entra pequena, sem tabela
+// (D-R3-S2a-05 em docs/pedro/DECISOES.md).
+test("CV: impressão com a foto e sem tabela", async ({ page }) => {
   await page.goto("/cv/", { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator("img.cv-foto")).toBeHidden();
+  await expect(page.locator("img.cv-foto")).toBeVisible();
   await expect(page.locator("article.cv table")).toHaveCount(0);
 });
 
-test("Stack: 6 grupos, índice com âncoras e cartões completos", async ({ page }) => {
+// R3-S8 (D-R3-S8-02): 7 grupos (Vídeo e mídia entrou); a contagem acompanha GRUPOS_STACK.
+test("Stack: 7 grupos, índice com âncoras e cartões completos", async ({ page }) => {
   await page.goto("/stack/", { waitUntil: "networkidle" });
-  await expect(page.locator(".stack-grupo")).toHaveCount(6);
-  await expect(page.locator(".stack-indice a")).toHaveCount(6);
+  await expect(page.locator(".stack-grupo")).toHaveCount(7);
+  await expect(page.locator(".stack-indice a")).toHaveCount(7);
   for (const c of await page.locator(".stack-cartao").all()) {
     await expect(c.locator(".nivel")).toBeVisible();
     await expect(c.locator(".stack-prova")).toContainText(/Prova|Proof/);

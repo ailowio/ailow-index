@@ -1,7 +1,7 @@
 {
   "A": {
     "familia": "fde",
-    "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
+    "ordem_secoes": ["resumo", "experiencia", "competencias", "formacao"],
     "cases_destaque": ["ailow-cloud-saas", "pulse-iot-industrial", "agentes-ia-operacao"],
     "grupos_competencias": [0, 1, 3],
     "certificados": ["fullcycle-engenharia-de-software", "fgv-ia-aplicada-negocios", "iel-mapeamento-processos-automacao", "fiec-gestao-agil-okr"],
@@ -10,7 +10,7 @@
   },
   "B": {
     "familia": "iiot",
-    "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
+    "ordem_secoes": ["resumo", "experiencia", "competencias", "formacao"],
     "cases_destaque": ["pulse-iot-industrial", "gestao-aquisicao-relayout", "agentes-ia-operacao"],
     "grupos_competencias": [2, 1, 0],
     "certificados": ["fullcycle-engenharia-de-software", "iel-mapeamento-processos-automacao", "fiec-ia-agilidade-graficas", "fiec-workshop-nr1-riscos-psicossociais"],
@@ -19,7 +19,7 @@
   },
   "C": {
     "familia": "produto",
-    "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
+    "ordem_secoes": ["resumo", "experiencia", "competencias", "formacao"],
     "cases_destaque": ["sgi-financeiro-nfe-conciliacao", "ailow-cloud-saas", "gestao-aquisicao-relayout"],
     "grupos_competencias": [4, 0, 1],
     "certificados": ["iel-custos-formacao-precos", "iel-times-comerciais", "sebrae-gestao-financeira-graficas", "fiec-gestao-agil-okr", "fullcycle-engenharia-de-software"],
@@ -28,7 +28,7 @@
   },
   "D": {
     "familia": "automacao",
-    "ordem_secoes": ["resumo", "competencias", "experiencia", "formacao"],
+    "ordem_secoes": ["resumo", "experiencia", "competencias", "formacao"],
     "cases_destaque": ["agentes-ia-operacao", "sgi-financeiro-nfe-conciliacao", "pulse-iot-industrial"],
     "grupos_competencias": [3, 0, 4],
     "certificados": ["fgv-ia-aplicada-negocios", "fiec-ia-agilidade-graficas", "iel-mapeamento-processos-automacao", "fullcycle-engenharia-de-software"],

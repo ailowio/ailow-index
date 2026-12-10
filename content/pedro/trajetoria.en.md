@@ -40,6 +40,11 @@ marcos:
     texto: "First tagged version on Dec 31, 2025, three weeks after the first commit."
     evidencia: "sgi-v1-0-0"
     prova: "feed:#25"
+  - data: "2025-12-23"
+    titulo: "Outline band site"
+    texto: "One-page React and Vite site with a themed snake game and show dates; seven commits on the same day, three of them deploy fixes."
+    evidencia: "site-banda-outline"
+    prova: "feed:#24"
   - data: "2026-01"
     titulo: "Production Agent on Telegram"
     texto: "Active since Jan 22, 2026, in n8n, answering with data from the production database."
@@ -50,6 +55,11 @@ marcos:
     texto: "The first step of Pulse: a sketch dated Feb 3, 2026, counting over HTTPS."
     evidencia: "pulse-firmware-v1-0"
     prova: "feed:#34"
+  - data: "2026-03-10"
+    titulo: "JAC Planos de Saúde site, first version"
+    texto: "Next.js with a lead panel, published on Vercel; the address responded on Dec 10, 2026."
+    evidencia: "site-jac-planos-saude"
+    prova: "feed:#111"
   - data: "2026-04"
     titulo: "Talk at Sindigráfica-CE"
     texto: "On aligning technology and the production process, at the members' meeting on Apr 29, 2026."
@@ -70,6 +80,11 @@ marcos:
     texto: "With the pilot store, from Oct 26 to 29, 2026: about 111 minutes of recorded conversation and a store visit."
     evidencia: "cloud-discovery-loja-piloto"
     prova: "feed:#70"
+  - data: "2026-10-03"
+    titulo: "JAC site rewritten on my own server"
+    texto: "Next.js 16, Mantine and Postgres on Docker Swarm: 48 commits from Sep 17 to Oct 3, 2026, version 0.37.1."
+    evidencia: "site-jac-servidor-proprio"
+    prova: "feed:#116"
   - data: "2026-11-13"
     titulo: "Ailow Cloud v1.0.0 in production"
     texto: "On Docker Swarm behind Traefik; v1.0.1 was the first one deployed by the pipeline with approval."
@@ -95,10 +110,20 @@ marcos:
     texto: "48 items published in versions 1.11.0, 1.12.0, 1.12.1 and 1.13.0."
     evidencia: "cloud-v1-13-0-rodada-48-melhorias"
     prova: "feed:#104"
+  - data: "2026-12-08"
+    titulo: "Pulse interface goes public"
+    texto: "The Ailow site starts showing Pulse v1.2.2 in production, with the app screen."
+    evidencia: "pulse-interface-publica"
+    prova: "feed:#114"
+  - data: "2026-12-09"
+    titulo: "Ailow Cloud permanently deployed at the pilot store"
+    texto: "Deployed for good at the pilot store (Marcant), on the owner's and the operator's phones; the same day, v1.14.0 brings the QR reader to the iPhone."
+    evidencia: "cloud-implantacao-loja-piloto"
+    prova: "feed:#108"
 ---
 
 Managing Partner, Copel, 2015–present. Founder, Ailow, Oct 2025–present.
 
-I joined Copel (a printing and textile manufacturer, my family's company) in May 2015, starting in day-to-day support on the factory floor, after a first job at a digital print shop in 2014 to learn the process. I graduated in Business Administration from UFC in 2021. In Nov 2024 I decided the acquisition of a competitor, with a feasibility study; in 2025 I redid the factory layout with Sebrae and SENAI. In Oct 2025 I founded Ailow, and in Dec 2025 I made the first SGI commit.
+I joined Copel (a printing and textile manufacturer, my family's company) in May 2015, starting in day-to-day support on the factory floor, after a first job at a digital print shop in 2014 to learn the process. I graduated in Business Administration from UFC in 2021. In Nov 2024 I decided on the acquisition of a competitor, with a feasibility study; in 2025 I redid the factory layout with Sebrae and SENAI. In Oct 2025 I founded Ailow, and in Dec 2025 I made the first SGI commit.
 
 The timeline below lists each milestone with its date and its proof. Staying in the same business since 2015, and what I built on top of it, system by system, is what I show here.

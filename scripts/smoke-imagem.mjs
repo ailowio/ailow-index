@@ -23,11 +23,11 @@ async function pegar(caminho) {
 const HOST_PEDRO = "pedro.ailow.com.br";
 
 /** Requisição com `Host` escolhido (o fetch do Node não é garantido para isso; node:http é). */
-function pegarComHost(caminho, host, metodo = "GET") {
+function pegarComHost(caminho, host, metodo = "GET", extras = {}) {
   const url = new URL(`${base}${caminho}`);
   return new Promise((resolver, rejeitar) => {
     const req = request(
-      { hostname: url.hostname, port: url.port, path: `${url.pathname}${url.search}`, method: metodo, headers: { Host: host } },
+      { hostname: url.hostname, port: url.port, path: `${url.pathname}${url.search}`, method: metodo, headers: { Host: host, ...extras } },
       (res) => {
         const pedacos = [];
         res.on("data", (c) => pedacos.push(c));
@@ -152,6 +152,16 @@ conferir(metodo.status === 405, `POST / -> ${metodo.status}`);
 
   const post = await pegarComHost("/", HOST_PEDRO, "POST");
   conferir(post.status === 405, `pedro POST / -> ${post.status}`);
+
+  // Rodada 3 (ADR 011): o mp4 longo entra por ADD --checksum; o <video> pede faixas (206) para pular no tempo.
+  const mp4 = "/midia-longa/a03-apresentacao/video-720p.mp4";
+  const faixa = await pegarComHost(mp4, HOST_PEDRO, "GET", { Range: "bytes=0-1" });
+  conferir(faixa.status === 206, `pedro ${mp4} com Range -> ${faixa.status}`);
+  conferir(faixa.cabecalhos["content-type"] === "video/mp4", `pedro ${mp4} Content-Type ${faixa.cabecalhos["content-type"]}`);
+  conferir(/^bytes 0-1\/\d+$/.test(faixa.cabecalhos["content-range"] ?? ""), `pedro ${mp4} Content-Range ${faixa.cabecalhos["content-range"]}`);
+  conferir(faixa.cabecalhos["x-robots-tag"] === NOINDEX, `pedro ${mp4} tem X-Robots-Tag`);
+  const legenda = await pegarComHost("/midia-longa/a03-apresentacao/legenda.pt.vtt", HOST_PEDRO);
+  conferir(legenda.status === 200 && /^text\/vtt/.test(legenda.cabecalhos["content-type"] ?? ""), `pedro legenda do A03 -> ${legenda.status} ${legenda.cabecalhos["content-type"]}`);
 }
 
 if (falhas.length > 0) {

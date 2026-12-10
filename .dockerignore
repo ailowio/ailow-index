@@ -18,3 +18,5 @@
 !test
 !e2e
 test/.tmp-build*
+# Mídia longa (ADR 011): a prévia local do mp4 não entra no contexto; a imagem baixa o arquivo da release
+public-pedro/midia-longa/*/video-720p.mp4

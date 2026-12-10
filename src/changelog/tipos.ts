@@ -29,6 +29,8 @@ export const ESCOPOS = [
   "talk",
   "learn",
   "side",
+  // 2026-12-10 (rodada 3, S5, D-R3-S5-03): o próprio site pessoal do Pedro (o subdomínio, ADR 010) como frente do feed.
+  "site",
 ] as const;
 
 export const ESTADOS = ["merged", "open", "closed"] as const;

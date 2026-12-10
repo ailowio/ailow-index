@@ -1,0 +1,303 @@
+/*
+ * /diario (rodada 3, S5: Q18, Q24): resumo executivo, sumário por tema e por mês, filtros (só com JS), seções por mês
+ * e o índice por tema no fim. Só papéis de tokens.css; mobile primeiro; nada passa da largura em 360 px (L-0015).
+ */
+
+/* O atributo `hidden` precisa vencer o `display` dos cartões e das seções (o filtro esconde por ele). */
+.diario-filtros[hidden],
+.diario-mes[hidden],
+.diario-lista > li[hidden] {
+  display: none;
+}
+
+.topo-diario {
+  display: grid;
+  gap: var(--espaco-3);
+  min-inline-size: 0;
+}
+
+.topo-diario h2,
+.diario-filtros h2,
+.diario-indice > h2 {
+  font-size: var(--texto-subtitulo);
+}
+
+/* ---------- Resumo executivo ---------- */
+
+.diario-resumo {
+  display: grid;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2);
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-inline-start: var(--traco-borda) solid var(--acento);
+  border-radius: var(--raio-card);
+}
+
+.diario-resumo p {
+  text-wrap: pretty;
+}
+
+.diario-numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diario-numeros a {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  min-block-size: var(--alvo);
+  block-size: 100%;
+  padding: var(--espaco-1);
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-selo);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.diario-numeros strong {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.05;
+}
+
+.diario-numeros strong[data-resumo="periodo"] {
+  font-size: 1.125rem;
+}
+
+.diario-numeros span {
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+@media (min-width: 48rem) {
+  .diario-numeros {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Sumário ---------- */
+
+.sumario-diario {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.sumario-diario h3 {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.sumario-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sumario-lista a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--alvo);
+  padding-inline: var(--espaco-1);
+  background: var(--superficie);
+  border: var(--traco-fino) solid var(--borda);
+  border-inline-start: var(--traco-borda) solid var(--acento);
+  border-radius: var(--raio-selo);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.sumario-meses a {
+  border-inline-start-width: var(--traco-fino);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+}
+
+.sumario-n {
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  color: var(--texto-2);
+}
+
+/* ---------- Filtros (aparecem só com JS) ---------- */
+
+.diario-filtros {
+  display: grid;
+  gap: var(--espaco-1);
+  padding: var(--espaco-2);
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-card);
+}
+
+.filtro-temas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-1);
+}
+
+.filtro-rotulo,
+.filtro-periodo label {
+  inline-size: 100%;
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+.filtro-temas button {
+  min-block-size: var(--alvo);
+  padding-inline: var(--espaco-1);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-selo);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filtro-temas button[aria-pressed="true"] {
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border-color: var(--acento);
+  font-weight: 600;
+}
+
+.filtro-periodo {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.filtro-periodo select {
+  min-block-size: var(--alvo);
+  max-inline-size: 100%;
+  padding-inline: var(--espaco-1);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  border: var(--traco-fino) solid var(--borda-ui);
+  border-radius: var(--raio-selo);
+}
+
+.filtro-status {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+/* ---------- Seções por mês e entradas ---------- */
+
+.diario-mes {
+  display: grid;
+  gap: var(--espaco-2);
+  min-inline-size: 0;
+}
+
+.diario-mes > h2 {
+  font-size: var(--texto-subtitulo);
+  padding-block-end: var(--espaco-1);
+  border-block-end: var(--traco-fino) solid var(--borda);
+}
+
+.diario-mes-n {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.diario-lista .entrada-topo {
+  flex-wrap: wrap;
+  column-gap: var(--espaco-2);
+  row-gap: 0;
+}
+
+.pr-tema {
+  overflow-wrap: anywhere;
+}
+
+.pr-prova {
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.voltar-sumario {
+  font-size: var(--texto-pequeno);
+}
+
+.voltar-sumario a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--alvo);
+}
+
+/* ---------- Índice por tema ---------- */
+
+.diario-indice {
+  display: grid;
+  gap: var(--espaco-3);
+  min-inline-size: 0;
+}
+
+.indice-tema {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.indice-tema h3 {
+  font-size: var(--texto-base);
+}
+
+.indice-tema ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Alvo de 2 rem (WCAG 2.5.8 pede 24 px): o índice tem uma linha por entrada e ficaria longo demais com 48 px. */
+.indice-tema a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-block-size: 2rem;
+  padding-block: 0.25rem;
+  color: var(--texto);
+  text-decoration: none;
+  border-block-end: var(--traco-fino) solid var(--borda);
+}
+
+.indice-tema .pr-numero {
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  color: var(--texto-2);
+}
+
+/* Hover no fim do arquivo (o Biome pede especificidade crescente entre seletores de `a`). */
+.sumario-lista a:hover {
+  border-color: var(--borda-ui);
+  border-inline-start-color: var(--acento);
+}
+
+.indice-tema a:hover {
+  text-decoration: underline;
+}

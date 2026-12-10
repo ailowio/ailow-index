@@ -1,31 +1,70 @@
 /*
- * CV redesenhado (Rodada 2, R3a: P01, P02, P04, T10, A09). Importado por components/paginas/Cv.astro; as regras base do
- * CV (coluna, títulos, versões) seguem em pedro.css. Mobile primeiro (360/390): uma coluna, nada de largura fixa.
+ * CV (Rodada 2, R3a: P01, P02, P04, T10, A09; rodada 3, S2a: Q09 a Q12, Q20). Importado por components/paginas/Cv.astro;
+ * as regras base do CV (títulos, versões) seguem em pedro.css. Mobile primeiro (360/390): uma coluna, nada de largura
+ * fixa; a 48 rem o cabeçalho abre em 3 colunas e os passos de cada experiência ganham a coluna de rótulos.
  * `article.cv` nos seletores para ganhar de empate com pedro.css, qualquer que seja a ordem dos arquivos no bundle.
  */
 
-/* Cabeçalho: foto, nome e headline lado a lado; contato empilhado abaixo (botões de largura total no celular). */
+/* Rodada 3: o CV usa a largura da tela do site (60 rem); o texto corrido continua limitado a uma medida de leitura. */
+article.cv {
+  max-inline-size: none;
+  gap: var(--espaco-4);
+}
+
+article.cv .cv-secao {
+  gap: var(--espaco-2);
+}
+
+article.cv .cv-secao > h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  line-height: 1.1;
+  padding-block-end: 0.375rem;
+  border-block-end: 0.1875rem solid var(--acento);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+article.cv .cv-sub {
+  margin: 0;
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Cabeçalho: foto com a sombra amarela de quina reta, nome e headline; contato empilhado abaixo no celular. */
 article.cv .cv-topo {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: var(--espaco-2);
-  padding-block-end: var(--espaco-2);
+  padding-block-end: var(--espaco-3);
   border-block-end: var(--traco-fino) solid var(--borda);
 }
 
+article.cv .cv-foto-moldura {
+  display: block;
+  line-height: 0;
+}
+
 article.cv .cv-foto {
-  inline-size: 5.5rem;
+  inline-size: 6rem;
   block-size: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border: var(--traco-fino) solid var(--borda);
   background: var(--superficie);
+  box-shadow: 0.375rem 0.375rem 0 var(--acento);
+  margin-inline-end: 0.375rem;
+  margin-block-end: 0.375rem;
 }
 
 article.cv .cv-identidade {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.375rem;
   min-inline-size: 0;
 }
 
@@ -34,8 +73,15 @@ article.cv .cv-identidade p {
   margin: 0;
 }
 
+article.cv .cv-headline {
+  text-align: start;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
 article.cv .cv-local {
   color: var(--texto-2);
+  font-family: var(--fonte-mono);
   font-size: var(--texto-pequeno);
 }
 
@@ -69,18 +115,90 @@ article.cv .cv-aviso {
 
 @media (min-width: 48rem) {
   article.cv .cv-topo {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) minmax(14rem, auto);
+    align-items: center;
     gap: var(--espaco-3);
   }
 
   article.cv .cv-foto {
-    inline-size: 7.5rem;
+    inline-size: 9rem;
   }
 
   article.cv .cv-contato {
     grid-column: auto;
     justify-items: stretch;
-    min-inline-size: 14rem;
+  }
+}
+
+/* Quem sou (Q10): o primeiro parágrafo é o lide; os números vêm logo abaixo, em cartões com a prova. */
+article.cv .cv-resumo p {
+  max-inline-size: 68ch;
+}
+
+article.cv .cv-lide {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+article.cv .cv-numeros-bloco {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+article.cv .cv-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.25rem), 1fr));
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+article.cv .cv-numero-cartao {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.375rem;
+  margin: 0;
+  padding: var(--espaco-2);
+  border: var(--traco-fino) solid var(--borda);
+  border-block-start: 0.25rem solid var(--acento);
+  background: var(--superficie);
+  min-inline-size: 0;
+}
+
+article.cv .cv-numero-cartao p {
+  margin: 0;
+  text-align: start;
+  hyphens: manual;
+}
+
+article.cv .cv-numero-valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+article.cv .cv-numero-texto {
+  color: var(--texto-2);
+  font-size: var(--texto-pequeno);
+  line-height: 1.35;
+}
+
+article.cv .cv-numero-prova {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+}
+
+@media (min-width: 48rem) {
+  article.cv .cv-numeros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  article.cv .cv-numero-valor {
+    font-size: 1.875rem;
   }
 }
 
@@ -120,15 +238,52 @@ article.cv .cv-chips li {
   hyphens: manual;
 }
 
-/* Experiência: linha do tempo curta por cargo; cada item em 3 passos com rótulo. */
+@media (min-width: 48rem) {
+  article.cv .cv-grupos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-3);
+  }
+}
+
+/* Experiência: cargo (nome, período e contexto) e a linha do tempo dos itens, cada um em 3 passos com rótulo. */
 article.cv .cv-cargo {
   display: grid;
   gap: var(--espaco-2);
 }
 
-article.cv .cv-cargo > h3 {
+article.cv .cv-cargo + .cv-cargo {
+  margin-block-start: var(--espaco-3);
+}
+
+article.cv .cv-cargo-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem var(--espaco-2);
   margin: 0;
   font-size: var(--texto-subtitulo);
+  line-height: 1.2;
+}
+
+article.cv .cv-cargo-periodo {
+  padding: 0.125rem 0.5rem;
+  border: var(--traco-fino) solid var(--borda);
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+article.cv .cv-cargo-contexto {
+  margin: 0;
+  text-align: start;
+  hyphens: manual;
+  padding: var(--espaco-2);
+  border-inline-start: 0.25rem solid var(--acento);
+  background: var(--superficie);
+  max-inline-size: none;
 }
 
 article.cv .cv-linha {
@@ -165,6 +320,11 @@ article.cv .cv-passo {
 
 article.cv .cv-passo p {
   margin: 0;
+  max-inline-size: none;
+}
+
+article.cv .cv-passo-problema .cv-texto {
+  font-weight: 600;
 }
 
 article.cv .cv-rotulo {
@@ -181,7 +341,7 @@ article.cv .cv-passo-resultado {
   background: var(--superficie);
 }
 
-/* Cartão do resultado é estreito: justificar abre "rios"; fica à esquerda (D-R01, revisão de rios em 360 px). */
+/* Cartão do resultado: justificar abre "rios"; fica à esquerda (D-R01, revisão de rios em 360 px). */
 article.cv .cv-passo-resultado p {
   text-align: start;
   hyphens: manual;
@@ -200,29 +360,49 @@ article.cv .cv-numero {
   white-space: nowrap;
 }
 
+/* Case e provas do item: uma linha de links que quebra entre os itens, nunca dentro de um. */
 article.cv .cv-case {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espaco-2);
   margin: 0;
+  font-family: var(--fonte-mono);
   font-size: var(--texto-pequeno);
+  text-align: start;
+}
+
+article.cv .cv-case a,
+article.cv .cv-case span {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  white-space: nowrap;
 }
 
 @media (min-width: 48rem) {
-  article.cv .cv-item {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  article.cv .cv-passo {
+    grid-template-columns: 8rem minmax(0, 1fr);
     gap: var(--espaco-2);
+    align-items: baseline;
   }
 
-  article.cv .cv-case {
-    grid-column: 1 / -1;
+  article.cv .cv-passo-resultado {
+    padding-inline-start: calc(var(--espaco-2) - 0.25rem);
   }
 }
 
-/* Certificados (P02): cartões; 1 coluna no celular, 2 a partir de 48 rem. */
+/* Formação, cursos e certificados (P02, Q20): cartões; 1 coluna no celular, 2 a partir de 48 rem. */
 article.cv .cv-bloco {
   display: grid;
   gap: var(--espaco-1);
 }
 
-article.cv .cv-certificados {
+article.cv .cv-bloco + .cv-bloco {
+  margin-block-start: var(--espaco-2);
+}
+
+article.cv .cv-cartoes {
   display: grid;
   gap: var(--espaco-1);
   margin: 0;
@@ -230,17 +410,27 @@ article.cv .cv-certificados {
   list-style: none;
 }
 
-article.cv .cv-certificado {
+article.cv .cv-certificado,
+article.cv .cv-curso,
+article.cv .cv-formacao-item {
   display: grid;
+  align-content: start;
   gap: 0.125rem;
   margin: 0;
   padding: var(--espaco-1) var(--espaco-2);
   border: var(--traco-fino) solid var(--borda);
   border-inline-start: 0.25rem solid var(--acento);
   background: var(--superficie);
+  text-align: start;
+  hyphens: manual;
 }
 
-article.cv .cv-certificado p {
+article.cv .cv-formacao-item {
+  font-weight: 600;
+}
+
+article.cv .cv-certificado p,
+article.cv .cv-curso p {
   margin: 0;
   text-align: start;
   hyphens: manual;
@@ -260,6 +450,16 @@ article.cv .cv-cert-data {
   font-family: var(--fonte-mono);
 }
 
+article.cv .cv-cert-uso {
+  margin-block-start: 0.25rem;
+  font-size: var(--texto-pequeno);
+}
+
+article.cv .cv-cert-prova {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-pequeno);
+}
+
 article.cv .cv-prova {
   margin: 0;
   font-size: var(--texto-pequeno);
@@ -270,33 +470,107 @@ article.cv .cv-lista {
   padding-inline-start: var(--espaco-3);
 }
 
+article.cv .cv-lista li {
+  text-align: start;
+  hyphens: manual;
+}
+
 @media (min-width: 48rem) {
-  article.cv .cv-certificados {
+  article.cv .cv-cartoes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Impressão (PDF do W8): coluna única, sem foto, sem cartão, sem chip; só texto, em ordem de leitura (ATS). */
+/*
+ * Impressão (PDF do W8): coluna única, em ordem de leitura (ATS): sem cartão, sem chip, sem link de prova. A foto entra
+ * pequena no cabeçalho (rodada 3, Q12: pedido do Pedro), como imagem que não interrompe o texto.
+ */
 @media print {
-  /* A seção inteira não pode ser indivisível (a experiência é a mais longa): só cada item e cada grupo evitam quebra. */
-  article.cv .cv-secao {
-    break-inside: auto;
+  article.cv {
+    gap: 2.5mm;
+    font-size: 9.5pt;
+    line-height: 1.3;
   }
 
-  article.cv .cv-foto,
-  article.cv .cv-contato-pdf,
-  article.cv .cv-aviso,
-  article.cv .cv-case {
+  /* Variantes (D-R13: até 2 páginas): no papel ficam o foco e os fatos; os números do topo e as frases de uso dos
+     cursos e certificados ficam só no CV base e na tela. */
+  article.cv:not([data-cv="base"]) .cv-numeros-bloco,
+  article.cv:not([data-cv="base"]) .cv-cert-uso {
     display: none;
   }
 
+  /* A seção inteira não pode ser indivisível (a experiência é a mais longa): só cada item e cada grupo evitam quebra. */
+  article.cv .cv-secao {
+    gap: 1.5mm;
+    break-inside: auto;
+  }
+
+  article.cv .cv-secao > h2 {
+    inline-size: auto;
+    font-size: 12pt;
+    padding-block-end: 0.5mm;
+    border-block-end: 0.4mm solid #000;
+  }
+
+  article.cv .cv-sub {
+    color: #000;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Especificidade acima das regras `… li`/`… p { display: inline }` abaixo: o que é só de tela some de fato. */
+  article.cv .cv-contato .cv-contato-pdf,
+  article.cv .cv-aviso,
+  article.cv .cv-item .cv-case,
+  article.cv .cv-numero-cartao .cv-numero-prova,
+  article.cv .cv-cartoes .cv-cert-prova,
+  article.cv .cv-bloco .cv-prova {
+    display: none;
+  }
+
+  article.cv .cv-resumo p {
+    max-inline-size: none;
+  }
+
+  article.cv .cv-cartoes .cv-cert-data {
+    color: #000;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
   article.cv .cv-topo {
-    display: block;
-    padding: 0;
+    grid-template-columns: 24mm minmax(0, 1fr);
+    gap: 1mm 5mm;
+    padding: 0 0 2mm;
     border: 0;
+    border-block-end: 0.3mm solid #000;
+  }
+
+  article.cv .cv-foto-moldura {
+    grid-row: 1 / span 2;
+  }
+
+  article.cv .cv-foto {
+    inline-size: 24mm;
+    border: 0.3mm solid #000;
+    box-shadow: none;
+    margin: 0;
+  }
+
+  article.cv .cv-identidade {
+    gap: 0.5mm;
+  }
+
+  article.cv .cv-local {
+    color: #000;
+    font-family: inherit;
   }
 
   article.cv .cv-contato {
+    grid-column: 2;
     display: block;
   }
 
@@ -319,8 +593,47 @@ article.cv .cv-lista {
     font-weight: 400;
   }
 
-  article.cv .cv-chips {
+  article.cv .cv-lide {
+    font-size: inherit;
+  }
+
+  article.cv .cv-numeros {
     display: block;
+  }
+
+  article.cv .cv-numero-cartao {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    break-inside: avoid;
+  }
+
+  article.cv .cv-numero-cartao p {
+    display: inline;
+    color: #000;
+    font-size: inherit;
+  }
+
+  article.cv .cv-numero-valor {
+    font-family: inherit;
+    font-weight: 700;
+  }
+
+  article.cv .cv-numero-valor::after {
+    content: " ";
+  }
+
+  article.cv .cv-numero-cartao::before {
+    content: "▪ ";
+  }
+
+  article.cv .cv-grupos {
+    display: block;
+  }
+
+  article.cv .cv-chips {
+    display: inline;
   }
 
   article.cv .cv-chips li {
@@ -354,8 +667,36 @@ article.cv .cv-lista {
     content: ": ";
   }
 
+  article.cv .cv-cargo {
+    gap: 1mm;
+  }
+
+  article.cv .cv-cargo + .cv-cargo {
+    margin-block-start: 2mm;
+  }
+
+  article.cv .cv-cargo-titulo {
+    font-size: 11pt;
+  }
+
+  article.cv .cv-cargo-periodo {
+    padding: 0;
+    border: 0;
+    color: #000;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  article.cv .cv-cargo-contexto {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-style: italic;
+  }
+
   article.cv .cv-linha {
-    gap: 2mm;
+    gap: 1.5mm;
     padding: 0;
     border: 0;
   }
@@ -371,7 +712,7 @@ article.cv .cv-lista {
 
   article.cv .cv-passo,
   article.cv .cv-passo-resultado {
-    display: block;
+    display: inline;
     padding: 0;
     border: 0;
     background: none;
@@ -379,6 +720,14 @@ article.cv .cv-lista {
 
   article.cv .cv-passo p {
     display: inline;
+  }
+
+  article.cv .cv-passo-problema .cv-texto {
+    font-weight: 400;
+  }
+
+  article.cv .cv-passo + .cv-passo::before {
+    content: " ";
   }
 
   article.cv .cv-rotulo {
@@ -394,40 +743,56 @@ article.cv .cv-lista {
     content: ": ";
   }
 
-  article.cv .cv-passo-resultado::after {
-    content: "";
-  }
-
   article.cv .cv-numero {
     color: #000;
     font-family: inherit;
     font-size: inherit;
+    text-decoration: none;
   }
 
-  article.cv .cv-certificados {
+  article.cv .cv-secao .cv-bloco {
+    gap: 0.5mm;
+  }
+
+  article.cv .cv-bloco + .cv-bloco {
+    margin-block-start: 1.5mm;
+  }
+
+  article.cv .cv-cartoes {
     display: block;
   }
 
-  article.cv .cv-certificado {
+  article.cv .cv-certificado,
+  article.cv .cv-curso,
+  article.cv .cv-formacao-item {
     display: block;
     padding: 0;
     border: 0;
     background: none;
+    font-weight: 400;
+    break-inside: avoid;
   }
 
-  article.cv .cv-certificado p {
+  article.cv .cv-certificado p,
+  article.cv .cv-curso p {
     display: inline;
     font-size: inherit;
     color: #000;
     font-family: inherit;
   }
 
-  article.cv .cv-cert-nome::after,
-  article.cv .cv-cert-emissor::after {
+  article.cv .cv-certificado > .cv-cert-nome::after,
+  article.cv .cv-certificado > .cv-cert-emissor::after,
+  article.cv .cv-curso > .cv-cert-nome::after {
     content: ", ";
   }
 
-  article.cv .cv-bloco {
-    gap: 1mm;
+  article.cv .cv-certificado > .cv-cert-data::after,
+  article.cv .cv-curso > .cv-cert-emissor::after {
+    content: ".";
+  }
+
+  article.cv .cv-cert-uso::before {
+    content: " ";
   }
 }

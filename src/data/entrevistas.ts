@@ -32,7 +32,7 @@ export const entrevistas: Entrevista[] = [
   },
   {
     feed: 14,
-    veiculo: "TV Record",
+    veiculo: "TV Cidade Record",
     data: "2025-10-03",
     dataTexto: "03/10/2025",
     texto:

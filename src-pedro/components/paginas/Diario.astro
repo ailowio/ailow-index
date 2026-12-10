@@ -4,43 +4,229 @@ import { rotuloNumero } from "../../../src/changelog/labels";
 import { lerTitulo } from "../../../src/changelog/regras";
 import { alternativasDe } from "../../config/rotas";
 import type { Idioma } from "../../config/site";
+import { ROTULOS_DIARIO } from "../../conteudo/rotulos-diario";
 import { ROTULOS_B } from "../../conteudo/rotulos-midia";
 import Base from "../../layouts/Base.astro";
 import { rotuloCompleto } from "../../lib/data-rotulo";
+import { idMes, idTema, montarDiario, nomeTema, rotuloMes } from "../../lib/diario";
+import "../../styles/diario.css";
 
 // Diário na visão "pedro" (D-P03, P11): o mesmo feed do ailow.com.br, filtrado por `visibilidade: pedro`;
 // só `confirmado` chega aqui (publicaveis). Mais recente no topo.
 // T08 (D-R41): a versão EN usa rótulos em inglês e o MESMO feed; o texto das entradas fica em português (traduzir
 // seria inventar fatos), com um aviso curto em EN e `lang="pt-BR"` nas entradas.
+// Rodada 3, S5 (Q18, Q24, Q29): resumo executivo com números do próprio feed, sumário por tema e por mês, seções por
+// mês, filtros por tema e período e o índice por tema no fim. Sem JS tudo aparece (os filtros nascem `hidden`); com
+// JS, os filtros escondem entradas e anunciam quantas ficaram (aria-live). Os números publicados não mudam: `#pr-NNN`
+// é o link permanente usado no CV, na stack, nos cases e nos PDFs (ADR 002; D-R3-S5-01).
 interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
 const r = ROTULOS_B[idioma];
+const d = ROTULOS_DIARIO[idioma];
 const { prs, conteudos } = await carregarFeed("pedro");
 const entradas = [...prs].sort((a, b) => b.numero - a.numero);
+const porNumero = new Map(entradas.map((e) => [e.numero, e]));
+const modelo = montarDiario(entradas);
+const mesRecente = modelo.meses[0];
+const ancora = (n: number) => `pr-${String(n).padStart(3, "0")}`;
+const descricao = (titulo: string) => lerTitulo(titulo)?.descricao ?? titulo;
+const dataCurta = (data: string) => rotuloCompleto(data, idioma);
+// Na página EN, o texto das entradas é português: o rótulo em inglês dentro dele leva lang="en".
+const langEntrada = idioma === "en" ? "pt-BR" : undefined;
+const langRotulo = idioma === "en" ? "en" : undefined;
+const status = d.status(modelo.total);
+
+// Filtros (escrito compacto: o JS inline conta no orçamento de 2 KiB por rota). Tema = botões com aria-pressed;
+// período = <select> (ano inteiro ou mês). Seção de mês sem entrada visível some. Âncora para uma entrada escondida
+// (sumário, índice, link de fora) limpa os filtros e rola até ela.
+const scriptFiltros = `(function(){var d=document,f=d.querySelector("[data-filtros]");if(!f)return;var B=f.querySelectorAll("button"),S=f.querySelector("select"),P=f.querySelector("[data-modelo]"),L=d.querySelectorAll(".diario-lista>li"),M=d.querySelectorAll(".diario-mes"),T="";function a(){var p=S.value,n=0;L.forEach(function(e){var v=(!T||e.dataset.tema===T)&&(!p||e.dataset.data.indexOf(p)===0);e.hidden=!v;if(v)n++});M.forEach(function(m){m.hidden=!m.querySelector("li:not([hidden])")});B.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tema===T)});P.textContent=P.dataset.modelo.replace("{n}",n)}B.forEach(function(b){b.addEventListener("click",function(){T=b.dataset.tema;a()})});S.addEventListener("change",a);addEventListener("hashchange",function(){var e=d.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&e.closest("[hidden]")){T="";S.value="";a();e.scrollIntoView()}});f.hidden=!1})()`;
 ---
 
 <Base titulo={r.diario} descricao={r.descDiario} idioma={idioma} alternativas={alternativasDe("diario")}>
-  <section aria-labelledby="titulo-diario">
+  <section class="topo-diario" aria-labelledby="titulo-diario">
     <h1 id="titulo-diario">{r.diario}</h1>
     {r.diarioAviso && <p class="nota">{r.diarioAviso}</p>}
     {entradas.length === 0 && <p>{r.diarioVazio}</p>}
-    <ol class="diario-lista">
-      {entradas.map((pr) => {
-        const titulo = lerTitulo(pr.titulo);
-        const Conteudo = conteudos.get(pr.id);
-        return (
-          <li class="card" id={`pr-${String(pr.numero).padStart(3, "0")}`} lang={idioma === "en" ? "pt-BR" : undefined}>
-            <p class="entrada-topo">
-              <span class="pr-numero">{rotuloNumero(pr.numero)}</span>
-              <time class="pr-data" datetime={pr.data}>{idioma === "en" ? rotuloCompleto(pr.data, "en") : pr.data}</time>
-            </p>
-            <h2>{titulo ? titulo.descricao : pr.titulo}</h2>
-            {Conteudo && <Conteudo />}
-          </li>
-        );
-      })}
-    </ol>
+    {
+      mesRecente && (
+        <section class="diario-resumo" aria-labelledby="titulo-resumo">
+          <h2 id="titulo-resumo">{d.resumo}</h2>
+          <p>{d.resumoTexto(modelo.total, modelo.temas.length, dataCurta(modelo.inicio), dataCurta(modelo.fim))}</p>
+          <ul class="diario-numeros">
+            <li>
+              <a href="#sumario-meses">
+                <strong data-resumo="entregas">{modelo.total}</strong>
+                <span>{d.entregas}</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sumario-temas">
+                <strong data-resumo="temas">{modelo.temas.length}</strong>
+                <span>{d.temas}</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sumario-meses">
+                <strong data-resumo="periodo">{`${dataCurta(modelo.inicio)} – ${dataCurta(modelo.fim)}`}</strong>
+                <span>{d.periodo}</span>
+              </a>
+            </li>
+            <li>
+              <a href={`#${idMes(mesRecente.chave)}`}>
+                <strong data-resumo="recentes">{mesRecente.numeros.length}</strong>
+                <span>{d.recentes(dataCurta(mesRecente.chave))}</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      )
+    }
+    {
+      mesRecente && (
+        <nav class="sumario-diario" id="sumario" aria-labelledby="titulo-sumario">
+          <h2 id="titulo-sumario">{d.sumario}</h2>
+          <h3 id="sumario-temas">{d.porTema}</h3>
+          <ol class="sumario-lista">
+            {modelo.temas.map((t) => (
+              <li>
+                <a href={`#${idTema(t.id)}`}>
+                  <span class="sumario-nome">{nomeTema(t.id, idioma)}</span>
+                  <span class="sumario-n">{t.numeros.length}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <h3 id="sumario-meses">{d.porMes}</h3>
+          <ol class="sumario-lista sumario-meses">
+            {modelo.meses.map((m) => (
+              <li>
+                <a href={`#${idMes(m.chave)}`}>
+                  <span class="sumario-nome">{dataCurta(m.chave)}</span>
+                  <span class="sumario-n">{m.numeros.length}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
   </section>
+
+  {
+    mesRecente && (
+      <div class="diario-filtros" data-filtros hidden>
+        <h2 id="titulo-filtros">{d.filtros}</h2>
+        <div class="filtro-temas" role="group" aria-labelledby="rotulo-tema">
+          <span class="filtro-rotulo" id="rotulo-tema">
+            {d.tema}
+          </span>
+          <button type="button" data-tema="" aria-pressed="true">
+            {d.todos}
+          </button>
+          {modelo.temas.map((t) => (
+            <button type="button" data-tema={t.id} aria-pressed="false">
+              {nomeTema(t.id, idioma)}
+            </button>
+          ))}
+        </div>
+        <p class="filtro-periodo">
+          <label for="filtro-periodo">{d.periodoRotulo}</label>
+          <select id="filtro-periodo">
+            <option value="">{d.todoPeriodo}</option>
+            {modelo.anos.map((ano) => (
+              <optgroup label={ano}>
+                <option value={ano}>{d.anoInteiro(ano)}</option>
+                {modelo.meses
+                  .filter((m) => m.chave.length > 4 && m.chave.startsWith(ano))
+                  .map((m) => (
+                    <option value={m.chave}>{`${dataCurta(m.chave)} (${m.numeros.length})`}</option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+        </p>
+        <p class="filtro-status" role="status" aria-live="polite" data-modelo={status}>
+          {status.replace("{n}", String(modelo.total))}
+        </p>
+      </div>
+    )
+  }
+
+  {
+    modelo.meses.map((m) => (
+      <section class="diario-mes" id={idMes(m.chave)} aria-labelledby={`titulo-${idMes(m.chave)}`}>
+        <h2 id={`titulo-${idMes(m.chave)}`}>
+          {rotuloMes(m.chave, idioma)} <span class="diario-mes-n">· {d.entradas(m.numeros.length)}</span>
+        </h2>
+        <ol class="diario-lista">
+          {m.numeros.map((n) => {
+            const pr = porNumero.get(n);
+            if (!pr) throw new Error(`diário: entrada #${n} sumiu entre o modelo e a página`);
+            const Conteudo = conteudos.get(pr.id);
+            const tema = modelo.temaDe.get(n) ?? "engenharia";
+            const publica = "publica" in pr.prova ? pr.prova.publica : null;
+            const privada = "privada" in pr.prova ? pr.prova.privada : null;
+            return (
+              <li class="card" id={ancora(n)} data-tema={tema} data-data={pr.data} lang={langEntrada}>
+                <p class="entrada-topo">
+                  <span class="pr-numero">{rotuloNumero(n)}</span>
+                  <span class="pr-tema" lang={langRotulo}>
+                    {nomeTema(tema, idioma)}
+                  </span>
+                  <time class="pr-data" datetime={pr.data}>
+                    {idioma === "en" ? rotuloCompleto(pr.data, "en") : pr.data}
+                  </time>
+                </p>
+                <h3>{descricao(pr.titulo)}</h3>
+                {Conteudo && <Conteudo />}
+                <p class="pr-prova">
+                  <span lang={langRotulo}>{publica ? d.provaPublica : d.provaPrivada}</span>{" "}
+                  {publica ? (
+                    <a href={publica} rel="noopener">
+                      {new URL(publica).hostname.replace(/^www\./, "")}
+                    </a>
+                  ) : (
+                    privada
+                  )}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="voltar-sumario">
+          <a href="#sumario">{d.voltar}</a>
+        </p>
+      </section>
+    ))
+  }
+
+  {
+    mesRecente && (
+      <section class="diario-indice" id="entradas-por-tema" aria-labelledby="titulo-indice">
+        <h2 id="titulo-indice">{d.indice}</h2>
+        {modelo.temas.map((t) => (
+          <section class="indice-tema" id={idTema(t.id)} aria-labelledby={`titulo-${idTema(t.id)}`}>
+            <h3 id={`titulo-${idTema(t.id)}`}>
+              {nomeTema(t.id, idioma)} <span class="diario-mes-n">· {d.entradas(t.numeros.length)}</span>
+            </h3>
+            <ol lang={langEntrada}>
+              {t.numeros.map((n) => (
+                <li>
+                  <a href={`#${ancora(n)}`}>
+                    <span class="pr-numero">{rotuloNumero(n)}</span> {descricao(porNumero.get(n)?.titulo ?? "")}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <p class="voltar-sumario">
+          <a href="#sumario">{d.voltar}</a>
+        </p>
+      </section>
+    )
+  }
+  {mesRecente && <script is:inline set:html={scriptFiltros} />}
 </Base>

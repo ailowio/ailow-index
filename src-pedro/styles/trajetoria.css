@@ -2,28 +2,49 @@
  * Linha do tempo da /trajetoria (P07), no espírito da do ailow.com.br: trilho vertical, um marcador quadrado
  * (quina reta) por marco, ano em destaque em Barlow Condensed e a prova no fim do cartão. Mobile primeiro: trilho à
  * esquerda e cartões à direita; em >= 64 rem o trilho vai para o centro e os marcos alternam os lados.
- * Sem JavaScript. O único movimento é CSS (marcador cresce ao entrar na tela) e só sem prefers-reduced-motion;
- * o texto nunca some nem muda de opacidade (contraste e leitura sem movimento).
+ *
+ * Movimento (rodada 3, S6, Q26; D-R3-S6-01..05). Só transform e opacity (nada empurra layout, sem CLS):
+ *  - a linha cheia se desenha por cima do trilho conforme a rolagem (scroll-driven, `view-timeline` na lista);
+ *  - o marcador cresce e acende ao entrar na tela (scroll-driven, desde a rodada 2);
+ *  - os cartões de fora da tela entram (opacity + translateY) quando o IntersectionObserver do script inline marca
+ *    `.visto`; a classe `.anima` só existe com JS, então sem JS nada fica escondido;
+ *  - as quantidades com prova (`.marco-num`) sobem no lugar quando o cartão entra;
+ *  - o marco mais recente tem selo, halo no marcador e um pulso de 2 ciclos (< 5 s, WCAG 2.2.2).
+ * Tudo dentro de `prefers-reduced-motion: no-preference` (e de `screen`, para a impressão sair inteira).
  */
 
 .marcos.linha-tempo {
   --trilho: 0.75rem;
   --recuo: 2.25rem;
   --marcador: 0.875rem;
+  /* Centro vertical do marcador, medido do topo do cartão (o maior, do mais recente, fica no mesmo centro). */
+  --marcador-centro: 1.4875rem;
+  /* Cor da linha cheia e do halo: amarelo no escuro; no claro, amarelo sobre estúdio some (1,4:1), vai a tinta. */
+  --traco-cheio: var(--acento);
   position: relative;
+  isolation: isolate;
   display: grid;
   gap: var(--espaco-3);
   padding-inline-start: var(--recuo);
   min-inline-size: 0;
 }
 
-/* O trilho. */
-.linha-tempo::before {
-  content: "";
+:root[data-tema="claro"] .marcos.linha-tempo {
+  --traco-cheio: var(--texto);
+}
+
+/* O trilho (::before) e a linha cheia (::after, só existe com movimento e suporte a scroll-driven). */
+.linha-tempo::before,
+.linha-tempo::after {
   position: absolute;
+  z-index: -1;
   inset-block: 0.5rem;
   inset-inline-start: calc(var(--trilho) - 0.125rem);
   inline-size: 0.25rem;
+}
+
+.linha-tempo::before {
+  content: "";
   background: var(--borda);
 }
 
@@ -32,14 +53,19 @@
   min-inline-size: 0;
 }
 
-/* O marcador do marco: quadrado amarelo com contorno do fundo, para destacar do trilho nos 2 temas. */
-.marco::before {
+/* O marcador do marco: quadrado amarelo com contorno do fundo, para destacar do trilho nos 2 temas. O halo do mais
+   recente (::after) ocupa o mesmo lugar. */
+.marco::before,
+.marco-recente::after {
   content: "";
   position: absolute;
-  inset-block-start: 1.05rem;
+  inset-block-start: calc(var(--marcador-centro) - var(--marcador) / 2);
   inset-inline-start: calc(var(--trilho) - var(--recuo) - var(--marcador) / 2);
   inline-size: var(--marcador);
   block-size: var(--marcador);
+}
+
+.marco::before {
   background: var(--acento);
   outline: var(--traco-fino) solid var(--fundo);
   box-shadow: 0 0 0 calc(var(--traco-fino) * 2) var(--borda-ui);
@@ -76,6 +102,38 @@
   hyphens: none;
 }
 
+/* Quantidade com prova ("27 máquinas"): cor de dado e peso 600 (Barlow 600 já pré-carregada). */
+.marco-num {
+  display: inline-block;
+  color: var(--dado);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O marco mais recente: borda na cor da linha cheia, selo e halo fixo em volta do marcador. */
+.marco-recente {
+  --marcador: 1.125rem;
+  border-color: var(--traco-cheio);
+}
+
+.marco-recente::after {
+  border: var(--traco-fino) solid var(--traco-cheio);
+  transform: scale(1.75);
+  opacity: 0.7;
+}
+
+.marco-selo {
+  align-self: center;
+  padding: 0 0.5rem;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border-radius: var(--raio-selo);
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
 @media (min-width: 64rem) {
   .marcos.linha-tempo {
     --lado: calc(50% - 2rem);
@@ -85,7 +143,8 @@
     padding-inline-start: 0;
   }
 
-  .linha-tempo::before {
+  .linha-tempo::before,
+  .linha-tempo::after {
     inset-inline-start: calc(50% - 0.125rem);
   }
 
@@ -102,13 +161,87 @@
   }
 
   /* Marcador no trilho central: à direita do cartão da esquerda e à esquerda do cartão da direita. */
-  .marco:nth-child(odd)::before {
+  .marco:nth-child(odd)::before,
+  .marco-recente:nth-child(odd)::after {
     inset-inline-start: auto;
     inset-inline-end: calc(-2rem - var(--marcador) / 2);
   }
 
-  .marco:nth-child(even)::before {
+  .marco:nth-child(even)::before,
+  .marco-recente:nth-child(even)::after {
     inset-inline-start: calc(-2rem - var(--marcador) / 2);
+  }
+}
+
+/* Entrada dos cartões, do realce e do pulso: só com JS (`.anima`), movimento permitido e na tela. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* A transição vale só para quem ENTRA (`.visto`): ao ligar `.anima`, o marco fora da tela some na hora, em vez de
+     esmaecer 700 ms (no CI o E2E pegou o último marco ainda com opacidade 0,006). */
+  .linha-tempo.anima > .marco.visto {
+    transition-property: opacity, transform;
+    transition-duration: 700ms;
+    transition-timing-function: var(--ease-entra);
+  }
+
+  .linha-tempo.anima > .marco:not(.visto) {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  /* Teclado: o foco num marco ainda não visto mostra o marco na hora (nunca foco num elemento invisível). */
+  .linha-tempo.anima > .marco:focus-within {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0s;
+  }
+
+  .linha-tempo.anima > .visto .marco-num {
+    animation-name: num-sobe;
+    animation-duration: 600ms;
+    animation-delay: 250ms;
+    animation-timing-function: var(--ease-entra);
+    animation-fill-mode: backwards;
+  }
+
+  .linha-tempo.anima > .marco-recente.visto::after {
+    animation-name: halo;
+    animation-duration: 1.6s;
+    animation-delay: 500ms;
+    animation-iteration-count: 2;
+    animation-timing-function: var(--ease-move);
+  }
+
+  @keyframes num-sobe {
+    from {
+      transform: translateY(0.4em) scale(0.75);
+    }
+
+    to {
+      transform: none;
+    }
+  }
+
+  /* Abre e some; volta a crescer do marcador até o halo fixo (o fim casa com o estado parado, sem salto). */
+  @keyframes halo {
+    0% {
+      transform: scale(1.75);
+      opacity: 0.7;
+    }
+
+    55% {
+      transform: scale(3);
+      opacity: 0;
+    }
+
+    56% {
+      transform: scale(1);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1.75);
+      opacity: 0.7;
+    }
   }
 }
 
@@ -124,6 +257,24 @@
       animation-range: entry 10% entry 70%;
     }
 
+    /* A ponta da linha cheia acompanha 70% da altura da janela: começa quando o topo da lista chega lá e termina
+       quando o fim da lista chega lá (cover 30vh .. cover 100% - 70vh). */
+    .marcos.linha-tempo {
+      view-timeline-name: --linha-marcos;
+    }
+
+    .linha-tempo::after {
+      content: "";
+      background: var(--traco-cheio);
+      transform-origin: 50% 0;
+      animation-name: linha-desenha;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --linha-marcos;
+      animation-range-start: cover 30vh;
+      animation-range-end: cover calc(100% - 70vh);
+    }
+
     @keyframes marco-entra {
       from {
         transform: scale(0.4);
@@ -133,6 +284,16 @@
       to {
         transform: scale(1);
         background: var(--acento);
+      }
+    }
+
+    @keyframes linha-desenha {
+      from {
+        transform: scaleY(0);
+      }
+
+      to {
+        transform: scaleY(1);
       }
     }
   }

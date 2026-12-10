@@ -4,6 +4,34 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-10
+
+Rodada 3 do pedro.ailow.com.br: 42 itens do áudio "Aprimoramentos" e do chat de 10/12 (backlog e status final em `docs/pedro/rodada-3/PLANO.md`; decisões D-R3-* em `docs/pedro/DECISOES.md`).
+
+### Adicionado
+- **pedro.ailow.com.br instalável como app (PWA):** manifesto, ícones 192/512/maskable e service worker só da casca (nunca vídeo, legenda nem PDF). No app instalado o Voltar não sai do app, e o fundo já nasce na cor do tema, sem flash branco.
+- **Cabeçalho:** monograma "PF" (o mesmo do ícone do app) antes de "Pedro Fernandes", que agora leva à home do idioma; o seletor de idioma usa o mesmo botão quadrado do tema.
+- **Home:** a apresentação em vídeo (8 min 27 s) no quadro 16:9 do topo, com legendas em português e inglês e nenhum byte de vídeo antes do toque; a frase "da ideia à produção na indústria e no comércio"; a linha de formação (Administração, MBA FGV concluído em 2025, Engenharia de Software FullCycle e os certificados). "Por onde começar" mantido.
+- **Vídeos longos hospedados no próprio site** (ADR 011): 8 peças (apresentação, filme do Projeto Final, episódios P1 a P3 e as entrevistas completas da UFC, da TV Cidade Record e da TV Verdes Mares), conferidas por checksum na imagem e servidas com Range.
+- **Mídia:** 20 vídeos em 7 categorias com sumário no topo, as entrevistas de TV completas e com legenda, 4 fotos da palestra no Sindigráfica-CE e o selo "voz/avatar por IA" onde a bancada registra voz ou avatar gerados (inclusive os episódios P1 a P3).
+- **CV reestruturado** (página e PDF, PT/EN e 4 variantes): 3 cargos em "problema → o que fiz → resultado", a Ailow contada como nascida de uma necessidade da Copel, 6 números com prova, formação, cursos e capacitações, e foto nova do acervo.
+- **Stack com 38 itens em 7 grupos** (inclui front-end e o grupo "Vídeo e mídia"), cada um com como uso, problema e prova.
+- **Cases técnicos atualizados para 10/12/2026** (SGI, Cloud, Pulse) e marcos novos na trajetória, como a implantação definitiva do Ailow Cloud na loja piloto em 09/12/2026.
+- **Diário:** resumo executivo, sumário por tema e por mês, filtros por tema e período (sem JavaScript tudo aparece) e a prova em cada entrada; entradas #108 a #128 com o que a rodada construiu (a #110 foi fundida na #24; os números publicados não mudam).
+- **Trajetória animada:** a linha se desenha com a rolagem, os marcos entram ao aparecer e o mais recente ganha destaque; nada se mexe com "reduzir movimento" e nada fica escondido sem JavaScript.
+
+### Alterado
+- **Fluxos do n8n** (case do pedro.ailow e Explorador do ailow.com.br): abrem inteiros e ajustados à tela, com o seletor colado ao quadro e os controles embaixo, como no editor do n8n; um fluxo pequeno não passa do tamanho natural (antes ficava ampliado ~1,4x em 1280 px).
+- As provas das páginas em inglês abrem o diário em inglês.
+- Case do Cloud: o problema agora parte da loja (cada venda passava por talão, maquininha e sistema no computador) em vez de uma frase genérica.
+- A reportagem da Record aparece com o nome da peça, "TV Cidade Record", também no ailow.com.br.
+- ADR 002 (revisão de 2026-12-10): frente `site` no feed e numeração mantida. Orçamento de peso de `/midia` de 270 para 450 KiB; teto da stack de 20 para 40 itens.
+- Lighthouse CI do pedro também mede `/trajetoria/` e `/diario/`.
+
+### Corrigido
+- No celular de 360 px o menu do topo partia "TRAJETÓRIA" em "TRAJETÓRI / A"; os rótulos agora nunca quebram (E2E em 320 e 360 px).
+- O quadro do Explorador colidia com a classe `.tela` da casca e o desenho ficava com a largura original, com as pontas fora da tela.
+
 ## [1.21.1] - 2026-12-10
 
 ### Corrigido

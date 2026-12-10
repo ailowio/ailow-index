@@ -3,7 +3,8 @@
 // (agregação "optimistic"), upload só para o sistema de arquivos (nada sai do runner).
 // SEO fica FORA das metas de propósito: o subdomínio é noindex (D-P02) e o Lighthouse derruba a nota de SEO por isso.
 // A SPEC pede > 90 em desempenho e acessibilidade; a meta aqui é 0,90 (o mesmo piso do site). Acessibilidade 1 é bônus.
-const ROTAS = ["/", "/cases/pulse-iot-industrial/", "/para/fde/", "/cv/"];
+// Rodada 3 (S9, D-R3-S9): /trajetoria/ (animações da S6, com script inline) e /diario/ (filtros da S5) entram no CI.
+const ROTAS = ["/", "/cases/pulse-iot-industrial/", "/para/fde/", "/cv/", "/trajetoria/", "/diario/"];
 
 const CATEGORIAS = {
   "categories:performance": ["error", { minScore: 0.9 }],

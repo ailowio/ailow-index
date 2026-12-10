@@ -12,7 +12,7 @@ interface Props {
 }
 const { prova, idioma, visiveis } = Astro.props;
 const r = ROTULOS[idioma];
-const p = provaDe(prova, visiveis);
+const p = provaDe(prova, visiveis, idioma);
 const rotulo =
   p.tipo === "feed" ? `${r.provaFeed} #${String(p.numero).padStart(3, "0")}` : p.tipo === "publica" ? r.provaPublica : p.tipo === "dado" ? r.provaDado : r.provaPedro;
 ---

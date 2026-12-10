@@ -1,0 +1,58 @@
+{
+  "itens": [
+    {
+      "id": "ia-generativa-4-0",
+      "nome": { "pt": "Inteligência Artificial Generativa 4.0", "en": "Generative Artificial Intelligence 4.0" },
+      "instituicao": "Geração Tech (IEL-CE)",
+      "quando": { "pt": "2026", "en": "2026" },
+      "situacao": { "pt": "matriculado", "en": "enrolled" },
+      "uso": {
+        "pt": "Guiou a rodada de precisão do Agente SGI: acerto de 80,4% para 98,1% em 107 perguntas.",
+        "en": "Guided the SGI Agent's precision round: accuracy from 80.4% to 98.1% on 107 questions."
+      },
+      "prova": "feed:#91",
+      "fonte": "harness:metodologias/INDEX.md"
+    },
+    {
+      "id": "nocode-startup-n8n",
+      "nome": { "pt": "Fundamentos de n8n", "en": "n8n Fundamentals" },
+      "instituicao": "NoCode StartUp",
+      "quando": { "pt": "fev/2025", "en": "Feb 2025" },
+      "situacao": { "pt": "concluído", "en": "completed" },
+      "uso": {
+        "pt": "Feito no mês em que contratei meu primeiro servidor (17/02/2025) e instalei o n8n, de onde saiu o primeiro PCP da Copel.",
+        "en": "Taken in the month I rented my first server (Feb 17, 2025) and installed n8n, where Copel's first production planning came from."
+      },
+      "prova": "feed:#2",
+      "fonte": "feed:#2"
+    },
+    {
+      "id": "nocode-startup-prompts",
+      "nome": { "pt": "Fundamentos de Engenharia de Prompts", "en": "Prompt Engineering Fundamentals" },
+      "instituicao": "NoCode StartUp",
+      "quando": { "pt": "abr/2025", "en": "Apr 2025" },
+      "situacao": { "pt": "concluído", "en": "completed" },
+      "prova": "feed:#4",
+      "fonte": "feed:#4"
+    },
+    {
+      "id": "promovaweb-formacoes",
+      "nome": {
+        "pt": "Formações em Automação com n8n, Agentes de IA com n8n e DevOps",
+        "en": "Training tracks in Automation with n8n, AI Agents with n8n and DevOps"
+      },
+      "instituicao": "Promovaweb",
+      "quando": { "pt": "2026", "en": "2026" },
+      "situacao": { "pt": "acesso de aluno, em estudo", "en": "student access, studying" },
+      "fonte": "harness:metodologias/promovaweb/SOURCE.md"
+    },
+    {
+      "id": "edit-ia-pro",
+      "nome": { "pt": "EDIT IA PRO: edição de vídeo com IA", "en": "EDIT IA PRO: video editing with AI" },
+      "instituicao": "Hubla",
+      "quando": { "pt": "nov/2026", "en": "Nov 2026" },
+      "situacao": { "pt": "acesso de aluno, 16 aulas em 6 módulos", "en": "student access, 16 lessons in 6 modules" },
+      "fonte": "harness:metodologias/edit-ia-pro/SOURCE.md"
+    }
+  ]
+}

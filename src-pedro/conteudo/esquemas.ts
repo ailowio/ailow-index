@@ -9,7 +9,7 @@ import { CATEGORIAS } from "../../src/fluxos/esquema";
 
 export const IDIOMAS = ["pt", "en"] as const;
 export const STATUS = ["producao", "validacao", "prototipo", "descontinuado"] as const;
-export const AREAS = ["SGI", "IoT", "Cloud", "Agentes", "Gestao", "Midia", "Formacao"] as const;
+export const AREAS = ["SGI", "IoT", "Cloud", "Agentes", "Gestao", "Midia", "Formacao", "Sites", "Apps"] as const;
 export const LETRAS = ["A", "B", "C", "D"] as const;
 export const COBERTURAS = ["forte", "parcial", "lacuna"] as const;
 export const NIVEIS = ["producao", "com-apoio", "estudou"] as const;
@@ -18,8 +18,8 @@ export const RESUMO_CASE_MAX = 220;
 export const ICONES_PROVA = ["cloud", "pulse", "sgi"] as const;
 /** Grupos da stack (Rodada 2, P03/P06), alinhados por posição: o índice de um idioma é o do outro. */
 export const GRUPOS_STACK = {
-  pt: ["Back-end e dados", "Front-end", "IoT e firmware", "IA e automação", "Infra e entrega", "Gestão e processo"],
-  en: ["Back end and data", "Front end", "IoT and firmware", "AI and automation", "Infrastructure and delivery", "Management and process"],
+  pt: ["Back-end e dados", "Front-end", "IoT e firmware", "IA e automação", "Infra e entrega", "Gestão e processo", "Vídeo e mídia"],
+  en: ["Back end and data", "Front end", "IoT and firmware", "AI and automation", "Infrastructure and delivery", "Management and process", "Video and media"],
 } as const;
 /** Prova pública dos certificados: a página de certificados do LinkedIn (D-R06); o site não publica código de credencial. */
 export const PROVA_CERTIFICADOS = "https://www.linkedin.com/in/pedro-fernand/details/certifications/";
@@ -63,6 +63,11 @@ export const ICONES_LINHA = [
 
 /** H2 do CV (mesma ordem nas duas línguas; chaves usadas por `cv/variantes.json`). */
 export const SECOES_CV = ["resumo", "competencias", "experiencia", "formacao"] as const;
+/**
+ * Rodada 3 (Q10): ordem de leitura do contratante no CV base: quem sou e números → experiência → competências →
+ * formação. As variantes usam a mesma (`cv/variantes.json`).
+ */
+export const ORDEM_CV = ["resumo", "experiencia", "competencias", "formacao"] as const;
 
 const slugCase = z.enum([
   "sgi-financeiro-nfe-conciliacao",
@@ -96,6 +101,8 @@ export type Evidencia = z.infer<typeof esquemaEvidencia>;
 export const esquemaHome = z.strictObject({
   headline: z.string().min(1),
   subheadline: z.string().min(1),
+  /** Rodada 3 (Q08): linha de formação logo abaixo do "Fundador da Ailow"; só fatos do CV (travado no teste). */
+  formacao: z.array(z.string().min(1)).min(1).max(4),
   revisao_pedro: revisao,
   provas: z
     .array(
@@ -205,10 +212,45 @@ export const esquemaTrajetoria = z.strictObject({
 
 const slugVideo = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug de pacote da bancada (public/midia/<slug>)");
 const esquemaVideo = z.strictObject({ slug: slugVideo, titulo: z.string().min(1) });
+/**
+ * Rodada 3, S7 (Q33): as categorias da /midia, na ordem do sumário. A página monta cada categoria a partir daqui; o
+ * id é a âncora (`#na-tv`). `na-tv` e `palestra` vêm dos registros; as outras, de `longas` e `videos_bancada`.
+ */
+export const CATEGORIAS_MIDIA = [
+  "apresentacao",
+  "na-tv",
+  "serie-entrevistas",
+  "ailow-cloud",
+  "o-que-eu-faco",
+  "chao-de-fabrica",
+  "palestra",
+] as const;
+const categoriaMidia = z.enum(CATEGORIAS_MIDIA);
+/** Foto da palestra (S7, Q32; procedimento da revisão V13 do ADR 008): quadro recortado, WebP ≤ 80 KB, alt obrigatório. */
+const esquemaFotoPalestra = z.strictObject({
+  arquivo: z.string().regex(/^\/fotos\/sindigrafica\/[a-z0-9-]+\.webp$/),
+  largura: z.number().int().positive(),
+  altura: z.number().int().positive(),
+  alt: z.string().min(10).max(300),
+  /** Quadro de origem (`<vídeo>/frame_NNNNN`, só leitura, fora do repositório). Não aparece na página. */
+  origem: z.string().regex(/^IMG_\d{4}\/frame_\d{5}$/),
+});
 export const esquemaMidia = z.strictObject({
   titulo: z.string().min(1),
   evidencias: z.array(idEvidencia),
   revisao_pedro: revisao,
+  /** Sumário (Q33): nome e uma linha "o que você vai ver e por que importa", na ordem de `CATEGORIAS_MIDIA`. */
+  categorias: z
+    .array(
+      z.strictObject({
+        id: categoriaMidia,
+        nome: z.string().min(1).max(60),
+        /** Nome curto no sumário (cabe numa linha em 390 px); sem ele, vale o `nome`. */
+        curto: z.string().min(1).max(20).optional(),
+        resumo: z.string().min(1).max(220),
+      }),
+    )
+    .length(CATEGORIAS_MIDIA.length),
   /** Os 4 registros públicos; `poster` e `videos` só apontam para arquivos já importados (ADR 008). */
   registros: z
     .array(
@@ -223,11 +265,21 @@ export const esquemaMidia = z.strictObject({
           .regex(/^\/entrevistas\/[a-z0-9-]+\.webp$/)
           .optional(),
         videos: z.array(esquemaVideo),
+        /** Q31: a entrevista completa, peça do manifesto da mídia longa (`src-pedro/conteudo/midia-longa.json`). */
+        completa: slugVideo.optional(),
+        /** Q32: fotos do registro (só a palestra). */
+        fotos: z.array(esquemaFotoPalestra).min(3).max(6).optional(),
       }),
     )
     .length(4),
-  /** Episódios da bancada que não são de um dos 4 registros (a UI decide se os mostra). */
-  videos_bancada: z.array(esquemaVideo),
+  /**
+   * As 8 peças longas (ADR 011), com a categoria, o título da página e o selo de IA da bancada (as de `na-tv` são as
+   * `completa` dos registros). A chave é `peca` (não
+   * `slug`) de propósito: `slug:` é o que a integração copia de `public/midia/`, e a peça longa não mora lá.
+   */
+  longas: z.array(z.strictObject({ peca: slugVideo, titulo: z.string().min(1), categoria: categoriaMidia, selo_ia: z.boolean() })),
+  /** Vídeos curtos da bancada (`public/midia/<slug>`) que não são de um dos 4 registros, cada um na sua categoria. */
+  videos_bancada: z.array(z.strictObject({ slug: slugVideo, titulo: z.string().min(1), categoria: categoriaMidia })),
 });
 
 export const esquemaStack = z
@@ -242,21 +294,62 @@ export const esquemaStack = z
     }),
   )
   .min(10)
-  .max(20);
+  .max(40);
 
-/** 10 certificados do LinkedIn (P02): emissor e mês/ano, sem código de credencial (D-R06). */
+const textoBilingue = z.strictObject({ pt: z.string().min(1), en: z.string().min(1) });
+
+/**
+ * 10 certificados do LinkedIn (P02): emissor e mês/ano, sem código de credencial (D-R06). Rodada 3 (Q20): `uso` diz,
+ * em uma frase, onde o curso entrou no trabalho ou o que ficou dele, só quando uma fonte do site diz isso; `prova` é a
+ * fonte dessa frase (a entrada do diário, no formato das evidências).
+ */
 export const esquemaCertificados = z.strictObject({
   prova: z.literal(PROVA_CERTIFICADOS),
   itens: z
     .array(
       z.strictObject({
         id: idEvidencia,
-        nome: z.strictObject({ pt: z.string().min(1), en: z.string().min(1) }),
+        nome: textoBilingue,
         emissor: z.string().min(1),
         emissao: z.string().regex(/^\d{4}-\d{2}$/, "AAAA-MM"),
+        uso: textoBilingue.optional(),
+        prova: z.string().regex(PROVA, "prova: feed:#NNN, https://…, dado:src/data/… ou spec:§N").optional(),
       }),
     )
     .length(10),
+});
+
+/**
+ * Rodada 3 (Q20): cursos e capacitações que não são certificados do LinkedIn (os do diário e os do harness de cursos,
+ * `D:/apps/harness/SOURCE.md` e `metodologias/INDEX.md`). `fonte` diz de onde veio o fato; `situacao` é só o que a fonte
+ * escreve (concluído, matriculado, acesso de aluno).
+ */
+export const esquemaCapacitacoes = z.strictObject({
+  itens: z
+    .array(
+      z.strictObject({
+        id: idEvidencia,
+        nome: textoBilingue,
+        instituicao: z.string().min(1),
+        quando: textoBilingue,
+        situacao: textoBilingue,
+        uso: textoBilingue.optional(),
+        prova: z.string().regex(PROVA, "prova: feed:#NNN, https://…, dado:src/data/… ou spec:§N").optional(),
+        fonte: z.string().regex(/^(feed:#\d{1,3}|harness:\S+)$/, "fonte: feed:#NNN ou harness:<arquivo>"),
+      }),
+    )
+    .min(1),
+});
+
+/**
+ * Rodada 3 (Q10): os números em destaque no topo do CV, logo abaixo do "quem sou". Cada um aponta para a evidência
+ * cuja métrica traz o número (o teste confere que o número não é escrito à mão).
+ */
+export const esquemaDestaquesCv = z.strictObject({
+  itens: z
+    .array(z.strictObject({ numero: textoBilingue, texto: textoBilingue, evidencia: idEvidencia }))
+    .min(4)
+    .max(8),
 });
 
 export const esquemaVariantes = z.record(

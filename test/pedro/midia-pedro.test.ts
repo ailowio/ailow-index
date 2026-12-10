@@ -8,19 +8,23 @@ import { arquivosDeMidia, copiarMidia, usadosPeloConteudo } from "../../scripts/
 const RAIZ = resolve(import.meta.dirname, "../..");
 
 describe("integração de mídia do pedro (D-R05)", () => {
-  it("lê do conteúdo os 10 vídeos e os 3 pôsteres, e todos existem em public/", () => {
+  // Rodada 3, S7 (D-R3-S7-05): a /midia passou a mostrar todos os curtos de public/midia; entram o pitch e o teaser
+  // P3 (importados na S1). A regra "conteúdo cita = pastas" é conferida também em test/pedro/r3-midia.test.ts.
+  it("lê do conteúdo os 12 vídeos e os 3 pôsteres, e todos existem em public/", () => {
     const { slugs, posters } = usadosPeloConteudo(RAIZ);
     expect(slugs).toEqual([
       "chao-1-dois-quadros",
       "chao-2-sinal-chegou",
       "e6-maquinas-contam-a-producao",
       "fixado-00-o-que-eu-faco",
+      "pitch-ailow-cloud",
       "reel-50-usuarios-numa-fila",
       "reel-do-talao-a-5-toques",
       "reel-o-deploy-falhou",
       "reel-venda-em-5-toques",
       "teaser-p1-improvisar-sob-pressao",
       "teaser-p2-teoria-na-pratica",
+      "teaser-p3-da-dor-ao-sistema",
     ]);
     expect(posters).toEqual(["/entrevistas/record.webp", "/entrevistas/ufc.webp", "/entrevistas/verdes-mares.webp"]);
     expect(() => arquivosDeMidia(RAIZ)).not.toThrow();

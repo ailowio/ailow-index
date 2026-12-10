@@ -22,11 +22,15 @@ async function fixarTema(page: Page, t: (typeof TEMAS)[number]) {
   }, t);
 }
 
-test("home PT e EN: quadro 16:9 de verdade, foto como pôster cobrindo o quadro, rótulo sobre ele e selo de play decorativo", async ({ page }) => {
+// Rodada 3 (Q06, D-R3-S3-02): a exceção D-R04 acabou. O quadro deixou de ser a foto com selo de play decorativo e
+// virou o <video> da apresentação A03, com o pôster próprio. A regra equivalente: 16:9 de verdade no próprio vídeo,
+// largura da coluna, razão vinda do CSS (sem CLS), pôster local cobrindo o quadro, rótulo (título e duração) dentro
+// do quadro e nenhum selo de play falso.
+test("home PT e EN: vídeo 16:9 de verdade, pôster local cobrindo o quadro, rótulo sobre ele e nenhum selo de play falso", async ({ page }) => {
   const largura = page.viewportSize()?.width ?? 0;
-  for (const [rota, rotulo] of [["/", "Apresentação em vídeo"], ["/en/", "Video introduction"]] as const) {
+  for (const [rota, rotulo] of [["/", "Apresentação"], ["/en/", "Introduction"]] as const) {
     await page.goto(rota);
-    const quadro = page.locator(".quadro-video");
+    const quadro = page.locator(".quadro-video video");
     await expect(quadro, rota).toHaveCount(1);
     const q = (await quadro.boundingBox()) as { x: number; y: number; width: number; height: number };
     expect(Math.abs(q.width / q.height - 16 / 9), rota).toBeLessThan(0.02);
@@ -40,21 +44,20 @@ test("home PT e EN: quadro 16:9 de verdade, foto como pôster cobrindo o quadro,
       expect(q.width, rota).toBeLessThanOrEqual(769);
       expect(q.width, rota).toBeGreaterThanOrEqual(700);
     }
-    // Sem CLS: a razão vem do CSS, não da imagem.
+    // Sem CLS: a razão vem do CSS (e do width/height declarados), não do pôster.
     expect(await quadro.evaluate((e) => getComputedStyle(e).aspectRatio), rota).toBe("16 / 9");
-    // A foto cobre o quadro inteiro (não é mais um quadrado ao lado do rótulo).
-    const img = (await quadro.locator("img").boundingBox()) as { width: number; height: number };
-    expect(img.width, rota).toBeGreaterThanOrEqual(q.width * 0.95);
-    expect(img.height, rota).toBeGreaterThanOrEqual(q.height * 0.95);
-    expect(await quadro.locator("img").evaluate((e) => getComputedStyle(e).objectFit), rota).toBe("cover");
-    // Rótulo dentro do quadro; selo de play só decorativo.
-    const cap = (await quadro.locator("figcaption").boundingBox()) as { x: number; y: number; width: number; height: number };
-    await expect(quadro.locator("figcaption"), rota).toHaveText(rotulo);
+    // O pôster é local e o próprio vídeo ocupa o quadro inteiro.
+    expect(await quadro.getAttribute("poster"), rota).toMatch(/^\/midia-longa\/[a-z0-9-]+\/poster\.webp$/);
+    const moldura = (await page.locator(".quadro-video").boundingBox()) as { width: number; height: number };
+    expect(q.width, rota).toBeGreaterThanOrEqual(moldura.width * 0.95);
+    // Rótulo dentro do quadro; nenhum selo de play decorativo (o player tem o seu).
+    const cap = (await page.locator(".quadro-video figcaption").boundingBox()) as { x: number; y: number; width: number; height: number };
+    await expect(page.locator(".quadro-video figcaption"), rota).toContainText(rotulo);
     expect(cap.y, rota).toBeGreaterThanOrEqual(q.y - 1);
     expect(cap.y + cap.height, rota).toBeLessThanOrEqual(q.y + q.height + 1);
     expect(cap.x + cap.width, rota).toBeLessThanOrEqual(q.x + q.width + 1);
-    await expect(quadro.locator(".quadro-play[aria-hidden='true']"), rota).toHaveCount(1);
-    await expect(page.locator("video"), rota).toHaveCount(0);
+    await expect(page.locator(".quadro-play"), rota).toHaveCount(0);
+    await expect(page.locator("video"), rota).toHaveCount(1);
   }
 });
 
@@ -112,22 +115,25 @@ for (const [rota, idioma] of [["/midia/", "pt"], ["/en/midia/", "en"]] as const)
       await expect(v, `vídeo ${i}`).toHaveAttribute("preload", "none");
       await expect(v, `vídeo ${i}`).toHaveAttribute("controls", "");
       await expect(v, `vídeo ${i}`).toHaveAttribute("playsinline", "");
-      await expect(v, `vídeo ${i}`).toHaveAttribute("poster", /^\/midia\/[a-z0-9-]+\/poster\.webp$/);
+      // Rodada 3, S7 (D-R3-S7-06): a mídia longa (ADR 011) mora em /midia-longa/; o mp4 dela entra na imagem pelo
+      // Dockerfile, não no dist, então o HEAD do vídeo vale só para o curto.
+      await expect(v, `vídeo ${i}`).toHaveAttribute("poster", /^\/midia(-longa)?\/[a-z0-9-]+\/poster\.webp$/);
       const src = (await v.locator("source").getAttribute("src")) as string;
-      expect(src, `vídeo ${i}`).toMatch(/^\/midia\/[a-z0-9-]+\/video-720p\.mp4$/);
+      expect(src, `vídeo ${i}`).toMatch(/^\/midia(-longa)?\/[a-z0-9-]+\/video-720p\.mp4$/);
       const trilha = v.locator("track[kind='captions']");
       await expect(trilha, `vídeo ${i}`).toHaveCount(1);
       const vtt = (await trilha.getAttribute("src")) as string;
-      // Os arquivos vêm do dist: pôster, legenda e vídeo respondem 200 (HEAD: não baixa o mp4).
-      for (const alvo of [src, vtt, (await v.getAttribute("poster")) as string]) {
+      // Os arquivos vêm do dist: pôster, legenda e vídeo curto respondem 200 (HEAD: não baixa o mp4).
+      const alvos = [vtt, (await v.getAttribute("poster")) as string, ...(src.startsWith("/midia/") ? [src] : [])];
+      for (const alvo of alvos) {
         expect((await page.request.head(alvo)).status(), alvo).toBe(200);
       }
     }
-    // Registros sem vídeo mostram o pôster da entrevista (Record e Verdes Mares).
-    await expect(page.locator("main li.registro img[src^='/entrevistas/']")).toHaveCount(2);
-    // A página diz que a Na TV está aqui, e existe a seção de mais vídeos.
+    // Rodada 3 (Q31): os 3 registros de TV trazem a entrevista completa (antes: pôster parado em Record e Verdes Mares).
+    await expect(page.locator("main li.registro video")).toHaveCount(3);
+    // A página diz que a Na TV está aqui; os curtos da bancada estão todos na página (antes: 8 em "Mais vídeos").
     await expect(page.locator("main")).toContainText(idioma === "pt" ? "Na TV" : "On TV");
-    await expect(page.locator("main section.mais-videos video")).toHaveCount(8);
+    await expect(page.locator('main [data-hospedagem="curta"] video')).toHaveCount(12);
     // Todos os pedidos da página, mesmo depois de achar os vídeos, seguem sem .mp4.
     expect(pedidos.some((u) => /\.mp4/.test(u))).toBe(false);
   });
