@@ -115,22 +115,25 @@ for (const [rota, idioma] of [["/midia/", "pt"], ["/en/midia/", "en"]] as const)
       await expect(v, `vídeo ${i}`).toHaveAttribute("preload", "none");
       await expect(v, `vídeo ${i}`).toHaveAttribute("controls", "");
       await expect(v, `vídeo ${i}`).toHaveAttribute("playsinline", "");
-      await expect(v, `vídeo ${i}`).toHaveAttribute("poster", /^\/midia\/[a-z0-9-]+\/poster\.webp$/);
+      // Rodada 3, S7 (D-R3-S7-06): a mídia longa (ADR 011) mora em /midia-longa/; o mp4 dela entra na imagem pelo
+      // Dockerfile, não no dist, então o HEAD do vídeo vale só para o curto.
+      await expect(v, `vídeo ${i}`).toHaveAttribute("poster", /^\/midia(-longa)?\/[a-z0-9-]+\/poster\.webp$/);
       const src = (await v.locator("source").getAttribute("src")) as string;
-      expect(src, `vídeo ${i}`).toMatch(/^\/midia\/[a-z0-9-]+\/video-720p\.mp4$/);
+      expect(src, `vídeo ${i}`).toMatch(/^\/midia(-longa)?\/[a-z0-9-]+\/video-720p\.mp4$/);
       const trilha = v.locator("track[kind='captions']");
       await expect(trilha, `vídeo ${i}`).toHaveCount(1);
       const vtt = (await trilha.getAttribute("src")) as string;
-      // Os arquivos vêm do dist: pôster, legenda e vídeo respondem 200 (HEAD: não baixa o mp4).
-      for (const alvo of [src, vtt, (await v.getAttribute("poster")) as string]) {
+      // Os arquivos vêm do dist: pôster, legenda e vídeo curto respondem 200 (HEAD: não baixa o mp4).
+      const alvos = [vtt, (await v.getAttribute("poster")) as string, ...(src.startsWith("/midia/") ? [src] : [])];
+      for (const alvo of alvos) {
         expect((await page.request.head(alvo)).status(), alvo).toBe(200);
       }
     }
-    // Registros sem vídeo mostram o pôster da entrevista (Record e Verdes Mares).
-    await expect(page.locator("main li.registro img[src^='/entrevistas/']")).toHaveCount(2);
-    // A página diz que a Na TV está aqui, e existe a seção de mais vídeos.
+    // Rodada 3 (Q31): os 3 registros de TV trazem a entrevista completa (antes: pôster parado em Record e Verdes Mares).
+    await expect(page.locator("main li.registro video")).toHaveCount(3);
+    // A página diz que a Na TV está aqui; os curtos da bancada estão todos na página (antes: 8 em "Mais vídeos").
     await expect(page.locator("main")).toContainText(idioma === "pt" ? "Na TV" : "On TV");
-    await expect(page.locator("main section.mais-videos video")).toHaveCount(8);
+    await expect(page.locator('main [data-hospedagem="curta"] video')).toHaveCount(12);
     // Todos os pedidos da página, mesmo depois de achar os vídeos, seguem sem .mp4.
     expect(pedidos.some((u) => /\.mp4/.test(u))).toBe(false);
   });
