@@ -215,10 +215,12 @@ const esquemaVideo = z.strictObject({ slug: slugVideo, titulo: z.string().min(1)
 /**
  * Rodada 3, S7 (Q33): as categorias da /midia, na ordem do sumário. A página monta cada categoria a partir daqui; o
  * id é a âncora (`#na-tv`). `na-tv` e `palestra` vêm dos registros; as outras, de `longas` e `videos_bancada`.
+ * 2026-12-11 (colheita): `reconhecimentos` (homenagens e prêmios em vídeo; a 1ª é o Sebrae Comunica 2026).
  */
 export const CATEGORIAS_MIDIA = [
   "apresentacao",
   "na-tv",
+  "reconhecimentos",
   "serie-entrevistas",
   "ailow-cloud",
   "o-que-eu-faco",

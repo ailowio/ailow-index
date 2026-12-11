@@ -78,7 +78,9 @@ describe("Q17/Q23/Q25/Q28: entradas novas da rodada 3", () => {
     const maiores = feed.map((e) => e.numero).filter((n) => n > 118);
     // S9 (D-R3-S9-01): a #128 (animações da trajetória, prevista na S5) vem logo depois, sem lacuna; regras dela em
     // test/pedro/r3-s9.test.ts.
-    expect(maiores.sort((a, b) => a - b)).toEqual([...NOVAS, 128]);
+    // 2026-12-11 (colheita, autorizado pelo Pedro): a #129 (Sebrae Comunica) vem depois, sem lacuna; regras dela em
+    // test/pedro/colheita-2026-12-11.test.ts.
+    expect(maiores.sort((a, b) => a - b)).toEqual([...NOVAS, 128, 129]);
   });
 
   it("cada entrega da rodada sem entrada ganhou exatamente uma", () => {

@@ -88,6 +88,7 @@ Prova: [certificados no LinkedIn](https://www.linkedin.com/in/pedro-fernand/deta
 
 ### Mídia e palestras
 
+- Homenagem à Copel no Sebrae Comunica 2026, eixo Reconhecimentos do Território (10/12/2026); representei a empresa no palco.
 - Palestra no Sindigráfica-CE (29/04/2026); entrevista na TV Verdes Mares (12/02/2026); reportagem na TV Cidade Record (03/10/2025); programa Experiências Inspiradoras, da UFC (05/09/2025).
 
 ### Idiomas

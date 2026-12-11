@@ -1,6 +1,6 @@
 ---
 titulo: "Media and talks"
-evidencias: ["midia-ufc-experiencias-inspiradoras", "midia-tv-record", "midia-tv-verdes-mares", "midia-palestra-sindigrafica"]
+evidencias: ["midia-ufc-experiencias-inspiradoras", "midia-tv-record", "midia-tv-verdes-mares", "midia-palestra-sindigrafica", "midia-sebrae-comunica-2026"]
 categorias:
   - id: "apresentacao"
     nome: "Introduction"
@@ -9,6 +9,9 @@ categorias:
     nome: "On TV: full interviews"
     curto: "On TV"
     resumo: "The interviews in full: explaining management, data and systems to non-technical people, with no script."
+  - id: "reconhecimentos"
+    nome: "Recognition"
+    resumo: "Copel honored by Sebrae in 2026, and the path from Sebrae intern to manager, told by me on the day of the event."
   - id: "serie-entrevistas"
     nome: "Interview series"
     resumo: "The interviews edited into episodes, each with its own teaser: from music to systems, my path in my own words."
@@ -93,6 +96,10 @@ longas:
   - peca: "tv-verdes-mares-globo"
     titulo: "Full interview"
     categoria: "na-tv"
+    selo_ia: false
+  - peca: "sebrae-comunica-2026"
+    titulo: "Sebrae Comunica 2026: from intern to manager"
+    categoria: "reconhecimentos"
     selo_ia: false
   - peca: "entrevista-p1-improvisar-sob-pressao"
     titulo: "P1 · Improvising under pressure"

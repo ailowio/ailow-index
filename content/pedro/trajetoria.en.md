@@ -120,6 +120,11 @@ marcos:
     texto: "Deployed for good at the pilot store (Marcant), on the owner's and the operator's phones; the same day, v1.14.0 brings the QR reader to the iPhone."
     evidencia: "cloud-implantacao-loja-piloto"
     prova: "feed:#108"
+  - data: "2026-12-10"
+    titulo: "Copel honored at Sebrae Comunica"
+    texto: "Represents the company on stage, in the Territory Recognition category: from intern at Sebrae, 2017 to 2019, to honoree as manager."
+    evidencia: "midia-sebrae-comunica-2026"
+    prova: "feed:#129"
 ---
 
 Managing Partner, Copel, 2015–present. Founder, Ailow, Oct 2025–present.

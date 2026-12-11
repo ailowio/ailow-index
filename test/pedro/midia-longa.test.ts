@@ -69,13 +69,15 @@ describe("manifesto da mídia longa", () => {
     ]);
   });
 
-  it("as 8 peças longas aprovadas estão no manifesto", () => {
+  // 2026-12-11 (colheita, autorizado pelo Pedro): +1 peça, o vídeo do Sebrae Comunica 2026 (master v6 aprovado).
+  it("as 9 peças longas aprovadas estão no manifesto", () => {
     expect(manifestoLongo.pecas.map((p) => p.slug)).toEqual([
       "a03-apresentacao",
       "ailow-projeto-final-master",
       "entrevista-p1-improvisar-sob-pressao",
       "entrevista-p2-teoria-na-pratica",
       "entrevista-p3-da-dor-ao-sistema",
+      "sebrae-comunica-2026",
       "tv-cidade-record",
       "tv-ufc-experiencias-inspiradoras",
       "tv-verdes-mares-globo",

@@ -720,6 +720,18 @@
     "forca_evidencia": 3
   },
   {
+    "id": "midia-sebrae-comunica-2026",
+    "data": "2026-12",
+    "titulo": "Copel homenageada no Sebrae Comunica 2026, eixo Reconhecimentos do Território",
+    "area": "Midia",
+    "stack": [],
+    "status": "producao",
+    "prova": "feed:#129",
+    "metrica": "homenagem de 10/12/2026; vídeo publicado no Instagram e no site (feed #129)",
+    "familias": ["A", "C"],
+    "forca_evidencia": 3
+  },
+  {
     "id": "formacao-ufc-administracao",
     "data": "2021-01",
     "titulo": "Administração pela UFC, formatura em 2021",

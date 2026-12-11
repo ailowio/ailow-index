@@ -54,6 +54,7 @@ RUN install -d -o 101 -g 101 -m 0755 /usr/share/nginx/pedro /usr/share/nginx/ped
     /usr/share/nginx/pedro/midia-longa/entrevista-p1-improvisar-sob-pressao \
     /usr/share/nginx/pedro/midia-longa/entrevista-p2-teoria-na-pratica \
     /usr/share/nginx/pedro/midia-longa/entrevista-p3-da-dor-ao-sistema \
+    /usr/share/nginx/pedro/midia-longa/sebrae-comunica-2026 \
     /usr/share/nginx/pedro/midia-longa/tv-cidade-record \
     /usr/share/nginx/pedro/midia-longa/tv-ufc-experiencias-inspiradoras \
     /usr/share/nginx/pedro/midia-longa/tv-verdes-mares-globo
@@ -74,6 +75,7 @@ ADD --checksum=sha256:68b39c6dfa9ae2cc0b4412bf59771551767127051f398012173fb7f57b
 ADD --checksum=sha256:447cf38649fdab2df52640741af87256d10bdd7a3140e4cb37e4179acdd38155 --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/entrevista-p1-improvisar-sob-pressao.mp4 /usr/share/nginx/pedro/midia-longa/entrevista-p1-improvisar-sob-pressao/video-720p.mp4
 ADD --checksum=sha256:ca19bca9b9fb1d14c2e6a52c8573581503e9fc8fa888bbd092adef65707f004a --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/entrevista-p2-teoria-na-pratica.mp4 /usr/share/nginx/pedro/midia-longa/entrevista-p2-teoria-na-pratica/video-720p.mp4
 ADD --checksum=sha256:9dc6be953189335c6c12b28ca17e36ba923b7b85304e44c5140f379f9eaaaef3 --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/entrevista-p3-da-dor-ao-sistema.mp4 /usr/share/nginx/pedro/midia-longa/entrevista-p3-da-dor-ao-sistema/video-720p.mp4
+ADD --checksum=sha256:50aa56bb55876b7286a4caeb3bc01acddb97346602712cc153840c005e4728ea --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/sebrae-comunica-2026.mp4 /usr/share/nginx/pedro/midia-longa/sebrae-comunica-2026/video-720p.mp4
 ADD --checksum=sha256:8e2fe94d64f0104ebe92630cbd2cd658cbbb316c6155c04e803406940ffa3eac --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/tv-cidade-record.mp4 /usr/share/nginx/pedro/midia-longa/tv-cidade-record/video-720p.mp4
 ADD --checksum=sha256:28cb28ba6dbe89c4c3d275ef4fb3c97edc1ddd3af2c8f7394ec618893cc82f05 --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/tv-ufc-experiencias-inspiradoras.mp4 /usr/share/nginx/pedro/midia-longa/tv-ufc-experiencias-inspiradoras/video-720p.mp4
 ADD --checksum=sha256:0469a75213513f3ed5f286c204f6a681fbf0f039c0fef55646198a9a6cd4302d --chown=101:101 --chmod=0644 https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/tv-verdes-mares-globo.mp4 /usr/share/nginx/pedro/midia-longa/tv-verdes-mares-globo/video-720p.mp4

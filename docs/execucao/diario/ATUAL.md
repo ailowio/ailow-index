@@ -7,6 +7,13 @@ Entradas antigas: `diario/ARQUIVO-*.md` (ler só sob demanda).
 Feito: · Números (antes -> depois): · Decisões: · Pendências para a próxima: · Verificação:
 -->
 
+### COLHEITA — 1ª rodada da skill atualizar-portfolio + PDFs do CV — 2026-12-11 — Claude Opus 5.5
+Leu: CLAUDE.md, PROTOCOLO, ADR 002/008/011, contrato bancada-site, HANDOFF/README/RETRO do Sebrae Comunica na bancada; digest mascarado da colheita (`.private/colheita/2026-12-11-18-29/`).
+Feito: `scripts/colheita.mjs` + `colheita-lib.mjs` (23 testes; canário: máscara desligada → 13 vermelhos); skill `atualizar-portfolio` em `~/.claude/skills` e `~/.cursor/skills`; `docs/pedro/colheita/` (estado + REGISTRO). Itens 1–5 autorizados: feed #129, evidência, trajetória, CV (PT/EN), /midia com a categoria "reconhecimentos" e a peça longa `sebrae-comunica-2026` (pacote gerado do master v6 aprovado: 720p 1,23 Mbps, pôster foto 04 a 20 KB, legenda PT do cut.json e EN traduzida; anexo da release `midia-longa-2026-12-10`, hash conferido no download). PDFs do CV: 5 de 6 com linhas sobrepostas na p2 (também na `main`); print sem grid nos contêineres → 0 sobreposições (PyMuPDF), mesmas páginas; guarda `cv-impressao-sem-grid.test.ts` (canário: cargo de volta a grid → vermelho). Versão 1.23.0.
+Testes antigos alterados (spec nova, autorizada): `midia-longa.test.ts` (9 peças), `r3-midia.test.ts` (21 vídeos, 8 categorias), `r3-midia.e2e.ts` (21 peças, 8 âncoras), `v09-diario.test.ts` + fixture (121 publicadas), `r3-diario.test.ts` (#129 depois da #128).
+Números: Vitest 1345 → 1385 (+23 colheita, +11 conteúdo da rodada, +6 guarda do print); peso /midia 441 de 450 KiB (o pôster a 30 KB estourava: 450,7).
+Pendências: adiados na colheita (Pulse, SGI, vídeo de lançamento: o Pedro roda a skill de novo quando ficar pronto).
+
 ### Case de gestão narrativo + linha do tempo — 2026-12-09 — Claude Sonnet 5.5
 Leu: CLAUDE.md, PROTOCOLO, `.private/cases/gestao-aquisicao-relayout/` (prompt, inventário, transcrição), esquemas, testes de conteúdo, paridade e build do pedro.
 Feito (branch `docs/case-gestao-narrativo`, worktree `D:/apps/_wt-case-gestao`, sem commit): case de gestão em `formato: narrativo` (9 capítulos PT/EN) com linha do tempo de 10 marcos, ícones SVG de traço e animação CSS por rolagem (sem JS); feed #107 (só pedro, prova privada); 3 evidências novas e 2 reforçadas; marco da trajetória com a prova nova; PDFs do CV regenerados.

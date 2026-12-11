@@ -88,6 +88,7 @@ Proof: [certificates on LinkedIn](https://www.linkedin.com/in/pedro-fernand/deta
 
 ### Media and talks
 
+- Copel honored at Sebrae Comunica 2026, Territory Recognition category (Dec 10, 2026); I represented the company on stage.
 - Talk at Sindigráfica-CE (Apr 29, 2026); TV Verdes Mares interview (Feb 12, 2026); TV Cidade Record report (Oct 3, 2025); the Experiências Inspiradoras program, from UFC (Sep 5, 2025).
 
 ### Languages

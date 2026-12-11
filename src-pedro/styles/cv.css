@@ -486,10 +486,18 @@ article.cv .cv-lista li {
  * pequena no cabeçalho (rodada 3, Q12: pedido do Pedro), como imagem que não interrompe o texto.
  */
 @media print {
+  /* 2026-12-11: no papel, nada de grid nos contêineres que atravessam a quebra de página (artigo, seção, cargo, linha
+     dos itens, blocos da formação). Com grid, um item `break-inside: avoid` que pula de página fazia o Chromium desenhar
+     o irmão seguinte por cima (5 dos 6 PDFs). Em bloco, o `gap` vira margem entre filhos.
+     Guarda: test/pedro/cv-impressao-sem-grid.test.ts. */
   article.cv {
-    gap: 2.5mm;
+    display: block;
     font-size: 9.5pt;
     line-height: 1.3;
+  }
+
+  article.cv > * + * {
+    margin-block-start: 2.5mm;
   }
 
   /* Variantes (D-R13: até 2 páginas): no papel ficam o foco e os fatos; os números do topo e as frases de uso dos
@@ -501,12 +509,16 @@ article.cv .cv-lista li {
 
   /* A seção inteira não pode ser indivisível (a experiência é a mais longa): só cada item e cada grupo evitam quebra. */
   article.cv .cv-secao {
-    gap: 1.5mm;
+    display: block;
     break-inside: auto;
   }
 
+  article.cv .cv-secao > * + * {
+    margin-block-start: 1.5mm;
+  }
+
   article.cv .cv-secao > h2 {
-    inline-size: auto;
+    inline-size: fit-content;
     font-size: 12pt;
     padding-block-end: 0.5mm;
     border-block-end: 0.4mm solid #000;
@@ -668,7 +680,11 @@ article.cv .cv-lista li {
   }
 
   article.cv .cv-cargo {
-    gap: 1mm;
+    display: block;
+  }
+
+  article.cv .cv-cargo > * + * {
+    margin-block-start: 1mm;
   }
 
   article.cv .cv-cargo + .cv-cargo {
@@ -696,9 +712,13 @@ article.cv .cv-lista li {
   }
 
   article.cv .cv-linha {
-    gap: 1.5mm;
+    display: block;
     padding: 0;
     border: 0;
+  }
+
+  article.cv .cv-linha > * + * {
+    margin-block-start: 1.5mm;
   }
 
   article.cv .cv-item {
@@ -751,7 +771,11 @@ article.cv .cv-lista li {
   }
 
   article.cv .cv-secao .cv-bloco {
-    gap: 0.5mm;
+    display: block;
+  }
+
+  article.cv .cv-secao .cv-bloco > * + * {
+    margin-block-start: 0.5mm;
   }
 
   article.cv .cv-bloco + .cv-bloco {
