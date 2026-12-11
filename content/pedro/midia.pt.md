@@ -1,6 +1,6 @@
 ---
 titulo: "Mídia e palestras"
-evidencias: ["midia-ufc-experiencias-inspiradoras", "midia-tv-record", "midia-tv-verdes-mares", "midia-palestra-sindigrafica"]
+evidencias: ["midia-ufc-experiencias-inspiradoras", "midia-tv-record", "midia-tv-verdes-mares", "midia-palestra-sindigrafica", "midia-sebrae-comunica-2026"]
 categorias:
   - id: "apresentacao"
     nome: "Apresentação"
@@ -9,6 +9,9 @@ categorias:
     nome: "Na TV: entrevistas completas"
     curto: "Na TV"
     resumo: "As entrevistas na íntegra: explicar gestão, dados e sistema para quem não é técnico, sem roteiro."
+  - id: "reconhecimentos"
+    nome: "Reconhecimentos"
+    resumo: "A Copel homenageada pelo Sebrae em 2026 e o caminho de estagiário do Sebrae a gestor, contado por mim no dia do evento."
   - id: "serie-entrevistas"
     nome: "Série Entrevistas"
     resumo: "As entrevistas editadas em episódios, cada um com o seu teaser: da música ao sistema, a trajetória contada por mim."
@@ -93,6 +96,10 @@ longas:
   - peca: "tv-verdes-mares-globo"
     titulo: "Entrevista completa"
     categoria: "na-tv"
+    selo_ia: false
+  - peca: "sebrae-comunica-2026"
+    titulo: "Sebrae Comunica 2026: de estagiário a gestor"
+    categoria: "reconhecimentos"
     selo_ia: false
   - peca: "entrevista-p1-improvisar-sob-pressao"
     titulo: "P1 · Improvisar sob pressão"

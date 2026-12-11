@@ -34,17 +34,18 @@ const todos = (idioma: (typeof IDIOMAS)[number]) =>
   montarMidia(dadosDe(idioma), idioma, pecasLongas, curtas).categorias.flatMap((c) => c.videos);
 
 describe("/midia: todas as peças prontas, cada uma uma vez (Q30/Q38/C02)", () => {
-  it("o manifesto tem as 8 longas e public/midia os 12 curtos (o universo do teste)", () => {
-    expect(slugsLongos).toHaveLength(8);
+  // 2026-12-11 (colheita, autorizado pelo Pedro): +1 longa (sebrae-comunica-2026): 9 longas, 21 vídeos.
+  it("o manifesto tem as 9 longas e public/midia os 12 curtos (o universo do teste)", () => {
+    expect(slugsLongos).toHaveLength(9);
     expect(pastasCurtas).toHaveLength(12);
     expect([...curtas.keys()].sort()).toEqual(pastasCurtas);
   });
 
   for (const idioma of IDIOMAS) {
-    it(`${idioma}: conjunto da página = manifesto + pastas (20 vídeos), sem repetição`, () => {
+    it(`${idioma}: conjunto da página = manifesto + pastas (21 vídeos), sem repetição`, () => {
       const slugs = todos(idioma).map((v) => v.slug);
-      expect(slugs).toHaveLength(20);
-      expect(new Set(slugs).size).toBe(20);
+      expect(slugs).toHaveLength(21);
+      expect(new Set(slugs).size).toBe(21);
       expect([...slugs].sort()).toEqual([...slugsLongos, ...pastasCurtas].sort());
     });
 
@@ -92,11 +93,15 @@ describe("/midia: sumário por categoria (Q33)", () => {
   for (const idioma of IDIOMAS) {
     const modelo = montarMidia(dadosDe(idioma), idioma, pecasLongas, curtas);
 
-    it(`${idioma}: as 7 categorias na ordem, com a contagem de cada uma`, () => {
+    // 2026-12-11 (colheita, autorizado pelo Pedro): 8ª categoria, "reconhecimentos", logo depois de "na-tv", com o
+    // vídeo do Sebrae Comunica 2026 (não é entrevista de TV nem palestra: não cabe nos registros).
+    it(`${idioma}: as 8 categorias na ordem, com a contagem de cada uma`, () => {
       expect(modelo.categorias.map((c) => c.id)).toEqual([...CATEGORIAS_MIDIA]);
+      expect(CATEGORIAS_MIDIA.slice(0, 3)).toEqual(["apresentacao", "na-tv", "reconhecimentos"]);
       expect(Object.fromEntries(modelo.categorias.map((c) => [c.id, c.videos.length || c.fotos]))).toEqual({
         apresentacao: 1,
         "na-tv": 3,
+        reconhecimentos: 1,
         "serie-entrevistas": 6,
         "ailow-cloud": 6,
         "o-que-eu-faco": 2,

@@ -120,6 +120,11 @@ marcos:
     texto: "Implantado de vez na loja piloto (Marcant), no celular do dono e do operador; no mesmo dia, a v1.14.0 leva o leitor de QR ao iPhone."
     evidencia: "cloud-implantacao-loja-piloto"
     prova: "feed:#108"
+  - data: "2026-12-10"
+    titulo: "Copel homenageada no Sebrae Comunica"
+    texto: "Representa a empresa no palco, no eixo Reconhecimentos do Território: do estágio no Sebrae, de 2017 a 2019, à homenagem como gestor."
+    evidencia: "midia-sebrae-comunica-2026"
+    prova: "feed:#129"
 ---
 
 Sócio-gestor, Copel, 2015–atual. Fundador, Ailow, out/2025–atual.

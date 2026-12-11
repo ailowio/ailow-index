@@ -112,6 +112,33 @@
       "fatos": []
     },
     {
+      "slug": "sebrae-comunica-2026",
+      "titulo": "Sebrae Comunica 2026: de estagiário a gestor",
+      "tipo": "institucional",
+      "formato": "9:16",
+      "duracao_s": 161.3,
+      "data": "2026-12-10",
+      "aprovado_em": "2026-12-10",
+      "bytes": 24737723,
+      "sha256": "50aa56bb55876b7286a4caeb3bc01acddb97346602712cc153840c005e4728ea",
+      "url": "https://github.com/ailowio/ailow-index/releases/download/midia-longa-2026-12-10/sebrae-comunica-2026.mp4",
+      "src": "/midia-longa/sebrae-comunica-2026/video-720p.mp4",
+      "poster": "/midia-longa/sebrae-comunica-2026/poster.webp",
+      "legendas": [
+        {
+          "idioma": "pt",
+          "src": "/midia-longa/sebrae-comunica-2026/legenda.pt.vtt"
+        },
+        {
+          "idioma": "en",
+          "src": "/midia-longa/sebrae-comunica-2026/legenda.en.vtt"
+        }
+      ],
+      "fatos": [
+        "#129"
+      ]
+    },
+    {
       "slug": "tv-cidade-record",
       "titulo": "TV Cidade Record: entrevista completa",
       "tipo": "entrevista",

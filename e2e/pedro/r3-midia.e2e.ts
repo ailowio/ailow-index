@@ -36,10 +36,11 @@ async function fixarTema(page: Page, t: (typeof TEMAS)[number]) {
 }
 
 for (const [rota, idioma] of ROTAS) {
-  test(`${rota}: as 20 peças (manifesto + public/midia), cada uma uma vez; FDS Ubajara e Tiozão fora`, async ({ page }) => {
+  // 2026-12-11 (colheita, autorizado pelo Pedro): +1 longa (sebrae-comunica-2026) = 21 peças.
+  test(`${rota}: as 21 peças (manifesto + public/midia), cada uma uma vez; FDS Ubajara e Tiozão fora`, async ({ page }) => {
     await page.goto(rota);
     const slugs = await page.locator("main [data-peca]").evaluateAll((els) => els.map((e) => e.getAttribute("data-peca") as string));
-    expect(ESPERADO).toHaveLength(20);
+    expect(ESPERADO).toHaveLength(21);
     expect([...slugs].sort()).toEqual(ESPERADO);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(slugs.filter((s) => /ubajara|tiozao|thai/.test(s))).toEqual([]);
@@ -77,7 +78,7 @@ for (const [rota, idioma] of ROTAS) {
   test(`${rota}: todo <video> com preload none, pôster, width/height, 1 legenda PT e a do idioma da página ligada`, async ({ page }) => {
     await page.goto(rota);
     const videos = page.locator("main video");
-    await expect(videos).toHaveCount(20);
+    await expect(videos).toHaveCount(21);
     const dados = await videos.evaluateAll((els) =>
       els.map((v) => ({
         slug: v.closest("[data-peca]")?.getAttribute("data-peca"),
@@ -148,12 +149,22 @@ for (const [rota, idioma] of ROTAS) {
     await expect(page.locator(".selo-ia")).toHaveCount(13);
   });
 
-  test(`${rota}: sumário com 7 âncoras válidas e contagem certa; toda âncora da página existe`, async ({ page }) => {
+  // 2026-12-11 (colheita, autorizado pelo Pedro): 8ª âncora, #reconhecimentos, depois de #na-tv.
+  test(`${rota}: sumário com 8 âncoras válidas e contagem certa; toda âncora da página existe`, async ({ page }) => {
     await page.goto(rota);
     const links = page.locator("nav.sumario-midia a");
-    await expect(links).toHaveCount(7);
+    await expect(links).toHaveCount(8);
     const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute("href")));
-    expect(hrefs).toEqual(["#apresentacao", "#na-tv", "#serie-entrevistas", "#ailow-cloud", "#o-que-eu-faco", "#chao-de-fabrica", "#palestra"]);
+    expect(hrefs).toEqual([
+      "#apresentacao",
+      "#na-tv",
+      "#reconhecimentos",
+      "#serie-entrevistas",
+      "#ailow-cloud",
+      "#o-que-eu-faco",
+      "#chao-de-fabrica",
+      "#palestra",
+    ]);
     // Contagem do sumário = peças dentro de cada seção.
     for (const h of hrefs) {
       const id = (h as string).slice(1);
@@ -170,7 +181,7 @@ for (const [rota, idioma] of ROTAS) {
     );
     expect(quebradas).toEqual([]);
     // Sem JS: a âncora leva à seção.
-    await links.nth(6).click();
+    await links.nth(7).click();
     await expect(page).toHaveURL(/#palestra$/);
     await expect(page.locator("section#palestra")).toBeInViewport();
   });

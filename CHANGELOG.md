@@ -4,6 +4,18 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-11
+
+Primeira colheita do portfólio (skill `atualizar-portfolio`): itens 1 a 5 autorizados pelo Pedro em 11/12 (`docs/pedro/colheita/REGISTRO.md`).
+
+### Adicionado
+- **Sebrae Comunica 2026 (10/12/2026, Copel homenageada no eixo Reconhecimentos do Território):** entrada #129 no diário (prova pública: o post do Instagram), evidência `midia-sebrae-comunica-2026`, marco na trajetória e linha no CV (PT e EN).
+- **Mídia:** categoria nova "Reconhecimentos" com o vídeo do dia (2 min 41 s, 9:16, legendas em português e inglês), hospedado no próprio site como as outras peças longas (anexo da release `midia-longa-2026-12-10`, conferido por checksum na imagem). A página passa a ter 21 vídeos em 8 categorias.
+- **Colheita do portfólio:** `scripts/colheita.mjs` varre, desde a última análise (`docs/pedro/colheita/estado.json`), as conversas do Cursor e do Claude Code de todos os projetos, o git dos repositórios tocados e a bancada de vídeo, e grava um digest mascarado em `.private/` (fora do git). A data só avança depois da decisão do Pedro.
+
+### Corrigido
+- **PDFs do CV com texto sobreposto:** na página 2, o cargo seguinte era impresso por cima do fim do anterior (5 dos 6 PDFs, também na `main`). No papel, o artigo, as seções, o cargo e a lista de itens deixam de ser grid e o espaçamento vira margem; os 6 PDFs foram regenerados, com 0 linhas sobrepostas medidas e o mesmo número de páginas.
+
 ## [1.22.1] - 2026-12-10
 
 ### Corrigido
