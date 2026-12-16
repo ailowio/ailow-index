@@ -1,32 +1,32 @@
 {
   "pedro-fernandes-cv-pt.pdf": {
     "rota": "/cv/",
-    "fonte_sha256": "c4320be44a9ad1885f1e1669752e23df0ce432767872233921822b264d6555b1",
+    "fonte_sha256": "0110196f3c22575dd1022edb71acad94fc357e722ac0377daa227717fd79cfd2",
     "paginas": 3
   },
   "pedro-fernandes-cv-en.pdf": {
     "rota": "/en/cv/",
-    "fonte_sha256": "ca7a80a6d86849e436897082e9b2f80f886e80472b4457f7fe74315cab9d49d3",
+    "fonte_sha256": "cb341eb95d2e0229609e23331beb1260c2c5b9e73f3d12e40420aaa6dafe150a",
     "paginas": 3
   },
   "pedro-fernandes-cv-pt-fde.pdf": {
     "rota": "/cv/fde/",
-    "fonte_sha256": "8c2318ceca417b9946c643aaf5223e3736dac0d2f03f4e7c4009c5d63ad2b9bf",
+    "fonte_sha256": "dc53816573e22dc87b66ea8eb6df13775f10ff17b6f1eb138d4daecdc0cc7faa",
     "paginas": 2
   },
   "pedro-fernandes-cv-pt-iiot.pdf": {
     "rota": "/cv/iiot/",
-    "fonte_sha256": "ca66ef041b9c4d4699700019a632414264192d629f8b19f3acd18f1fc3dd08a8",
+    "fonte_sha256": "1435d64cca4493fd482d5c2f6247a895244414e317297a9f676cf79ac94a9b91",
     "paginas": 2
   },
   "pedro-fernandes-cv-pt-produto.pdf": {
     "rota": "/cv/produto/",
-    "fonte_sha256": "290c0d4050afd6861f61528ecb53757ba72450f813c2f739f1be7cfe6a760cc4",
+    "fonte_sha256": "0bdebdd9145fc0c814149d867a456c035d9e6d417ec4f638a17060000d6d217b",
     "paginas": 2
   },
   "pedro-fernandes-cv-pt-automacao.pdf": {
     "rota": "/cv/automacao/",
-    "fonte_sha256": "e83fe142e0a49eaea0e2eca2fe2730a5892c7e54f478c833ce38840eb263c2fb",
+    "fonte_sha256": "beb9308b013d0fc39e7bec18214dffc770b0537504e39a36870407dacf67c5f6",
     "paginas": 2
   }
 }

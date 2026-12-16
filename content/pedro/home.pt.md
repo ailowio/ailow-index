@@ -1,31 +1,39 @@
 ---
-headline: "Builder de produto: levo software e IA da ideia à produção na indústria e no comércio"
-subheadline: "Fundador da Ailow desde out/2025 · Sócio-gestor da Copel, indústria gráfica e têxtil da família, desde 2015 · Fortaleza-CE"
+headline: "Gestor que desenvolve tecnologia."
+subheadline: "Na Copel, sou sócio-gestor de uma indústria gráfica e têxtil. Na Ailow, desenvolvo e implanto software para a indústria e o varejo. Acompanho o trabalho de quem usa o sistema, escrevo o código e volto para conferir o que mudou."
+primeira_prova: "Na fábrica, eu precisava saber quem produziu cada pedido, em qual máquina e quando. Desenvolvi o SGI para reunir essas informações e conectar produção, vendas e financeiro."
+descricao: "Pedro Fernandes, gestor que desenvolve tecnologia: sócio-gestor da Copel e fundador da Ailow, em Fortaleza-CE."
+acoes:
+  projetos: "Ver projetos"
+  conversa: "Falar comigo"
 formacao:
   - "Administrador (UFC, 2021)"
   - "MBA em Gestão Empresarial (FGV, 2025)"
-  - "Engenharia de Software (FullCycle, 2026)"
+  - "Formação FullCycle - Engenharia de Software (Geração Tech, 2026)"
 provas:
   - nome: "Ailow Cloud"
-    o_que_e: "SaaS multiempresa para lojistas, em produção com uma loja piloto de moda íntima"
-    numero: "v1.0.0 em produção em 13/11/2026"
+    pergunta: "Como registrar uma venda no balcão pelo celular?"
+    o_que_e: "Rascunhei a venda no papel com o dono da loja piloto, no Centro Fashion, e ajustei o fluxo a cada rodada."
+    numero: "No celular do dono e do operador desde 09/12/2026"
     icone: "cloud"
-    titulo: "Ailow Cloud: discovery com a loja piloto em 26 a 29/10/2026 e v1.0.0 em produção em 13/11/2026"
-    evidencia: "cloud-v1-0-0-producao"
+    titulo: "Ailow Cloud: implantado na loja piloto em 09/12/2026, no celular do dono e do operador"
+    evidencia: "cloud-implantacao-loja-piloto"
     rota: "/cases/ailow-cloud-saas"
   - nome: "Ailow Pulse"
-    o_que_e: "IoT que conta a produção das máquinas da fábrica, do sensor ao painel"
+    pergunta: "O painel conta o que o tear produz?"
+    o_que_e: "Um sensor em cada máquina manda os pulsos ao software; a contagem só vale depois de conferida à mão, em campo."
     numero: "27 máquinas com sensor em 01/12/2026"
     icone: "pulse"
     titulo: "Pulse: novo piloto de sensores de produção na fábrica, com 27 máquinas cadastradas em 01/12/2026"
     evidencia: "pulse-piloto-novo-fabrica"
     rota: "/cases/pulse-iot-industrial"
   - nome: "SGI Copel"
-    o_que_e: "ERP próprio da fábrica: financeiro, estoque e NF-e"
-    numero: "mais de 20 Edge Functions de NF-e própria, em ago/2026"
+    pergunta: "Quem produziu este pedido?"
+    o_que_e: "Quem planeja busca o pedido e acompanha, num só painel, a produção e as demandas de estoque ligadas a ele."
+    numero: "Painel do pedido levado à versão nova em nov/2026"
     icone: "sgi"
-    titulo: "SGI: NF-e própria com mais de 20 Edge Functions de integração, escritas em agosto de 2026"
-    evidencia: "sgi-nfe-brasil-nfe"
+    titulo: "SGI: busca, painel do pedido e demandas de estoque levados à versão nova da Produção Têxtil em novembro de 2026"
+    evidencia: "sgi-producao-textil-paridade-pcp"
     rota: "/cases/sgi-financeiro-nfe-conciliacao"
 ctas:
   cv: "/cv"
@@ -35,19 +43,19 @@ ctas:
 
 ## Por onde começar
 
-Procuro funções de Forward Deployed Engineer e AI Solutions, Industrial IoT, automação e IA aplicada e produto de ERP e back-office. O que ainda não tenho, está dito em cada página abaixo, com o plano.
+Escolha um projeto para conhecer o problema, as decisões que tomei e como testei a solução.
 
-- [Forward Deployed Engineer / AI Solutions](/para/fde)
-- [Industrial IoT](/para/iiot)
-- [Automação e IA aplicada](/para/automacao)
-- [Product Manager de ERP e back-office](/para/produto)
+- [Implantação junto ao cliente](/para/fde): do primeiro dia na operação ao sistema em uso.
+- [IoT industrial](/para/iiot): sensor, software e conferência em campo.
+- [Automação e IA aplicada](/para/automacao): fluxos e agentes que a equipe usa no dia a dia.
+- [Produto de ERP e back-office](/para/produto): financeiro, fiscal, estoque e produção no mesmo sistema.
 
 ## Como trabalho
 
-Levo produto de software e IA da ideia à produção na indústria e no comércio: ouço quem vai usar, entendo o processo, desenho, escrevo, meço, coloco no ar e volto quando algo quebra. No comércio, com o Ailow Cloud, um SaaS multiempresa para lojistas que roda com uma loja piloto de moda íntima desde a v1.0.0, em 13/11/2026. Na indústria, com o Ailow Pulse, que conta a produção das máquinas e levou o p95 dos cartões de 400 a 480 ms para 155 a 222 ms, e com o SGI, o ERP que a equipe da Copel usa no dia a dia.
+Entrei na Copel em 2015, no suporte à operação. Hoje sou sócio-gestor. Em nov/2024 precisei decidir se comprávamos uma concorrente: fiz o estudo de viabilidade com um critério fixado antes, valor presente líquido maior que zero, usando o que aprendi no MBA da FGV. Em 2025 reorganizei a fábrica com o Sebrae e o SENAI, e o gorgurão passou a percorrer 34,18 m em vez de 110,41 m. O relatório de processos que veio depois pediu para digitalizar os registros, e dali nasceu o SGI. Está no [case de gestão](/cases/gestao-aquisicao-relayout).
 
-Antes do código veio a gestão. Desde 2015 estou na Copel, a indústria gráfica e têxtil da minha família, hoje como sócio-gestor: foi ali que aprendi operação e que construí os sistemas que a equipe usa. Em nov/2024 decidi a compra de uma concorrente com um estudo de viabilidade (VPL maior que zero como critério), feito com o que aprendi no MBA da FGV. Em 2025 refiz o layout da fábrica com o Sebrae e o SENAI: o gorgurão passou a percorrer 34,18 m em vez de 110,41 m. O relatório de processos que veio depois pediu para digitalizar, e dele nasceu o SGI. Está tudo no [case de gestão](/cases/gestao-aquisicao-relayout).
+Antes de escrever o código, acompanho quem vai usar o sistema. Quando quem planeja a produção continuava no módulo antigo, olhei o que ela fazia no mês anterior, levei o que faltava para a versão nova e escrevi um guia comparando, tarefa por tarefa, o jeito antigo e o novo. Fundei a Ailow em out/2025 a partir dessas necessidades da Copel; o mesmo método levou o Ailow Cloud a uma loja.
 
-A automação começou em 17/02/2025, com uma VPS e o n8n: a primeira API (Conta Azul), o primeiro PCP da Copel, no Asana, e os agentes de IA. O Agente SGI responde com dados do banco e só dá número com fonte; num eval de 107 perguntas, o acerto foi de 80,4% para 98,1%. O caminho está no [case do n8n](/cases/agentes-ia-operacao). A Ailow nasceu dessas necessidades da Copel.
+A IA entra onde a equipe pergunta. O Agente SGI responde às consultas sobre o sistema com os dados do banco e mostra de onde veio cada número; num teste com 107 perguntas, o acerto subiu de 80,4% para 98,1%. Ele ainda está em validação. O caminho está no [case de automação e IA](/cases/agentes-ia-operacao).
 
-As falhas estão nos cases, com o que quebrou e o que mudei: subcontagem e reinício em loop do firmware, requisito de latência reprovado em três rodadas, um MVP de oito teares desmontado e a LINA, um agente de atendimento que não pegou.
+O que não deu certo também está nos cases: a contagem dos sensores que ficou abaixo do real depois de dias de operação, um requisito de tempo de resposta que reprovou em três rodadas, um primeiro piloto de oito teares que desmontei e a LINA, um agente de atendimento que os clientes não adotaram.

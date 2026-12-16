@@ -101,6 +101,12 @@ export type Evidencia = z.infer<typeof esquemaEvidencia>;
 export const esquemaHome = z.strictObject({
   headline: z.string().min(1),
   subheadline: z.string().min(1),
+  /** Revisão de 2026-12-15: o problema de quem usa o sistema, logo abaixo do subtítulo. */
+  primeira_prova: z.string().min(1).max(220),
+  /** Descrição curta para metadados e compartilhamento (o subtítulo passou de 160 caracteres). */
+  descricao: z.string().min(1).max(160),
+  /** Ação principal (casos, em /cases) e secundária (e-mail de `ctas`); só os rótulos moram aqui. */
+  acoes: z.strictObject({ projetos: z.string().min(1).max(24), conversa: z.string().min(1).max(24) }),
   /** Rodada 3 (Q08): linha de formação logo abaixo do "Fundador da Ailow"; só fatos do CV (travado no teste). */
   formacao: z.array(z.string().min(1)).min(1).max(4),
   revisao_pedro: revisao,
@@ -108,6 +114,8 @@ export const esquemaHome = z.strictObject({
     .array(
       z.strictObject({
         nome: z.string().min(1),
+        /** Revisão de 2026-12-15: a pergunta de quem usa o sistema abre o cartão. */
+        pergunta: z.string().min(1).max(60).regex(/\?$/, "pergunta: termina com ?"),
         o_que_e: z.string().min(1).max(110),
         numero: z.string().regex(/\d/, "numero: precisa conter um número"),
         icone: z.enum(ICONES_PROVA),

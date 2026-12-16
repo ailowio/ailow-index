@@ -27,12 +27,10 @@ requisitos:
 cases: ["agentes-ia-operacao", "sgi-financeiro-nfe-conciliacao", "pulse-iot-industrial"]
 ---
 
-The requirements above come from the description of an Automations Developer job that I read (only the first page of the form). The only partial coverage is the last one: I have created agents, but I have no specific evidence of testing, refactoring and documenting the n8n workflows.
+Automation started at Copel, where orders did not reach the production planner on their own. One concrete case of applied AI: the SGI Agent answers questions about the system with data from the database and shows where each number came from. The list above shows what I have done in each part, with the evidence; the only partial item is the last one, because I created the agents but have no evidence yet of testing, refactoring and documenting the n8n workflows.
 
-## What is still missing and the plan
+## Current limits
 
-| Gap | What I do | Evidence that goes on this site | Deadline |
-|---|---|---|---|
-| Volume of agent use | Count queries per week to the Production Agent and who reads the daily summary | Update to the "AI agents in operation" case numbers | Next 60 days |
-| Workflow tests and documentation | Document and test the existing flows and publish the method | Diary entry | Next 60 days |
-| SGI Agent eval | Check the eval and publish the numbers | Update to the case and the diary entry | Jan 7, 2027 |
+- Usage volume: I have not yet measured how many queries per week the Production Agent receives or who reads the daily summary.
+- Workflows: the existing flows do not yet have published tests or documentation.
+- SGI Agent: it is still being validated.

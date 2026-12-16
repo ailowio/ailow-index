@@ -1,6 +1,6 @@
 ---
 nome: "Pedro Fernandes"
-headline: "Product builder: I take software and AI from idea to production in industry and commerce"
+headline: "I manage operations and build the software behind them."
 localizacao: "Fortaleza-CE"
 linkedin: "https://www.linkedin.com/in/pedro-fernand/"
 email: "pedrovictorfer@gmail.com"
@@ -9,9 +9,9 @@ site: "https://pedro.ailow.com.br"
 
 ## Summary
 
-I take software and AI from idea to production in industry and commerce. I have been managing partner of Copel, my family's printing and textile manufacturer, since 2015; in Oct 2025 I founded Ailow to solve its operational pains with systems, and the first product for another company already runs in a store.
+I joined Copel, my family's printing and textile manufacturer, in 2015, supporting the operation; today I am a managing partner. In Oct 2025 I founded Ailow to solve that operation's needs with systems, and the first product for another company is already in use at a pilot store.
 
-I am looking for Forward Deployed Engineer and AI Solutions, Industrial IoT, automation and applied AI, and ERP product roles.
+I work alongside the people who use the system: I follow their routine, write the code, put it into use and go back to check what changed. Each item below shows the problem, what I did and the result, with its proof.
 
 ## Skills
 
@@ -55,7 +55,7 @@ I learned to program by automating Copel's routine in n8n, on a Linux server I r
 - **Problem:** Copel had no production planning (PCP): the order was created in Conta Azul, the ERP at the time, and did not reach the person planning production on its own. **What I did:** I installed n8n on my VPS and connected the first API, Conta Azul's, through OAuth 2.0 (Mar 20, 2025). Every 5 minutes the flow fetched new orders and created in Asana one task per order and one subtask per item, for the person in charge of PCP. **Result:** Copel's first PCP, orchestrated by API, ran in 2025 until SGI took over that part; the name Ailow, artificial intelligence with low-code, comes from this phase. ([case](/en/cases/agentes-ia-operacao) · ev:vps-servidor-proprio · ev:n8n-conta-azul-api · ev:n8n-pcp-asana)
 - **Problem:** management needed production and finance numbers day to day, and the report depended on someone putting it together. **What I did:** a Production Agent on Telegram that queries the looms' production database; a daily management summary in n8n; an audio transcriber; and, in finance, Pix alerts in the sales group, payroll receipts and bank slip management. Before them, LINA, a customer service agent on WhatsApp with RAG and about 14 flows, got no adoption: customers preferred the portal, and it was with her that I learned to write a good prompt. **Result:** Production Agent active since Jan 22, 2026, daily summary since Jul 3, 2026 and the transcriber in daily use since Oct 10, 2025; LINA was discontinued and the lesson was recorded. ([case](/en/cases/agentes-ia-operacao) · ev:agente-producao-telegram · ev:agente-resumo-diario-n8n · ev:agente-lina-whatsapp-rag)
 
-### Managing Partner, Copel (printing and textile manufacturer, family company), 2015–present
+### Copel (printing and textile manufacturer, family company): managing partner today, 2015–present
 
 I joined in May 2015, supporting the factory's day-to-day. Before writing code for the factory, I managed it: it was management that asked for the code.
 

@@ -33,7 +33,7 @@ At the pilot store, every sale went through three tools: the paper sales pad, th
 - **Contract first:** Fastify API with an OpenAPI 3.1 contract and Zod validation; contract tests with Spectral and Schemathesis.
 - **RLS per company** in Postgres: isolation lives in the database, not only in the application.
 - **Security CI from the first version:** verify, gitleaks, Semgrep, SCA and Trivy (Nov 10, 2026).
-- **Simple infrastructure:** Docker Swarm with Traefik and nginx. Cost: no managed cloud or IaC (a gap I declare at /en/para/fde).
+- **Simple infrastructure:** Docker Swarm with Traefik and nginx. Cost: no managed cloud or IaC (a limit I declare at /en/para/fde).
 - **Modeling as the grid axis (v1.10.0), decided in an ADR:** Slim and Plus become an axis tied only to the categories that use it, and cost can be set per variation. I also decided, in an ADR, the company's business hours per weekday (ADR 022).
 - **Only the postal code leaves the system (ADR 021).** In v1.13.0 the customer form gained tax ID, birthday and address by postal code; the ViaCEP lookup carries only the postal code, and if the service is down the address is filled in by hand.
 - **PWA with a shell-only service worker.** The app is installable and opens its shell offline, but nothing from the API (session, users, company) goes through the service worker or into the cache.

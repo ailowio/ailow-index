@@ -127,7 +127,7 @@ marcos:
     prova: "feed:#129"
 ---
 
-Managing Partner, Copel, 2015–present. Founder, Ailow, Oct 2025–present.
+Copel, 2015–present, managing partner today. Founder, Ailow, Oct 2025–present.
 
 I joined Copel (a printing and textile manufacturer, my family's company) in May 2015, starting in day-to-day support on the factory floor, after a first job at a digital print shop in 2014 to learn the process. I graduated in Business Administration from UFC in 2021. In Nov 2024 I decided on the acquisition of a competitor, with a feasibility study; in 2025 I redid the factory layout with Sebrae and SENAI. In Oct 2025 I founded Ailow, and in Dec 2025 I made the first SGI commit.
 

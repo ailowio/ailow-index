@@ -640,6 +640,33 @@ a {
   color: var(--texto-2);
 }
 
+/* Revisão de 2026-12-15: a primeira prova (o problema de quem usa o sistema) e as duas ações da abertura. */
+.primeira-prova {
+  text-wrap: pretty;
+  max-inline-size: 60ch;
+  padding-inline-start: var(--espaco-2);
+  border-inline-start: var(--traco-fino) solid var(--acento);
+  text-align: start;
+}
+
+.acoes-home {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-2);
+  inline-size: 100%;
+}
+
+/* Celular: empilhadas, largura total (L-0015: nada de dois rótulos lado a lado em 360 px). */
+@media (max-width: 47.99rem) {
+  .acoes-home {
+    flex-direction: column;
+  }
+
+  .acoes-home > a {
+    inline-size: 100%;
+  }
+}
+
 /* Q08 (rodada 3): linha de formação logo abaixo do "Fundador da Ailow", com o rótulo como os chips do site. */
 .formacao {
   text-wrap: pretty;
@@ -969,8 +996,15 @@ article .meta-case + .chips {
 
 .card-prova {
   position: relative;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto auto 1fr auto;
   align-content: start;
+}
+
+/* Revisão de 2026-12-15: a pergunta de quem usa o sistema abre o cartão, logo abaixo do nome do projeto. */
+.prova-pergunta {
+  color: var(--texto);
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 .glifo-prova {

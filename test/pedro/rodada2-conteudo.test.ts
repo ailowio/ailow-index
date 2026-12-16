@@ -57,19 +57,26 @@ describe("posicionamento (A04, A05, D-R02)", () => {
       expect(headline).not.toMatch(RE_FABRICA);
       expect(headline.length).toBeGreaterThan(30);
       const sub = home.dados.subheadline as string;
+      // 2026-12-15 (prompt do Pedro): o subtítulo novo, escrito por ele, nomeia Copel e Ailow; "família" e 2015
+      // saíram da abertura e seguem no corpo da home, no CV e na trajetória.
       expect(sub).toMatch(/Copel/);
-      expect(sub).toMatch(idioma === "pt" ? /fam[íi]lia/i : /famil/i);
-      expect(sub).toMatch(/2015/);
+      expect(sub).toMatch(/Ailow/);
       // D-R03: nenhum fato novo sobre disponibilidade ou saída da Copel
       const todo = `${home.corpo}\n${sub}\n${cv.corpo}`;
       expect(todo).not.toMatch(/dispon[íi]vel imediat|available immediately|sa[íi] da Copel|left Copel/i);
     });
 
-    it(`${idioma}: a home diz que funções procuro, nas 4 famílias`, () => {
+    // 2026-12-15 (prompt do Pedro): a home leva às 4 especialidades pelo trabalho feito e não anuncia funções procuradas.
+    it(`${idioma}: a home leva às 4 especialidades, sem anunciar funções procuradas`, () => {
       const { corpo } = lerArquivo(`home.${idioma}.md`);
       const base = idioma === "pt" ? "para" : "en/para";
       for (const f of ["fde", "iiot", "automacao", "produto"]) expect(corpo).toContain(`(/${base}/${f})`);
-      expect(corpo).toMatch(idioma === "pt" ? /Procuro funções/ : /I am looking for/);
+      expect(corpo).not.toMatch(/Procuro funções|I am looking for/);
+      expect(corpo).toContain(
+        idioma === "pt"
+          ? "Escolha um projeto para conhecer o problema, as decisões que tomei e como testei a solução."
+          : "Pick a project to see the problem, the decisions I made and how I tested the solution.",
+      );
     });
   }
 });

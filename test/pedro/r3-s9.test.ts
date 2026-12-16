@@ -83,9 +83,18 @@ describe("consistência (revisão de contratante, D-R3-S9-05)", () => {
     expect(FONTES.filter((f) => TV_RECORD_SOLTA.test(f.texto)).map((f) => f.rel)).toEqual([]);
   });
 
-  it("'comércio', nunca 'varejo'/'retail', em todo o conteúdo do pedro.ailow", () => {
+  // Exceção (protocolo §7), 2026-12-15: o subtítulo da home PT foi escrito pelo Pedro, palavra por palavra, com
+  // "a indústria e o varejo" (prompt de 15/12, travado em test/pedro/comunicacao-2026-12-15.test.ts). Só essa frase
+  // fica de fora; o resto do conteúdo segue com "comércio". Revisar na próxima rodada de texto do portfólio.
+  const SUBTITULO_PEDRO = "desenvolvo e implanto software para a indústria e o varejo.";
+  it("'comércio', nunca 'varejo'/'retail', em todo o conteúdo do pedro.ailow (fora o subtítulo literal do Pedro)", () => {
     const conteudo = arquivos(CONTEUDO);
-    expect(conteudo.filter((f) => VAREJO.test(f.texto)).map((f) => f.rel)).toEqual([]);
+    expect(conteudo.filter((f) => VAREJO.test(f.texto.replace(SUBTITULO_PEDRO, ""))).map((f) => f.rel)).toEqual([]);
+  });
+
+  it("canário: a exceção cobre só a frase literal do Pedro", () => {
+    expect(VAREJO.test("Na Ailow, desenvolvo e implanto software para a indústria e o varejo.".replace(SUBTITULO_PEDRO, ""))).toBe(false);
+    expect(VAREJO.test("o mesmo método levou o Ailow Cloud a uma loja do varejo.".replace(SUBTITULO_PEDRO, ""))).toBe(true);
   });
 
   it("a Copel em inglês é sempre 'printing and textile manufacturer' (nunca 'graphic and textile')", () => {
