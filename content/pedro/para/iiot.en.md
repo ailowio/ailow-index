@@ -30,9 +30,9 @@ requisitos:
   - requisito: "MES and Unified Namespace"
     cobertura: "parcial"
     evidencias: ["pulse-read-model-p95", "pulse-rodadas-v1-1-a-v1-2-2"]
-  - requisito: "English (upper-intermediate)"
+  - requisito: "English (intermediate to advanced)"
     cobertura: "parcial"
-    evidencias: ["formacao-ingles-intermediario-avancado"]
+    evidencias: ["formacao-ingles-avancado"]
   - requisito: "Managed cloud, especially AWS"
     cobertura: "lacuna"
     evidencias: []

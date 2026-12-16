@@ -170,8 +170,8 @@ describe("CV base completo (P01, P04, P05, T10)", () => {
     });
 
     it(`${idioma}: idioma inglês no texto exato`, () => {
-      expect(corpo).toContain(idioma === "pt" ? "intermediário-avançado" : "upper-intermediate");
-      expect(corpo).not.toMatch(/intermediate-advanced|avançado-intermediário/i);
+      expect(corpo).toContain(idioma === "pt" ? "Inglês: avançado" : "English: advanced");
+      expect(corpo).not.toMatch(/intermedi[aá]rio-avançado|upper-intermediate|intermediate-advanced|avançado-intermediário/i);
     });
 
     it(`${idioma}: nenhum selo pendente novo`, () => {

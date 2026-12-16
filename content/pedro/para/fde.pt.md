@@ -38,7 +38,7 @@ requisitos:
     evidencias: ["cloud-v1-0-0-producao", "cloud-api-fastify-rls-ci-seguranca"]
   - requisito: "Inglês, escrito e falado"
     cobertura: "parcial"
-    evidencias: ["formacao-ingles-intermediario-avancado"]
+    evidencias: ["formacao-ingles-avancado"]
   - requisito: "Engenharia de dados e plataformas (dbt, Airflow, Snowflake, BigQuery, Databricks, Spark)"
     cobertura: "lacuna"
     evidencias: []
@@ -61,4 +61,4 @@ Meu histórico em código começa com o primeiro commit do SGI, em 11/12/2025, a
 - Nuvem: os sistemas rodam em servidor próprio com Docker Swarm, sem nuvem gerenciada, sem Terraform e sem cofre de segredos gerenciado.
 - RAG: o que coloquei em produção foi o da LINA, que não teve adesão; ainda não medi recuperação nem custo por pergunta com um vector store.
 - Engenharia de dados: não tenho projeto com dbt, Airflow, Databricks ou Spark.
-- Inglês: intermediário-avançado, ainda sem certificado de proficiência.
+- Inglês: avançado, ainda sem certificado de proficiência.

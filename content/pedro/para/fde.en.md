@@ -38,7 +38,7 @@ requisitos:
     evidencias: ["cloud-v1-0-0-producao", "cloud-api-fastify-rls-ci-seguranca"]
   - requisito: "English, written and spoken"
     cobertura: "parcial"
-    evidencias: ["formacao-ingles-intermediario-avancado"]
+    evidencias: ["formacao-ingles-avancado"]
   - requisito: "Data engineering and platforms (dbt, Airflow, Snowflake, BigQuery, Databricks, Spark)"
     cobertura: "lacuna"
     evidencias: []
@@ -61,4 +61,4 @@ My coding history starts with the first SGI commit, on Dec 11, 2025, backed by i
 - Cloud: the systems run on my own server with Docker Swarm, with no managed cloud, no Terraform and no managed secrets vault.
 - RAG: the one I put into production was LINA's, which did not get adoption; I have not yet measured retrieval or cost per question with a vector store.
 - Data engineering: I have no project with dbt, Airflow, Databricks or Spark.
-- English: upper-intermediate, still without a proficiency certificate.
+- English: advanced, still without a proficiency certificate.

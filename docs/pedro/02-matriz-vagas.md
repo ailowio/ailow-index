@@ -11,7 +11,7 @@ Gerada pelo subagente `pedro-evidencias` em 2026-12-08. Fontes: requisitos liter
 4. SPEC §2 diz "projeto de OKR para a FIEC"; o feed #26 registra um curso de Gestão Ágil com OKR da FIEC. O projeto entra só como `prova: spec:§2`, força 2.
 5. O SGI cortou a integração com o Conta Azul na release 2.425.2 (feed #72); a integração aparece como `descontinuado`. SPEC §2 a lista como integração ativa.
 
-**Inglês.** "Intermediário-avançado" é declaração do Pedro (SPEC §1), sem teste nem certificado no repositório (`formacao-ingles-intermediario-avancado`, força 2).
+**Inglês.** "Avançado" é declaração do Pedro (SPEC §1), sem teste nem certificado no repositório (`formacao-ingles-avancado`, força 2).
 
 ---
 
@@ -31,7 +31,7 @@ Fonte: `docs/pedro/vagas/a-nextlink.md` (vaga removida em 09/07/2026; texto aind
 | Uma nuvem (AWS, Azure ou GCP), com deploy de containers e gestão de secrets/IAM | parcial | `cloud-v1-0-0-producao` (containers em Docker Swarm e Traefik em servidor próprio), `cloud-api-fastify-rls-ci-seguranca` (gitleaks); nuvem gerenciada e IAM: sem evidência |
 | Testes, instrumentação e observabilidade | forte | `cloud-testes-k6-e2e-slo`, `pulse-read-model-p95`, `cloud-v1-9-0-ondas` |
 | Apresentar a públicos técnicos e não técnicos; perfil voltado ao cliente | forte | `cloud-discovery-loja-piloto`, `midia-palestra-sindigrafica`, `midia-tv-record` |
-| Inglês forte, escrito e falado | parcial | `formacao-ingles-intermediario-avancado` (declarado, sem comprovante) |
+| Inglês forte, escrito e falado | parcial | `formacao-ingles-avancado` (declarado, sem comprovante) |
 | *Diferencial:* consultoria, agência ou papel forward-deployed / solutions engineering | parcial | `cloud-discovery-loja-piloto`, `pulse-piloto-novo-fabrica` (trabalho de campo com cliente e fábrica; sem cargo de FDE) |
 | *Diferencial:* frameworks de agentes (Claude Agent SDK, AWS Strands etc.) e MCP | lacuna | `agentes-orquestracao-subagentes` mostra uso de Claude Code como ferramenta de trabalho, não construção com SDK ou MCP |
 | *Diferencial:* prompt engineering, frameworks de evals, saídas estruturadas | parcial | `agente-sgi-consulta-com-fonte` (verificador de números, consulta tipada; resultado do eval pendente), `formacao-no-code-startup` |
@@ -55,7 +55,7 @@ Fonte: `docs/pedro/vagas/a-ciandt.md`. Descrição completa.
 | Cultura de qualidade: testes automatizados, expectativas de qualidade de dados, code review, CI/CD | forte | `sgi-ci-qualidade`, `cloud-testes-k6-e2e-slo`, `site-lighthouse-ci-orcamento`; qualidade de dados como prática nomeada: sem evidência |
 | Uso diário de ferramentas de código com IA (Claude Code, Cursor ou Copilot) | forte | `agentes-orquestracao-subagentes`, `agentes-harness-publico` |
 | Escrita clara: documentos de design, ADRs, status updates | forte | `cloud-v1-10-0-produtos-modelagem` (ADR), `pulse-rodadas-v1-1-a-v1-2-2` (ADRs 011 a 013), `agentes-harness-publico` |
-| Inglês fluente, falado e escrito | lacuna | `formacao-ingles-intermediario-avancado` (o nível declarado é menor que "fluente") |
+| Inglês fluente, falado e escrito | lacuna | `formacao-ingles-avancado` (o nível declarado é menor que "fluente") |
 | *Diferencial:* React com TypeScript ou .NET com C#, micro frontends, SSO | parcial | React/TS: `sgi-modulos-v2-antd`, `cloud-v1-10-0-produtos-modelagem`; micro frontends e SSO: sem evidência |
 | *Diferencial:* Genie e Databricks Apps; dbt; IaC (Bicep ou Terraform); Structured Streaming e Event Hubs | lacuna | nenhuma |
 | *Diferencial:* GenAI fora do Databricks: LangGraph, LangChain, Semantic Kernel, Azure AI Foundry, MCP | lacuna | nenhuma (agentes em n8n e consulta tipada sobre OpenAI, ver `agente-sgi-consulta-com-fonte`) |
@@ -76,7 +76,7 @@ Fonte: `docs/pedro/vagas/b-packiot.md`. Júnior a pleno (1 a 2 anos). Tractian: 
 | MQTT | forte | `pulse-broker-mqtt-firmware-v1-6`, `pulse-firmware-v1-8`, `pulse-coletor-mqtt-postgres`, `pulse-v1-0-0` |
 | SCADA ou plataformas IIoT | parcial | `pulse-v1-0-0` (plataforma IIoT própria em produção: planta ao vivo, estados, relatórios); SCADA: sem evidência |
 | SQL e bancos de dados | forte | `pulse-v1-0-0`, `pulse-cadastro-maquinas-auditoria`, `sgi-estoque-ledger` |
-| Inglês intermediário a avançado | parcial | `formacao-ingles-intermediario-avancado` (nível declarado coincide com a vaga; sem comprovante) |
+| Inglês intermediário a avançado | parcial | `formacao-ingles-avancado` (nível declarado coincide com a vaga; sem comprovante) |
 | *Diferencial:* nuvem, em especial AWS | lacuna | nenhuma (servidor próprio Linux: `pulse-broker-mqtt-firmware-v1-6`) |
 | *Diferencial:* DevOps para OT, containers e Linux | forte | `pulse-coletor-mqtt-postgres` (Docker), `pulse-v1-0-0` (Docker Swarm, deploy por SSH com backup), `pulse-broker-mqtt-firmware-v1-6` |
 | *Diferencial:* bancos de séries temporais e/ou historiadores | parcial | `pulse-v1-0-0` (camada bruta particionada em Postgres; sem banco de séries temporais dedicado nem historiador) |
@@ -128,7 +128,7 @@ Contagem sobre as 4 vagas com requisitos lidos (NextLink, CI&T, PackIOT, Adapta)
 | 1 | Nuvem gerenciada (AWS, Azure, GCP), com IAM e secrets | 3 (NextLink, CI&T, PackIOT como diferencial) | A, B | parcial: containers em servidor próprio; sem nuvem gerenciada |
 | 2 | Engenharia de dados e Databricks/Spark/dbt | 2 (NextLink, CI&T) | A | lacuna total |
 | 3 | Frameworks de agentes e MCP (Agent SDK, LangGraph, Semantic Kernel) | 2 (NextLink, CI&T) | A | lacuna; só uso de Claude Code como ferramenta |
-| 4 | Inglês fluente e comprovante de nível | 2 (NextLink, CI&T) | A | declarado intermediário-avançado, sem teste |
+| 4 | Inglês fluente e comprovante de nível | 2 (NextLink, CI&T) | A | declarado avançado, sem teste |
 | 5 | Tempo de engenharia de software (3 a 5 anos / sênior) | 2 (NextLink, CI&T) | A | o feed mostra código desde 12/2025 |
 | 6 | IaC (Terraform, Pulumi, CDK, Bicep) | 2 (NextLink, CI&T) | A | lacuna |
 | 7 | RAG com embeddings e vector store | 1 (NextLink) | A | parcial: RAG da LINA sem vector store registrado |

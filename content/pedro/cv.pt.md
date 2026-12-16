@@ -93,4 +93,4 @@ Prova: [certificados no LinkedIn](https://www.linkedin.com/in/pedro-fernand/deta
 
 ### Idiomas
 
-- Inglês: intermediário-avançado.
+- Inglês: avançado.
