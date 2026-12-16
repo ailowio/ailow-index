@@ -255,26 +255,29 @@ for (const [rota, padrao, outro] of [
 
 // ---------- Q07 + Q08: frase e formação ----------
 
-test("home PT e EN: a frase diz indústria e comércio (nunca varejo) e a linha de formação vem logo abaixo do Fundador da Ailow", async ({ page }) => {
+// 2026-12-15 (prompt do Pedro): título novo; o subtítulo dele diz "indústria e o varejo", então a trava de varejo fica
+// só no h1. A formação fecha a abertura, depois da primeira prova e das ações.
+test("home PT e EN: o título novo e a linha de formação fechando a abertura, depois das ações", async ({ page }) => {
   for (const [rota, frase, proibido, fatos] of [
-    ["/", "da ideia à produção na indústria e no comércio", /varejo/i, ["Administrador (UFC, 2021)", "MBA em Gestão Empresarial (FGV, 2025)", "certificados"]],
-    ["/en/", "from idea to production in industry and commerce", /retail/i, ["Business Administration (UFC, 2021)", "MBA in Business Management (FGV, 2025)", "certificates"]],
+    ["/", "Gestor que desenvolve tecnologia.", /varejo/i, ["Administrador (UFC, 2021)", "MBA em Gestão Empresarial (FGV, 2025)", "Formação FullCycle - Engenharia de Software (Geração Tech, 2026)", "certificados"]],
+    ["/en/", "I manage operations and build the software behind them.", /retail/i, ["Business Administration (UFC, 2021)", "MBA in Business Management (FGV, 2025)", "FullCycle Training - Software Engineering (Geração Tech, 2026)", "certificates"]],
   ] as const) {
     await page.goto(rota);
-    await expect(page.locator("h1"), rota).toContainText(frase);
-    expect(await page.locator(".topo-home").textContent(), rota).not.toMatch(proibido);
-    const formacao = page.locator(".topo-home .subheadline + p.formacao");
+    await expect(page.locator("h1"), rota).toHaveText(frase);
+    expect(await page.locator("h1").textContent(), rota).not.toMatch(proibido);
+    const formacao = page.locator(".topo-home .acoes-home + p.formacao");
     await expect(formacao, rota).toHaveCount(1);
     for (const f of fatos) await expect(formacao, rota).toContainText(f);
   }
 });
 
-test("home em 390 x 844: com o vídeo e a formação, os CTAs continuam acima da dobra", async ({ page }) => {
+// 2026-12-15: as ações da abertura (Ver projetos, Falar comigo) passaram a ser os CTAs da primeira tela.
+test("home em 390 x 844: com o vídeo e a primeira prova, as duas ações continuam acima da dobra", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const rota of ["/", "/en/"]) {
     await page.goto(rota);
-    const fim = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".contato-lista > li")].map((el) => el.getBoundingClientRect().bottom)));
-    console.log(`[S3] fim dos CTAs em ${rota} (390 x 844): ${Math.round(fim)} px`);
+    const fim = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".acoes-home > a")].map((el) => el.getBoundingClientRect().bottom)));
+    console.log(`[S3] fim das ações em ${rota} (390 x 844): ${Math.round(fim)} px`);
     expect(fim, rota).toBeLessThanOrEqual(844);
   }
 });

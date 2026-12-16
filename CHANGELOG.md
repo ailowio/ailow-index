@@ -4,6 +4,22 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-16
+
+Revisão de comunicação do pedro.ailow.com.br pedida pelo Pedro em 15/12 (prompt `linkedin-2026-12-15/prompt-portfolio.md` da bancada de marca): a mesma pessoa do Instagram e do LinkedIn na primeira tela, em primeira pessoa, sem anúncio de candidatura.
+
+### Alterado
+- **Abertura da home (PT e EN):** título "Gestor que desenvolve tecnologia." ("I manage operations and build the software behind them."), subtítulo e primeira prova com o texto do Pedro, e as ações "Ver projetos" (casos) e "Falar comigo" (e-mail) acima da dobra em 390 px. CV, LinkedIn e e-mail seguem logo abaixo. Descrição de compartilhamento própria, com até 160 caracteres.
+- **Projetos da home:** cada cartão abre com a pergunta de quem usa o sistema (SGI: "Quem produziu este pedido?"; Cloud: "Como registrar uma venda no balcão pelo celular?"; Pulse: "O painel conta o que o tear produz?"); versões, commits e latência ficam nos cases.
+- **Especialidades (`/para/*`, PT e EN):** apresentadas pelo trabalho feito ("Implantação junto ao cliente", "IoT industrial", "Produto de ERP e back-office", "Automação e IA aplicada"); sem requisitos de vaga, sem lacuna de currículo e sem plano com prazo. Os limites técnicos honestos ficam em "Limites atuais". URLs mantidas.
+- **CV e variantes:** título igual ao da home, resumo sem a lista de funções procuradas; rótulos "Para a sua vaga" e "Lacuna" trocados por "Especialidades" e "Ainda sem projeto".
+- **Copel:** entrada em 2015 (no suporte à operação) e o cargo atual de sócio-gestor deixam de aparecer como a mesma data, na home, no CV, na trajetória, no case de gestão e na evidência `gestao-socio-gestor-copel` (id e data preservados).
+- **Formação:** a credencial FullCycle com o nome oficial ("Formação FullCycle - Engenharia de Software", Geração Tech).
+- **Foto do Pedro:** retrato novo no CV (página, papel e os 6 PDFs), no pedro.ailow.com.br e na página /apresentacao e na imagem de compartilhamento de ailow.com.br.
+
+### Testes
+- `test/pedro/comunicacao-2026-12-15.test.ts` trava a abertura, as perguntas dos cartões, a credencial e a regra de entrada na Copel; `build-pedro.test.ts` varre o HTML real de todas as páginas (fora do diário, que preserva o histórico) atrás de linguagem de candidatura. Cada regra tem canário. Testes antigos que travavam o texto revogado foram atualizados com a origem da decisão; "varejo" ganhou exceção local só para o subtítulo literal do Pedro.
+
 ## [1.23.0] - 2026-12-11
 
 Primeira colheita do portfólio (skill `atualizar-portfolio`): itens 1 a 5 autorizados pelo Pedro em 11/12 (`docs/pedro/colheita/REGISTRO.md`).

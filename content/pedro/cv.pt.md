@@ -1,6 +1,6 @@
 ---
 nome: "Pedro Fernandes"
-headline: "Builder de produto: levo software e IA da ideia à produção na indústria e no comércio"
+headline: "Gestor que desenvolve tecnologia."
 localizacao: "Fortaleza-CE"
 linkedin: "https://www.linkedin.com/in/pedro-fernand/"
 email: "pedrovictorfer@gmail.com"
@@ -9,9 +9,9 @@ site: "https://pedro.ailow.com.br"
 
 ## Resumo
 
-Levo software e IA da ideia à produção na indústria e no comércio. Sou sócio-gestor da Copel, a indústria gráfica e têxtil da família, desde 2015; em out/2025 fundei a Ailow para resolver com sistemas as dores da operação dela, e o primeiro produto para outra empresa já roda numa loja.
+Entrei na Copel, a indústria gráfica e têxtil da família, em 2015, no suporte à operação; hoje sou sócio-gestor. Em out/2025 fundei a Ailow para resolver com sistemas as necessidades dessa operação, e o primeiro produto para outra empresa já está em uso numa loja piloto.
 
-Procuro funções de Forward Deployed Engineer e AI Solutions, Industrial IoT, automação e IA aplicada e produto de ERP.
+Trabalho junto de quem usa o sistema: acompanho a rotina, escrevo o código, coloco em uso e volto para conferir o que mudou. Cada item abaixo traz o problema, o que fiz e o resultado, com a prova.
 
 ## Competências
 
@@ -55,7 +55,7 @@ Aprendi a programar automatizando a rotina da Copel no n8n, num servidor Linux q
 - **Problema:** a Copel não tinha PCP: o pedido nascia no Conta Azul, o ERP da época, e não chegava sozinho a quem planejava a produção. **O que fiz:** instalei o n8n na minha VPS e conectei a primeira API, a do Conta Azul, por OAuth 2.0 (20/03/2025). A cada 5 minutos o fluxo buscava os pedidos novos e criava no Asana uma tarefa por pedido e uma subtarefa por item, para o responsável do PCP. **Resultado:** o primeiro PCP da Copel, orquestrado por API, rodou em 2025 até o SGI assumir essa parte; o nome Ailow, inteligência artificial com low-code, vem dessa fase. ([case](/cases/agentes-ia-operacao) · ev:vps-servidor-proprio · ev:n8n-conta-azul-api · ev:n8n-pcp-asana)
 - **Problema:** a gestão precisava dos números da produção e do financeiro no dia a dia, e o relatório dependia de alguém montá-lo. **O que fiz:** Agente de Produção no Telegram, que consulta o banco de produção dos teares; resumo diário de gestão em n8n; transcritor de áudio; e, no financeiro, aviso de Pix no grupo do comercial, comprovantes da folha e gestão de boletos. Antes deles, a LINA, agente de atendimento no WhatsApp com RAG e cerca de 14 fluxos, não teve adesão: o cliente preferiu o portal, e foi com ela que aprendi a escrever um bom prompt. **Resultado:** Agente de Produção ativo desde 22/01/2026, resumo diário desde 03/07/2026 e transcritor em uso todo dia desde 10/10/2025; a LINA foi descontinuada e a lição ficou registrada. ([case](/cases/agentes-ia-operacao) · ev:agente-producao-telegram · ev:agente-resumo-diario-n8n · ev:agente-lina-whatsapp-rag)
 
-### Sócio-gestor, Copel (indústria gráfica e têxtil, empresa da família), 2015–atual
+### Copel (indústria gráfica e têxtil, empresa da família): hoje sócio-gestor, 2015–atual
 
 Entrei em maio de 2015, no suporte do dia a dia da fábrica. Antes de escrever código para a fábrica, eu a geri: foi a gestão que pediu o código.
 

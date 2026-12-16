@@ -65,7 +65,7 @@ linha_do_tempo:
 
 ## Virar a chave
 
-Sou sócio-gestor da Copel, a indústria gráfica e têxtil da família, desde maio de 2015. Houve um tempo em que me senti estagnado. Decidi virar a chave e fui fazer o MBA em Gestão Empresarial da FGV (fev/2024 a abr/2025). A chance de testar o que eu estava aprendendo apareceu quando o curso chegava ao fim.
+Entrei na Copel, a indústria gráfica e têxtil da família, em maio de 2015, no suporte à operação. Hoje sou sócio-gestor. Houve um tempo em que me senti estagnado. Decidi virar a chave e fui fazer o MBA em Gestão Empresarial da FGV (fev/2024 a abr/2025). A chance de testar o que eu estava aprendendo apareceu quando o curso chegava ao fim.
 
 ## Nov/2024: a oportunidade e a conta
 

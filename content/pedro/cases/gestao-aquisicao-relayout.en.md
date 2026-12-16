@@ -65,7 +65,7 @@ linha_do_tempo:
 
 ## Turning the key
 
-I have been managing partner of Copel, my family's printing and textile manufacturer, since May 2015. There was a time when I felt stuck. I decided to turn the key and did the MBA in Business Management at FGV (Feb 2024 to Apr 2025). The chance to test what I was learning came as the course was ending.
+I joined Copel, my family's printing and textile manufacturer, in May 2015, supporting the operation. Today I am a managing partner. There was a time when I felt stuck. I decided to turn the key and did the MBA in Business Management at FGV (Feb 2024 to Apr 2025). The chance to test what I was learning came as the course was ending.
 
 ## Nov 2024: the opportunity and the math
 

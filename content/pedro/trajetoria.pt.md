@@ -127,7 +127,7 @@ marcos:
     prova: "feed:#129"
 ---
 
-Sócio-gestor, Copel, 2015–atual. Fundador, Ailow, out/2025–atual.
+Copel, 2015–atual, hoje como sócio-gestor. Fundador, Ailow, out/2025–atual.
 
 Entrei na Copel (indústria gráfica e têxtil, a empresa da família) em maio de 2015, começando no suporte do dia a dia da fábrica, depois de um primeiro emprego numa gráfica digital, em 2014, para aprender o processo. Formei-me em Administração pela UFC em 2021. Em novembro de 2024 decidi a compra de uma concorrente, com estudo de viabilidade; em 2025 refiz o layout da fábrica com o Sebrae e o SENAI. Em outubro de 2025 fundei a Ailow, e em dezembro de 2025 fiz o primeiro commit do SGI.
 

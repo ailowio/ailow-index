@@ -33,7 +33,7 @@ Na loja piloto, cada venda passava por três ferramentas: o talão, a maquininha
 - **Contrato primeiro:** API em Fastify com contrato OpenAPI 3.1 e validação com Zod; testes de contrato com Spectral e Schemathesis.
 - **RLS por empresa** no Postgres: o isolamento fica no banco, e não só na aplicação.
 - **CI de segurança desde a primeira versão:** verify, gitleaks, Semgrep, SCA e Trivy (10/11/2026).
-- **Infraestrutura simples:** Docker Swarm com Traefik e nginx. Custo: sem nuvem gerenciada nem IaC (lacuna que declaro em /para/fde).
+- **Infraestrutura simples:** Docker Swarm com Traefik e nginx. Custo: sem nuvem gerenciada nem IaC (limite que declaro em /para/fde).
 - **Modelagem como eixo da grade (v1.10.0), decidida em ADR:** Slim e Plus viram um eixo ligado só às categorias que o usam, e o custo passa a poder ser por variação. Também decidi, em ADR, o horário comercial da empresa por dia da semana (ADR 022).
 - **Só o CEP sai do sistema (ADR 021).** Na v1.13.0 o cadastro do cliente ganhou CPF, aniversário e endereço pelo CEP; a consulta ao ViaCEP leva apenas o CEP, e, se o serviço estiver fora, o endereço se preenche à mão.
 - **PWA com service worker só de casca.** O app é instalável e abre a casca sem rede, mas nada da API (sessão, usuários, empresa) passa pelo service worker nem entra no cache.

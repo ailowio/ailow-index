@@ -7,7 +7,7 @@ import LinkProva from "../LinkProva.astro";
 import QuadroVideo from "../QuadroVideo.astro";
 import Texto from "../Texto.astro";
 import { GLIFOS_PROVA, type IconeProva } from "../../config/apps";
-import { alternativasDe } from "../../config/rotas";
+import { alternativasDe, caminho } from "../../config/rotas";
 import type { Idioma } from "../../config/site";
 import { certificados, evidenciaPorId } from "../../conteudo/dados";
 import { ROTULOS } from "../../conteudo/rotulos";
@@ -40,13 +40,19 @@ const formacao = [
 const rotuloFormacao = idioma === "en" ? "Education" : "Formação";
 ---
 
-<Base idioma={idioma} descricao={dados.subheadline} alternativas={alternativasDe("")} pessoa semContato semFaixa>
+<Base idioma={idioma} descricao={dados.descricao} alternativas={alternativasDe("")} pessoa semContato semFaixa>
   <!-- Q06 (rodada 3): o vídeo principal (apresentação A03) é o primeiro bloco, acima do h1. -->
   <QuadroVideo idioma={idioma} />
 
+  <!-- Revisão de 2026-12-15: título, subtítulo, primeira prova e as duas ações, nessa ordem; a formação fecha o bloco. -->
   <section class="topo-home" aria-labelledby="titulo-home">
     <h1 id="titulo-home"><Texto texto={dados.headline} /></h1>
     <p class="subheadline"><Texto texto={dados.subheadline} /></p>
+    <p class="primeira-prova"><Texto texto={dados.primeira_prova} /></p>
+    <p class="acoes-home">
+      <a class="botao-acao" href={caminho(idioma, "cases")}>{dados.acoes.projetos}</a>
+      <a class="botao-sec" href={`mailto:${dados.ctas.email}`}>{dados.acoes.conversa}</a>
+    </p>
     <p class="formacao"><span class="formacao-rotulo">{rotuloFormacao}</span> {formacao.join(" · ")}</p>
   </section>
 
@@ -63,6 +69,7 @@ const rotuloFormacao = idioma === "en" ? "Education" : "Formação";
         <li class="card card-prova">
           <GlifoSvg glifo={p.glifo} class="glifo-prova" />
           <h3><a class="card-link" href={p.rota}>{p.nome}</a></h3>
+          <p class="prova-pergunta">{p.pergunta}</p>
           <p class="prova-oque">{p.o_que_e}</p>
           <p class="prova-numero"><Texto texto={p.numero} /></p>
           <p class="ev-prova">{r.prova}: <LinkProva prova={p.prova} idioma={idioma} visiveis={visiveis} /></p>

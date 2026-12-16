@@ -419,11 +419,13 @@ describe("build do pedro com a casca da rodada 3", () => {
 // ---------- Q07, Q08: conteúdo da home ----------
 
 describe("home: frase e formação (Q07, Q08)", () => {
-  it("PT diz 'da ideia à produção na indústria e no comércio' e EN 'industry and commerce'; nada de varejo/retail na frase", () => {
+  // 2026-12-15 (prompt do Pedro): o título passou a ser "Gestor que desenvolve tecnologia." (EN sugerido por ele).
+  // O subtítulo novo, também dele, diz "indústria e o varejo"; a trava de varejo continua no título e no corpo.
+  it("PT diz 'Gestor que desenvolve tecnologia.' e EN 'I manage operations and build the software behind them.'; nada de varejo/retail no título nem no corpo", () => {
     const pt = lerArquivo("home.pt.md");
     const en = lerArquivo("home.en.md");
-    expect(pt.dados.headline).toContain("da ideia à produção na indústria e no comércio");
-    expect(en.dados.headline).toContain("from idea to production in industry and commerce");
+    expect(pt.dados.headline).toBe("Gestor que desenvolve tecnologia.");
+    expect(en.dados.headline).toBe("I manage operations and build the software behind them.");
     for (const rel of ["home.pt.md", "home.en.md", "cv.pt.md", "cv.en.md"]) {
       const { dados, corpo } = lerArquivo(rel);
       expect(`${dados.headline}\n${corpo}`, rel).not.toMatch(/ind[úu]stria e (no )?varejo|industry and retail|in retail\b|no varejo/i);

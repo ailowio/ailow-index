@@ -566,12 +566,12 @@
   {
     "id": "gestao-socio-gestor-copel",
     "data": "2015-05",
-    "titulo": "Sócio-gestor da Copel (indústria gráfica e têxtil), desde 2015",
+    "titulo": "Na Copel (indústria gráfica e têxtil) desde 2015, hoje sócio-gestor",
     "area": "Gestao",
     "stack": [],
     "status": "producao",
     "prova": "spec:§1",
-    "metrica": "Sócio-gestor desde 05/2015.",
+    "metrica": "Entrada na Copel em 05/2015, no suporte à operação; hoje sócio-gestor (data de entrada na sociedade não comprovada no site).",
     "familias": ["A", "B", "C", "D"],
     "forca_evidencia": 3
   },

@@ -148,17 +148,18 @@ test("sem rolagem horizontal em nenhuma rota (390 e 1440; tabelas do plano viram
 test("home: headline do conteúdo, 3 provas com link para o case e CTAs acima da dobra em 390 x 844 (L-0015)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  // Rodada 3 (Q07, D-R3-S3-02): "varejo" virou "comércio", a pedido do Pedro.
-  await expect(page.locator("h1")).toContainText("Builder de produto: levo software e IA da ideia à produção na indústria e no comércio");
+  // 2026-12-15 (prompt do Pedro): título novo e as duas ações da abertura (Ver projetos, Falar comigo).
+  await expect(page.locator("h1")).toHaveText("Gestor que desenvolve tecnologia.");
   expect(((await page.locator("h1").textContent()) ?? "").toLowerCase()).not.toContain("chão de fábrica");
   const provas = page.locator("#titulo-provas ~ ul > li a[href^='/cases/']");
   await expect(provas).toHaveCount(3);
-  // Meça o fim dos CTAs (a última caixa do bloco de contato) contra a altura da janela de um celular comum.
+  // Meça o fim das ações da abertura (a ação principal da primeira tela) contra a altura da janela de um celular comum.
+  await expect(page.locator(".acoes-home a")).toHaveText(["Ver projetos", "Falar comigo"]);
   const fim = await page.evaluate(() => {
-    const itens = [...document.querySelectorAll(".contato-lista > li")];
+    const itens = [...document.querySelectorAll(".acoes-home > a")];
     return Math.max(...itens.map((el) => el.getBoundingClientRect().bottom));
   });
-  console.log(`[W6] fim dos CTAs da home em 390 px: ${Math.round(fim)} px (limite 844)`);
+  console.log(`[W6] fim das ações da home em 390 px: ${Math.round(fim)} px (limite 844)`);
   expect(fim).toBeGreaterThan(0);
   expect(fim).toBeLessThanOrEqual(844);
   // Os 3 CTAs (CV, LinkedIn, e-mail) existem; o e-mail foi confirmado pelo Pedro em 2026-12-08 e vira mailto.
@@ -216,13 +217,14 @@ test("cases: 5 na lista, e cada case tem as 8 seções na ordem (ou capítulos p
   }
 });
 
-test("para: cada família lista requisitos com cobertura, os cases e o plano do que falta", async ({ page }) => {
+// 2026-12-15 (prompt do Pedro): o plano com prazo saiu da página pública; ficam os limites técnicos honestos.
+test("para: cada especialidade lista competências com cobertura, os cases e os limites atuais", async ({ page }) => {
   for (const f of FAMILIAS_PT) {
     await page.goto(`/para/${f}/`);
     expect(await page.locator("ul.requisitos > li").count(), f).toBeGreaterThan(3);
     await expect(page.locator("ul.requisitos .cobertura").first()).toBeVisible();
     expect(await page.locator("section.cases-da-familia li").count(), f).toBeGreaterThan(0);
-    await expect(page.locator("main h2", { hasText: "O que ainda falta e o plano" })).toHaveCount(1);
+    await expect(page.locator("main h2", { hasText: "Limites atuais" })).toHaveCount(1);
   }
 });
 

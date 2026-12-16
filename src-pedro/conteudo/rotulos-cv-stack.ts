@@ -35,7 +35,7 @@ export const ROTULOS_CV_STACK = {
     stackTodasH1: "Lista completa",
     stackTodasIntro: "Todas as ferramentas que aparecem no diário, sem nível nem prova (o nível está em Stack).",
     voltarStack: "Stack",
-    variantesAviso: "Versão focada: mostra só os cases, competências e certificados mais ligados a esta função. O CV base traz tudo.",
+    variantesAviso: "Versão focada: mostra só os cases, competências e certificados mais ligados a esta especialidade. O CV base traz tudo.",
   },
   en: {
     problema: "Problem",
@@ -70,6 +70,6 @@ export const ROTULOS_CV_STACK = {
     stackTodasH1: "Full list",
     stackTodasIntro: "Every tool that appears in the journal, with no level or proof (the level is on Stack).",
     voltarStack: "Stack",
-    variantesAviso: "Focused version: shows only the cases, skills and certificates closest to this role. The base CV has everything.",
+    variantesAviso: "Focused version: shows only the cases, skills and certificates closest to this specialty. The base CV has everything.",
   },
 } as const satisfies Record<Idioma, Record<string, string>>;

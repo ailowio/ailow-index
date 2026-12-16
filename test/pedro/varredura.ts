@@ -27,6 +27,35 @@ export function htmlsComPreencherCru(dist: string): string[] {
   return arquivos(dist).filter((f) => /\.(html|json|txt|xml)$/.test(f) && readFileSync(f, "utf8").includes("{{PREENCHER"));
 }
 
+/**
+ * Linguagem de candidatura (revisão de 2026-12-15): anúncio de busca, cargo desejado, lacuna de currículo com prazo.
+ * A busca por emprego fica discreta em toda superfície pública.
+ */
+export const RE_CANDIDATURA =
+  /procuro (fun[çc]|vaga|oportunidade)|builder|para a sua vaga|para vagas|descri[çc](?:ão|ões) (?:reais )?de vagas?|\bvagas?\b|candidatura|me candidat|candidato a |dispon[íi]vel para|em busca de|o que ainda falta e o plano|\bLacuna\b|looking for|for your role|for roles in|this role|job descriptions?|job postings?|open to work|available for|what I (?:still )?lack|what is still missing and the plan/i;
+
+/** Texto visível de um HTML (sem script, style e tags). */
+export function textoVisivel(html: string): string {
+  return html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ");
+}
+
+/** HTMLs (fora do diário, que preserva o histórico literal) com linguagem de candidatura no texto ou nos metadados. */
+export function htmlsComCandidatura(dist: string): string[] {
+  const achados: string[] = [];
+  for (const f of htmls(dist)) {
+    if (/[\\/]diario[\\/]/.test(f)) continue;
+    const html = readFileSync(f, "utf8");
+    const metas = [...html.matchAll(/<meta\b[^>]*?\bcontent="([^"]*)"/gi), ...html.matchAll(/<title\b[^>]*>([^<]*)/gi)].map((m) => m[1]).join(" ");
+    const m = RE_CANDIDATURA.exec(`${textoVisivel(html)} ${metas}`);
+    if (m) achados.push(`${f}: ${m[0]}`);
+  }
+  return achados;
+}
+
 /** Arquivos de sitemap no dist (D-P02: nenhum). */
 export function sitemaps(dist: string): string[] {
   return arquivos(dist).filter((f) => /sitemap/i.test(f));

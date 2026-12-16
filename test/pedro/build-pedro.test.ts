@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 // (o build temporário fica dentro do repositório: o Astro renomeia arquivos entre pastas e não cruza drives)
 import { afterAll, describe, expect, it } from "vitest";
-import { carregamentosDeTerceiros, htmls, htmlsComIndexacaoAberta, htmlsComPreencherCru, sitemaps } from "./varredura";
+import { carregamentosDeTerceiros, htmls, htmlsComCandidatura, htmlsComIndexacaoAberta, htmlsComPreencherCru, sitemaps } from "./varredura";
 
 /**
  * Prova no build de verdade do segundo site (W1-b/c/d/f): um `astro build` isolado com a config do subdomínio,
@@ -112,6 +112,19 @@ describe("build do subdomínio pedro", () => {
     } finally {
       rmSync(d, { recursive: true, force: true });
     }
+  });
+
+  // Revisão de 2026-12-15: o texto renderizado (e os metadados) de toda página fora do diário não anuncia candidatura.
+  it("nenhuma página (fora do diário) anuncia candidatura, cargo desejado ou lacuna de currículo", () => {
+    expect(htmlsComCandidatura(outDir)).toEqual([]);
+  });
+
+  it("home PT: h1 'Gestor que desenvolve tecnologia.', primeira prova e as ações Ver projetos (/cases) e Falar comigo (e-mail)", () => {
+    const html = ler("");
+    expect(html).toMatch(/<h1[^>]*>Gestor que desenvolve tecnologia\.<\/h1>/);
+    expect(html).toContain("Na fábrica, eu precisava saber quem produziu cada pedido");
+    expect(html).toMatch(/<a class="botao-acao"[^>]*href="\/cases\/?"[^>]*>[\s\S]*?Ver projetos/);
+    expect(html).toMatch(/<a class="botao-sec"[^>]*href="mailto:pedrovictorfer@gmail.com"[^>]*>[\s\S]*?Falar comigo/);
   });
 
   it("zero requisição a terceiros ao carregar (ADR 005)", () => {

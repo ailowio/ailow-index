@@ -27,12 +27,10 @@ requisitos:
 cases: ["agentes-ia-operacao", "sgi-financeiro-nfe-conciliacao", "pulse-iot-industrial"]
 ---
 
-Os requisitos acima vêm da descrição de uma vaga de Automations Developer que li (só a primeira página do formulário). A única cobertura parcial é a última: criar agentes eu criei, mas não tenho evidência específica de teste, refatoração e documentação dos workflows em n8n.
+A automação começou na Copel, onde o pedido não chegava sozinho a quem planejava a produção. Um caso concreto de IA aplicada: o Agente SGI responde às consultas sobre o sistema com os dados do banco e mostra de onde veio cada número. A lista acima mostra o que já fiz em cada parte, com a evidência; a única cobertura parcial é a última, porque criei os agentes, mas ainda não tenho evidência de teste, refatoração e documentação dos workflows em n8n.
 
-## O que ainda falta e o plano
+## Limites atuais
 
-| Lacuna | O que faço | Evidência que vai para este site | Prazo |
-|---|---|---|---|
-| Volume de uso dos agentes | Levantar consultas por semana do Agente de Produção e quem lê o resumo diário | Atualização dos números do case "Agentes de IA em operação" | Próximos 60 dias |
-| Testes e documentação de workflows | Documentar e testar os fluxos existentes e publicar o método | Entrada no diário | Próximos 60 dias |
-| Eval do Agente SGI | Conferir o eval e publicar os números | Atualização do case e da entrada do diário | 07/01/2027 |
+- Volume de uso: ainda não medi quantas consultas por semana o Agente de Produção recebe nem quem lê o resumo diário.
+- Workflows: os fluxos existentes ainda não têm testes nem documentação publicados.
+- Agente SGI: ainda está em validação.
