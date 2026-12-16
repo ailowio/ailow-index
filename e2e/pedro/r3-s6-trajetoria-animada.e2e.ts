@@ -131,6 +131,70 @@ test.describe("(b) sem reduced-motion", () => {
     });
   }
 
+  /**
+   * 2026-12-16, CI do PR 62 (/en/trajetoria/ em 1440 px): um marco na 1ª dobra ficou com opacidade 0. O script decide
+   * "está na tela" no momento em que roda; se a fonte chega depois, o layout muda e um marco sobe para a faixa dos
+   * últimos 8% da janela (a margem do IntersectionObserver): visível no lugar, transparente e sem callback.
+   * Medido aqui: com a fonte atrasada, o 1º marco está ~26 px mais baixo quando o script roda do que depois da troca.
+   * Como a altura da janela também mexe no layout (em degraus), o teste reproduz o deslocamento de forma determinística:
+   * um espaçador sobre a lista existe quando o script roda e encolhe depois do `load` (como a troca de fonte), deixando o
+   * 1º marco abaixo da dobra no script e, no fim, dentro da janela na faixa de baixo. As pré-condições são conferidas.
+   */
+  for (const [rota] of ROTAS) {
+    test(`${rota}: layout que muda depois do script (troca de fonte) não deixa marco escondido na 1ª dobra`, async ({ browser }, info) => {
+      // Sem service worker: o do PWA serviria a 2ª visita por fora do page.route.
+      const { baseURL, viewport } = info.project.use;
+      const ctx = await browser.newContext({ baseURL, viewport, reducedMotion: "no-preference", serviceWorkers: "block" });
+      const page = await ctx.newPage();
+      await page.goto(rota, { waitUntil: "networkidle" });
+      const { topo, altura } = await page
+        .locator("ol.marcos > li")
+        .first()
+        .evaluate((e) => ({ topo: e.getBoundingClientRect().top, altura: innerHeight }));
+      const fim = Math.round(altura * 0.96 - topo); // espaçador final: 1º marco a 96% da altura (faixa dos 8%)
+      const inicio = fim + Math.round(altura * 0.25); // no script: 1º marco abaixo da dobra
+      // O espaçador entra no <head> da resposta (já existe quando o script da página roda).
+      await page.route(
+        (u) => u.pathname === rota,
+        async (route) => {
+          const resp = await route.fetch();
+          const html = (await resp.text()).replace("</head>", `<style id="espacador">ol.marcos.linha-tempo{margin-top:${inicio}px!important}</style></head>`);
+          await route.fulfill({ response: resp, body: html });
+        },
+      );
+      await page.addInitScript((fim) => {
+        const w = window as unknown as { __topoNoScript?: number };
+        new MutationObserver(() => {
+          const l = document.querySelector(".linha-tempo");
+          if (l?.classList.contains("anima") && w.__topoNoScript === undefined)
+            w.__topoNoScript = (l.querySelector(".marco") as HTMLElement).getBoundingClientRect().top;
+        }).observe(document, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        addEventListener("load", () =>
+          setTimeout(() => {
+            const st = document.getElementById("espacador");
+            if (st) st.textContent = `ol.marcos.linha-tempo{margin-top:${fim}px!important}`;
+          }, 200),
+        );
+      }, fim);
+      await page.goto(rota, { waitUntil: "networkidle" });
+      await page.waitForTimeout(1200);
+      const r = await page.evaluate(() => ({
+        noScript: (window as unknown as { __topoNoScript?: number }).__topoNoScript,
+        topo: (document.querySelector("ol.marcos > li") as HTMLElement).getBoundingClientRect().top,
+        altura: innerHeight,
+      }));
+      // Pré-condições: o caso aconteceu de fato.
+      expect(r.noScript, "no script, o 1º marco devia estar abaixo da dobra").toBeGreaterThanOrEqual(r.altura);
+      expect(r.topo, "no fim, o 1º marco devia estar dentro da janela").toBeLessThan(r.altura);
+      expect(r.topo, "no fim, o 1º marco devia estar na faixa de baixo (8%)").toBeGreaterThanOrEqual(r.altura * 0.92);
+      const escondidos = await page.locator("ol.marcos > li").evaluateAll((els) =>
+        els.flatMap((e, j) => (e.getBoundingClientRect().top < innerHeight && getComputedStyle(e).opacity !== "1" ? [`#${j} opacity ${getComputedStyle(e).opacity}`] : [])),
+      );
+      await ctx.close();
+      expect(escondidos).toEqual([]);
+    });
+  }
+
   test("teclado: o foco num marco ainda escondido mostra o marco na hora", async ({ page }) => {
     await page.goto("/trajetoria/", { waitUntil: "networkidle" });
     // Sem rolar (o foco programático com preventScroll não dispara o IntersectionObserver).
