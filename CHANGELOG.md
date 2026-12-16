@@ -4,6 +4,14 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.24.1] - 2026-12-16
+
+### Corrigido
+- **Trajetória (`/trajetoria/` e `/en/trajetoria/`):** um marco que a troca de fonte (depois do script de entrada) empurrava para os últimos 8% da janela ficava na tela com opacidade 0, porque o IntersectionObserver tinha margem de -8% e não disparava. O observer agora não tem margem; o deslocamento de 2rem do marco escondido mantém a entrada visível. Achado no E2E do CI do PR 62 (Dependabot), em 1440 px.
+
+### Testes
+- `e2e/pedro/r3-s6-trajetoria-animada.e2e.ts`: reproduz o deslocamento de layout de forma determinística (espaçador sobre a lista que encolhe depois do `load`, sem service worker), confere as pré-condições (marco abaixo da dobra no script, dentro da faixa de baixo no fim) e exige que nada na 1ª dobra fique escondido, em PT e EN, 390 e 1440 px. Vermelho antes da correção.
+
 ## [1.24.0] - 2026-12-16
 
 Revisão de comunicação do pedro.ailow.com.br pedida pelo Pedro em 15/12 (prompt `linkedin-2026-12-15/prompt-portfolio.md` da bancada de marca): a mesma pessoa do Instagram e do LinkedIn na primeira tela, em primeira pessoa, sem anúncio de candidatura.
