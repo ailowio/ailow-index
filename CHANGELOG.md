@@ -4,6 +4,14 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.24.2] - 2026-12-16
+
+### Corrigido
+- **Trajetória:** a v1.24.1 tirou a faixa cega, mas o marco que a troca de fonte trazia para dentro da tela ainda aparecia esmaecendo (o CI do `main` reprovou o mesmo teste da 1ª dobra). O script agora espera as fontes (`document.fonts.ready`) antes de decidir o que está na tela: o que está na tela quando a página fica pronta aparece sem piscar. Sem a API de fontes, ou com elas já carregadas, decide na hora como antes.
+
+### Testes
+- `e2e/pedro/r3-s6-trajetoria-animada.e2e.ts`: o deslocamento acontece no instante em que a fonte é liberada (espaçador que encolhe junto com a resposta do `.woff2`) e a 1ª dobra é conferida assim que as fontes ficam prontas, sem esperar transição; pré-condições conferidas, PT e EN em 390 e 1440 px. Vermelho antes da correção (opacidade 0 a 0,95), verde depois (3 rodadas).
+
 ## [1.24.1] - 2026-12-16
 
 ### Corrigido

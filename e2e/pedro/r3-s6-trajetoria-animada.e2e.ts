@@ -195,6 +195,72 @@ test.describe("(b) sem reduced-motion", () => {
     });
   }
 
+  /**
+   * 2026-12-16, CI do main depois do PR 63: o mesmo teste da 1ª dobra reprovou de novo. Com o observer sem margem, o
+   * marco que a troca de fonte traz para dentro da tela aparece, mas esmaecendo 700 ms: o que está na tela pisca.
+   * Aqui o deslocamento acontece no instante em que a fonte é liberada (espaçador que encolhe junto com a resposta do
+   * .woff2) e a 1ª dobra é conferida assim que as fontes ficam prontas, sem esperar transição.
+   */
+  for (const [rota] of ROTAS) {
+    test(`${rota}: o que está na tela quando a fonte chega aparece sem esmaecer`, async ({ browser }, info) => {
+      const { baseURL, viewport } = info.project.use;
+      const ctx = await browser.newContext({ baseURL, viewport, reducedMotion: "no-preference", serviceWorkers: "block" });
+      const page = await ctx.newPage();
+      await page.goto(rota, { waitUntil: "networkidle" });
+      const { topo, altura } = await page
+        .locator("ol.marcos > li")
+        .first()
+        .evaluate((e) => ({ topo: e.getBoundingClientRect().top, altura: innerHeight }));
+      const inicio = Math.round(altura - topo + altura * 0.2); // antes da fonte: 1º marco abaixo da dobra
+      await page.route(
+        (u) => u.pathname === rota,
+        async (route) => {
+          const resp = await route.fetch();
+          const html = (await resp.text()).replace("</head>", `<style id="espacador">ol.marcos.linha-tempo{margin-top:${inicio}px!important}</style></head>`);
+          await route.fulfill({ response: resp, body: html });
+        },
+      );
+      let encolheu = false;
+      await page.route(/\.woff2(\?|$)/, async (r) => {
+        await new Promise((ok) => setTimeout(ok, 1000));
+        if (!encolheu) {
+          encolheu = true;
+          // A troca de fonte: o layout muda no momento em que a fonte chega.
+          await page.evaluate(() => {
+            const st = document.getElementById("espacador");
+            if (st) st.textContent = "";
+          });
+        }
+        await r.continue();
+      });
+      await page.addInitScript(() => {
+        addEventListener("DOMContentLoaded", () => {
+          const m = document.querySelector("ol.marcos > li");
+          (window as unknown as { __topoAntesDaFonte?: number }).__topoAntesDaFonte = m?.getBoundingClientRect().top;
+        });
+      });
+      await page.goto(rota, { waitUntil: "domcontentloaded" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+      const r = await page.evaluate(() => ({
+        antes: (window as unknown as { __topoAntesDaFonte?: number }).__topoAntesDaFonte,
+        topo: (document.querySelector("ol.marcos > li") as HTMLElement).getBoundingClientRect().top,
+        altura: innerHeight,
+        anima: !!document.querySelector("ol.marcos.anima"),
+      }));
+      const escondidos = await page.locator("ol.marcos > li").evaluateAll((els) =>
+        els.flatMap((e, j) => (e.getBoundingClientRect().top < innerHeight && getComputedStyle(e).opacity !== "1" ? [`#${j} opacity ${getComputedStyle(e).opacity}`] : [])),
+      );
+      await ctx.close();
+      // Pré-condições: antes da fonte o 1º marco estava abaixo da dobra; depois, dentro da janela; animação ligada.
+      expect(encolheu, "a fonte devia ter sido atrasada").toBe(true);
+      expect(r.antes, "antes da fonte, o 1º marco devia estar abaixo da dobra").toBeGreaterThanOrEqual(r.altura);
+      expect(r.topo, "depois da fonte, o 1º marco devia estar dentro da janela").toBeLessThan(r.altura);
+      expect(r.anima).toBe(true);
+      expect(escondidos).toEqual([]);
+    });
+  }
+
   test("teclado: o foco num marco ainda escondido mostra o marco na hora", async ({ page }) => {
     await page.goto("/trajetoria/", { waitUntil: "networkidle" });
     // Sem rolar (o foco programático com preventScroll não dispara o IntersectionObserver).

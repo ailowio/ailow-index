@@ -40,7 +40,10 @@ const marcos = dados.marcos.map((m) => ({
 // O observer não tem margem (2026-12-16): com -8%, um marco que a troca de fonte empurrava para os últimos 8% da janela
 // ficava na tela, transparente e sem callback (falhou no CI do PR 62). O translateY de 2rem do marco escondido já
 // atrasa a entrada o bastante para ela ser vista.
-const scriptEntrada = `(function(){var l=document.querySelector(".linha-tempo");if(!l||!window.IntersectionObserver||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var h=innerHeight,o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");o.unobserve(e.target)}})});l.querySelectorAll(".marco").forEach(function(m){m.getBoundingClientRect().top<h?m.classList.add("visto"):o.observe(m)});l.classList.add("anima")})()`;
+// A decisão "está na tela" espera as fontes (2026-12-16, CI do main depois do PR 63): decidida antes, a troca de fonte
+// trazia um marco para dentro da tela já escondido, e ele aparecia esmaecendo. O `getBoundingClientRect` antes de olhar
+// `document.fonts.status` força o layout, que dispara o carregamento das fontes da página.
+const scriptEntrada = `(function(){var l=document.querySelector(".linha-tempo");if(!l||!window.IntersectionObserver||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function iniciar(){var h=innerHeight,o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");o.unobserve(e.target)}})});l.querySelectorAll(".marco").forEach(function(m){m.getBoundingClientRect().top<h?m.classList.add("visto"):o.observe(m)});l.classList.add("anima")}l.getBoundingClientRect();var f=document.fonts;f&&f.status!=="loaded"?f.ready.then(iniciar):iniciar()})()`;
 ---
 
 <Base titulo={dados.titulo} descricao={rb.descTrajetoria} idioma={idioma} alternativas={alternativasDe("trajetoria")}>
