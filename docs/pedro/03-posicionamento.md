@@ -52,7 +52,7 @@ As 3 provas da home: Ailow Cloud (`cloud-v1-0-0-producao`), Pulse (`pulse-read-m
 | `/stack` com 10 a 15 tecnologias, cada uma com nível e link de prova [P07] | Cumprido | `stack.pt.json`: 15 itens com `nivel` e `evidencia` |
 | Nenhuma frase genérica de soft skill solta [P12] | Cumprido | revisado em todos os arquivos; cada afirmação tem entrega ou data |
 | "autodidata": no máximo 1 ocorrência, só na trajetória [regra 9] | Cumprido (0 ocorrências) | nenhum arquivo usa o termo |
-| Inglês declarado exatamente como "intermediário-avançado" [C5] | Cumprido | `cv.pt.md`, `para/fde` (via evidência), matriz |
+| Inglês declarado exatamente como "avançado" [C5] | Cumprido | `cv.pt.md`, `para/fde` (via evidência), matriz |
 | Diário na visão "pedro" ligado como prova de trabalho assíncrono [P11] | Parcial | citado nos cases e nos planos como "entrada no diário"; a rota `/diario` é do builder (W6) |
 
 **CV**

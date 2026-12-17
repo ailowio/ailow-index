@@ -816,14 +816,14 @@
     "forca_evidencia": 1
   },
   {
-    "id": "formacao-ingles-intermediario-avancado",
+    "id": "formacao-ingles-avancado",
     "data": "2026-12",
-    "titulo": "Inglês intermediário-avançado",
+    "titulo": "Inglês avançado",
     "area": "Formacao",
     "stack": [],
     "status": "producao",
     "prova": "spec:§1",
-    "metrica": "Intermediário-avançado.",
+    "metrica": "Avançado.",
     "familias": ["A", "B", "D"],
     "forca_evidencia": 2
   },

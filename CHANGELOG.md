@@ -4,6 +4,14 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 
 ## [Unreleased]
 
+## [1.24.3] - 2026-12-16
+
+### Alterado
+- Nível de inglês declarado passa de "intermediário-avançado" / "upper-intermediate" para "avançado" / "advanced" (decisão do Pedro em 16/12/2026): CV PT e EN, evidência (`formacao-ingles-avancado`), `/para/fde`, `/para/iiot` e PDFs do CV regenerados. O requisito da vaga de IIoT passa a citar a vaga ("intermediário a avançado").
+
+### Testes
+- `rodada2-conteudo` trava o texto novo e reprova a grafia antiga (expectativa alterada por decisão do Pedro).
+
 ## [1.24.2] - 2026-12-16
 
 ### Corrigido

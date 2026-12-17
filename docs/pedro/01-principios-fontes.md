@@ -68,7 +68,7 @@ Como citar em `DECISOES.md`: `[P01 · 5-fjeRAVmFQ@07:57]`.
 - [ ] `/stack` com 10 a 15 tecnologias, cada uma com nível (produção / com apoio / estudou) e link de prova; a lista completa fica na página secundária [P07].
 - [ ] Nenhuma frase genérica de soft skill solta ("proativo", "trabalho bem em equipe", "apaixonado") [P12].
 - [ ] "autodidata": no máximo 1 ocorrência no site inteiro, só na trajetória (regra 9).
-- [ ] Inglês declarado exatamente como "intermediário-avançado" / "upper-intermediate" [C5].
+- [ ] Inglês declarado exatamente como "avançado" / "advanced" (alterado pelo Pedro em 16/12/2026) [C5].
 - [ ] Diário na visão "pedro" ligado como prova de trabalho assíncrono [P11].
 
 **CV (HTML + PDF, PT e EN)**

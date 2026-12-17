@@ -93,4 +93,4 @@ Proof: [certificates on LinkedIn](https://www.linkedin.com/in/pedro-fernand/deta
 
 ### Languages
 
-- English: upper-intermediate.
+- English: advanced.

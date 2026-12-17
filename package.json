@@ -1,6 +1,6 @@
 {
   "name": "ailow-index",
-  "version": "1.24.2",
+  "version": "1.24.3",
   "private": true,
   "type": "module",
   "description": "Site institucional da Ailow (ailow.com.br) com o portfólio do Pedro em formato de changelog.",
